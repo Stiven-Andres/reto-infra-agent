@@ -1,0 +1,29 @@
+# --- Secretos: NUNCA al repositorio ---
+.env
+.env.*
+!.env.example
+
+# --- Python ---
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+
+# --- Modelos (pesan GB; se publican en Hugging Face, no en Git) ---
+*.gguf
+*.safetensors
+*.bin
+models/
+
+# --- Base vectorial (se regenera con el script de ingesta) ---
+chroma_data/
+
+# --- Notebooks ---
+.ipynb_checkpoints/
+
+# --- Sistema / editor ---
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

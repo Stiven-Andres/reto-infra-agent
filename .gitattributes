@@ -1,0 +1,8 @@
+# Normaliza finales de línea a LF: el proyecto corre en contenedores Linux,
+# y un script con CRLF (Windows) puede fallar dentro de Docker.
+* text=auto eol=lf
+
+# Binarios
+*.pdf binary
+*.png binary
+*.jpg binary
