@@ -1,0 +1,133 @@
+{
+  "descripcion": "Conjunto de evaluación del RAG (recall@k). Congelado antes de construir el dataset de entrenamiento: ninguna de estas preguntas puede aparecer, literal ni reformulada, en el dataset.",
+  "k": 4,
+  "criterio_acierto": "Una pregunta cuenta como acierto si, entre los k fragmentos recuperados, al menos uno pertenece a alguna de sus fuentes esperadas (mismo doc_id y misma ubicación).",
+  "preguntas": [
+    {
+      "id": "E01", "tema": "Fundamentos — falacias",
+      "pregunta": "¿Por qué es falsa la suposición de que la red es confiable y qué consecuencias de diseño tiene?",
+      "respuesta_esperada": "Los mensajes pueden perderse, retrasarse, duplicarse o llegar desordenados, y un enlace o equipo puede quedar aislado. Por eso hay que definir tiempos de espera, reintentos espaciados, operaciones idempotentes, circuit breaker y aislamiento para que el fallo no se propague.",
+      "fuentes": [{"doc_id": "C1", "ubicacion": "diapositiva 14"}],
+      "evidencia": "circuit breaker"
+    },
+    {
+      "id": "E02", "tema": "Fundamentos — entrega de mensajes",
+      "pregunta": "¿Cómo se logra el efecto 'exactamente una vez' en la entrega de mensajes?",
+      "respuesta_esperada": "Se construye en la aplicación mediante idempotencia, claves únicas o deduplicación; no es una garantía automática de la red.",
+      "fuentes": [{"doc_id": "C1", "ubicacion": "diapositiva 22"}],
+      "evidencia": "no es una garantía automática"
+    },
+    {
+      "id": "E03", "tema": "Fundamentos — modelos de fallo",
+      "pregunta": "¿Qué diferencia hay entre falta, error y fallo?",
+      "respuesta_esperada": "La falta es la causa original (defecto de código, configuración incorrecta, daño físico); el error aparece cuando la falta altera el estado interno; el fallo es el comportamiento incorrecto que observa el usuario u otro sistema cuando el error se propaga.",
+      "fuentes": [{"doc_id": "C1", "ubicacion": "diapositiva 27"}],
+      "evidencia": "altera el estado"
+    },
+    {
+      "id": "E04", "tema": "Disponibilidad — HA, FT y DR",
+      "pregunta": "¿En qué se diferencian alta disponibilidad, tolerancia a fallos y recuperación ante desastres en cuanto a RTO y RPO?",
+      "respuesta_esperada": "HA: RTO de segundos y RPO cercano a cero (Multi-AZ con failover automático). FT: RTO y RPO cero (activo-activo con consenso). DR: RTO de minutos a horas y RPO de horas o menos (multi-región con backup y procedimiento de failover).",
+      "fuentes": [{"doc_id": "C2", "ubicacion": "diapositiva 10"}],
+      "evidencia": "RTO: minutos a horas"
+    },
+    {
+      "id": "E05", "tema": "Balanceo de carga",
+      "pregunta": "¿Cuál es la diferencia entre un balanceador L4 y uno L7?",
+      "respuesta_esperada": "L4 (transporte) ve IP, puerto y protocolo TCP/UDP; es muy rápido pero no enruta por contenido ni termina TLS inteligentemente. L7 (aplicación) ve URL, headers, cookies y body; enruta por contenido, termina TLS, permite WAF y rate limiting, pero es más costoso. En producción se usan ambos en serie.",
+      "fuentes": [{"doc_id": "C2", "ubicacion": "diapositiva 12"}, {"doc_id": "C2", "ubicacion": "diapositiva 29"}],
+      "evidencia": "No puede enrutar por contenido"
+    },
+    {
+      "id": "E06", "tema": "Observabilidad — alertas",
+      "pregunta": "¿Sobre qué se debe alertar según la regla de oro del diseño de alertas?",
+      "respuesta_esperada": "Sobre síntomas que impactan al usuario (p. ej. tasa de errores 5xx > 1% durante 2 min o latencia p99 > 2 s durante 3 min), no sobre causas técnicas como CPU o heap altos.",
+      "fuentes": [{"doc_id": "C2", "ubicacion": "diapositiva 23"}],
+      "evidencia": "SÍNTOMAS"
+    },
+    {
+      "id": "E07", "tema": "FinOps",
+      "pregunta": "¿Cuáles son las fases del ciclo de FinOps y qué se hace en cada una?",
+      "respuesta_esperada": "Inform (visibilidad: tagging, dashboards de costo, alertas de anomalías), Optimize (reducción de desperdicio: rightsizing, eliminar zombies, instancias reservadas) y Operate (gobernanza continua: tags obligatorios, presupuestos por equipo, chargeback). Es un ciclo continuo.",
+      "fuentes": [{"doc_id": "C2", "ubicacion": "diapositiva 26"}, {"doc_id": "P3-3", "ubicacion": "sección «FinOps is performed by working iteratively on the Framework Capabilities through three phases: Inform, Optimize and Operate.»"}],
+      "evidencia": "Rightsizing"
+    },
+    {
+      "id": "E08", "tema": "Seguridad — control de acceso",
+      "pregunta": "¿Qué diferencia hay entre RBAC y ABAC?",
+      "respuesta_esperada": "RBAC evalúa quién eres según tu rol (si eres 'Cajero', pasas) y funciona en cualquier lugar si la clave es robada. ABAC evalúa el contexto dinámico (rol + horario + dispositivo corporativo limpio) y bloquea contextos anómalos automáticamente.",
+      "fuentes": [{"doc_id": "C3", "ubicacion": "diapositiva 9"}],
+      "evidencia": "Contexto dinámico"
+    },
+    {
+      "id": "E09", "tema": "Seguridad — OAuth",
+      "pregunta": "¿Cuáles son los cuatro roles de OAuth 2.0?",
+      "respuesta_esperada": "Resource Owner (usuario), Client (aplicación solicitante), Authorization Server (en el caso de estudio, Azure Entra ID) y Resource Server (la API del banco).",
+      "fuentes": [{"doc_id": "C3", "ubicacion": "diapositiva 14"}, {"doc_id": "P8", "ubicacion": "RFC 6749 §1.1 Roles"}],
+      "evidencia": "Resource Owner"
+    },
+    {
+      "id": "E10", "tema": "Seguridad — MFA",
+      "pregunta": "¿Por qué el MFA por SMS se considera un nivel desaconsejado?",
+      "respuesta_esperada": "Porque es vulnerable a SIM swapping. Los niveles superiores son TOTP/Push (vulnerable a fatiga), llaves físicas como YubiKey (resistentes a phishing remoto) y passkeys FIDO2 (inmunes por diseño).",
+      "fuentes": [{"doc_id": "C3", "ubicacion": "diapositiva 12"}],
+      "evidencia": "SIM swapping"
+    },
+    {
+      "id": "E11", "tema": "Documentación — capas",
+      "pregunta": "¿Cuáles son las tres capas de la documentación de infraestructura?",
+      "respuesta_esperada": "Estructura (qué existe, dónde y cómo se conecta), Operación (cómo se opera y se responde a fallos) y Decisiones (por qué la infraestructura es como es). Cada capa vive en un artefacto distinto.",
+      "fuentes": [{"doc_id": "C4", "ubicacion": "diapositiva 6"}],
+      "evidencia": "Tres capas"
+    },
+    {
+      "id": "E12", "tema": "Documentación — runbooks",
+      "pregunta": "¿Qué diferencia hay entre un runbook y un playbook?",
+      "respuesta_esperada": "El runbook es un procedimiento rutinario para tareas operativas previsibles (rotar certificados, escalar un clúster); el playbook guía decisiones bajo presión ante un incidente (caída de una región, compromiso de credenciales).",
+      "fuentes": [{"doc_id": "C4", "ubicacion": "diapositiva 8"}],
+      "evidencia": "Respuesta a incidente"
+    },
+    {
+      "id": "E13", "tema": "CAP",
+      "pregunta": "Durante una partición de red, ¿cuándo conviene priorizar consistencia (CP) y cuándo disponibilidad (AP)?",
+      "respuesta_esperada": "Si la operación protege una invariante que no puede violarse, CP: bloquear, rechazar o poner en espera (p. ej. matrícula, evitar doble asignación de cupos). Si el servicio debe seguir respondiendo con datos posiblemente atrasados, AP: responder, versionar y reconciliar (p. ej. cartelera, contenido). Si no hay partición, CAP no decide y se analiza con PACELC.",
+      "fuentes": [{"doc_id": "C6", "ubicacion": "infografía 3/3"}, {"doc_id": "C6", "ubicacion": "infografía 2/3"}],
+      "evidencia": "invariante"
+    },
+    {
+      "id": "E14", "tema": "IaC — Terraform",
+      "pregunta": "¿Dónde guarda Terraform el estado de la infraestructura por defecto?",
+      "respuesta_esperada": "En un archivo local llamado terraform.tfstate, con una copia del estado anterior en terraform.tfstate.backup. Guardarlo localmente limita la colaboración y arriesga perder el estado.",
+      "fuentes": [{"doc_id": "P12-3", "ubicacion": "sección «Storing State»"}],
+      "evidencia": "terraform.tfstate"
+    },
+    {
+      "id": "E15", "tema": "SRE — presupuesto de errores",
+      "pregunta": "¿Qué es un presupuesto de errores (error budget) y para qué sirve?",
+      "respuesta_esperada": "Es una métrica objetiva, definida a partir del SLO del servicio, que indica cuánta falta de confiabilidad se permite en un periodo (p. ej. un trimestre). Sirve para equilibrar innovación y confiabilidad: mientras se cumpla el SLO se pueden seguir haciendo lanzamientos.",
+      "fuentes": [{"doc_id": "P11-1", "ubicacion": "sección «Forming Your Error Budget»"}, {"doc_id": "P11-1", "ubicacion": "sección «Benefits»"}],
+      "evidencia": "error budget"
+    },
+    {
+      "id": "E16", "tema": "Observabilidad — trazas",
+      "pregunta": "¿Qué campos tiene el encabezado traceparent de W3C Trace Context?",
+      "respuesta_esperada": "Cuatro campos: version, trace-id, parent-id y trace-flags.",
+      "fuentes": [{"doc_id": "P4", "ubicacion": "sección «3.2 Traceparent Header»"}],
+      "evidencia": "trace-flags"
+    },
+    {
+      "id": "E17", "tema": "Zero Trust — NIST",
+      "pregunta": "Según NIST SP 800-207, ¿cuáles son los principios (tenets) de Zero Trust?",
+      "respuesta_esperada": "Entre ellos: todas las fuentes de datos y servicios son recursos; toda comunicación se asegura sin importar la ubicación de red; el acceso se otorga por sesión; el acceso lo determina una política dinámica; se monitorea la integridad y postura de los activos; la autenticación y autorización son dinámicas y estrictas; y se recolecta información para mejorar la postura de seguridad.",
+      "fuentes": [{"doc_id": "P1", "ubicacion": "página 15"}, {"doc_id": "P1", "ubicacion": "página 16"}, {"doc_id": "C3", "ubicacion": "diapositiva 17"}],
+      "evidencia": "Tenets of Zero Trust"
+    },
+    {
+      "id": "E18", "tema": "CAP — PACELC",
+      "pregunta": "¿Qué plantea la formulación PACELC?",
+      "respuesta_esperada": "Si hay una partición (P), el sistema elige entre disponibilidad y consistencia (A y C); si no (E), en operación normal, elige entre latencia y consistencia (L y C).",
+      "fuentes": [{"doc_id": "P15", "ubicacion": "página 5"}],
+      "evidencia": "pass-elk"
+    }
+  ]
+}

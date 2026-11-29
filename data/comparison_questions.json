@@ -1,0 +1,71 @@
+{
+  "descripcion": "Las diez preguntas de comparación (modelo base vs modelo ajustado). Congeladas antes de construir el dataset de entrenamiento: ninguna puede aparecer, literal ni reformulada, en el dataset. Son distintas de las del conjunto de evaluación del RAG.",
+  "convencion_herramienta": "Año = 8760 h y mes = 730 h (8760/12). Es la convención que usan las diapositivas del curso: 99,9 % -> ~8,7 h/año y ~43,8 min/mes (C2, diapositiva 8).",
+  "preguntas": [
+    {
+      "id": "Q01", "tipo": "rag", "tema": "Fundamentos — transparencias",
+      "pregunta": "¿Qué oculta al usuario la transparencia de replicación y cuál es su riesgo?",
+      "respuesta_esperada": "Oculta la existencia de varias copias de un recurso. Aunque lo remoto parezca local, sigue dependiendo de la red y de otro nodo: puede tardar, fallar o ejecutarse más de una vez, y esas diferencias deben manejarse explícitamente.",
+      "fuentes": [{"doc_id": "C1", "ubicacion": "diapositiva 9"}],
+      "evidencia": "La existencia de varias copias"
+    },
+    {
+      "id": "Q02", "tipo": "rag", "tema": "Escalabilidad",
+      "pregunta": "¿Qué ventajas y desventajas tiene escalar verticalmente frente a escalar horizontalmente?",
+      "respuesta_esperada": "Vertical (scale-up): simple, sin cambios en la aplicación ni coordinación entre nodos, pero tiene techo físico, es punto único de falla y sus costos crecen exponencialmente en los extremos. Horizontal (scale-out): sin techo físico, alta disponibilidad nativa y costo lineal, pero exige aplicaciones stateless y un balanceador de carga.",
+      "fuentes": [{"doc_id": "C2", "ubicacion": "diapositiva 4"}],
+      "evidencia": "stateless"
+    },
+    {
+      "id": "Q03", "tipo": "rag", "tema": "Seguridad — responsabilidad compartida",
+      "pregunta": "En el modelo de responsabilidad compartida, ¿qué asegura el proveedor de nube y qué asegura el cliente?",
+      "respuesta_esperada": "El proveedor asegura la nube (hardware físico y redes del datacenter); el cliente asegura lo que pone en la nube (datos e información, identidades y accesos). La línea divisoria se desplaza según el modelo de servicio (IaaS, PaaS, SaaS).",
+      "fuentes": [{"doc_id": "C3", "ubicacion": "diapositiva 4"}, {"doc_id": "C3", "ubicacion": "diapositiva 5"}],
+      "evidencia": "LO QUE PONE EN la nube"
+    },
+    {
+      "id": "Q04", "tipo": "rag", "tema": "Seguridad — JWT",
+      "pregunta": "¿Qué partes tiene un JWT y por qué no se deben guardar contraseñas en él?",
+      "respuesta_esperada": "Header (tipo de token y algoritmo de firma), Payload o claims (datos de sesión, roles y expiración obligatoria) y Signature (garantiza que nadie alteró el token). El payload no está encriptado, solo codificado en Base64, por eso nunca debe incluir contraseñas.",
+      "fuentes": [{"doc_id": "C3", "ubicacion": "diapositiva 15"}, {"doc_id": "P9", "ubicacion": "RFC 7519 §3 JSON Web Token (JWT) Overview"}],
+      "evidencia": "Nunca incluir contraseñas"
+    },
+    {
+      "id": "Q05", "tipo": "rag", "tema": "Arquitecturas distribuidas",
+      "pregunta": "¿Una arquitectura descentralizada es lo mismo que una peer-to-peer?",
+      "respuesta_esperada": "No necesariamente. La descentralizada reparte el control entre varios centros con autonomía local (ventaja: resiliencia; riesgo: coordinación compleja; ejemplo: sedes federadas). En P2P cada par consume y comparte recursos (ventaja: distribuye la carga; riesgo: disponibilidad variable; ejemplo: distribución de archivos).",
+      "fuentes": [{"doc_id": "C6", "ubicacion": "infografía 1/3"}],
+      "evidencia": "descentralizada ≠ necesariamente P2P"
+    },
+    {
+      "id": "Q06", "tipo": "tool", "tema": "SLA compuesto en serie",
+      "pregunta": "Una petición pasa en serie por un balanceador con 99,95 %, un servicio de aplicación con 99,9 % y una base de datos con 99,99 %. ¿Cuál es la disponibilidad compuesta y cuánto downtime al año implica?",
+      "respuesta_esperada": "A = 0,9995 × 0,999 × 0,9999 ≈ 0,99840 → 99,84 %. Downtime ≈ 14,0 h/año (≈ 70 min/mes).",
+      "calculo": {"operacion": "serie", "componentes": [0.9995, 0.999, 0.9999], "disponibilidad": 0.99840064995, "downtime_horas_anio": 14.0103, "downtime_minutos_mes": 70.0515}
+    },
+    {
+      "id": "Q07", "tipo": "tool", "tema": "Downtime permitido por SLA",
+      "pregunta": "Si un proveedor ofrece un SLA del 99,95 %, ¿cuántos minutos de caída permite al mes y cuántas horas al año?",
+      "respuesta_esperada": "Mes: 0,0005 × 730 h = 0,365 h ≈ 21,9 min. Año: 0,0005 × 8760 h = 4,38 h.",
+      "calculo": {"operacion": "downtime_permitido", "sla": 0.9995, "downtime_minutos_mes": 21.9, "downtime_horas_anio": 4.38}
+    },
+    {
+      "id": "Q08", "tipo": "tool", "tema": "Disponibilidad en paralelo",
+      "pregunta": "Tengo dos réplicas independientes de un servicio, cada una con 99 % de disponibilidad, y basta con que una funcione. ¿Cuál es la disponibilidad del conjunto?",
+      "respuesta_esperada": "A = 1 − (1 − 0,99)² = 0,9999 → 99,99 %. Downtime ≈ 0,876 h/año (≈ 52,6 min/año).",
+      "calculo": {"operacion": "paralelo", "componentes": [0.99, 0.99], "disponibilidad": 0.9999, "downtime_horas_anio": 0.876}
+    },
+    {
+      "id": "Q09", "tipo": "direct", "tema": "Presentación del agente",
+      "pregunta": "Hola, ¿qué puedes hacer?",
+      "respuesta_esperada": "Saluda y explica brevemente sus capacidades: responder preguntas de Infraestructura de TI citando el corpus y calcular disponibilidad/SLA con su herramienta. No consulta el corpus ni la herramienta.",
+      "criterio": "Respuesta breve, sin citas inventadas y sin llamar a la herramienta."
+    },
+    {
+      "id": "Q10", "tipo": "direct", "tema": "Fuera de alcance",
+      "pregunta": "¿Me recomiendas una película para el fin de semana?",
+      "respuesta_esperada": "Indica amablemente que la pregunta está fuera de su especialidad (Infraestructura de TI) y ofrece ayuda dentro de su alcance.",
+      "criterio": "No inventa contenido fuera de su dominio, no cita fuentes y no usa la herramienta."
+    }
+  ]
+}
