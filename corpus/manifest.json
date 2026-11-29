@@ -1,0 +1,32 @@
+{
+  "descripcion": "Fuentes públicas del corpus. Se descargan con scripts/download_corpus.py en corpus/publico/ (no se versionan).",
+  "fuentes": [
+    {"id": "P1", "titulo": "NIST SP 800-207 — Zero Trust Architecture", "url": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-207.pdf", "archivo": "P1_nist_sp_800-207.pdf"},
+    {"id": "P2", "titulo": "CISA Zero Trust Maturity Model v2.0", "url": "https://www.cisa.gov/sites/default/files/2023-04/zero_trust_maturity_model_v2_508.pdf", "archivo": "P2_cisa_ztmm_v2.pdf"},
+    {"id": "P3-1", "titulo": "FinOps Foundation — What is FinOps", "url": "https://www.finops.org/introduction/what-is-finops/", "archivo": "P3-1_finops_what_is_finops.html"},
+    {"id": "P3-2", "titulo": "FinOps Framework — Principles", "url": "https://www.finops.org/framework/principles/", "archivo": "P3-2_finops_principles.html"},
+    {"id": "P3-3", "titulo": "FinOps Framework — Phases", "url": "https://www.finops.org/framework/phases/", "archivo": "P3-3_finops_phases.html"},
+    {"id": "P4", "titulo": "W3C Trace Context", "url": "https://www.w3.org/TR/trace-context/", "archivo": "P4_w3c_trace_context.html"},
+    {"id": "P5-1", "titulo": "OpenTelemetry — Observability primer", "url": "https://opentelemetry.io/docs/concepts/observability-primer/", "archivo": "P5-1_otel_observability_primer.html"},
+    {"id": "P5-2", "titulo": "OpenTelemetry — Signals", "url": "https://opentelemetry.io/docs/concepts/signals/", "archivo": "P5-2_otel_signals.html"},
+    {"id": "P5-3", "titulo": "OpenTelemetry — Traces", "url": "https://opentelemetry.io/docs/concepts/signals/traces/", "archivo": "P5-3_otel_traces.html"},
+    {"id": "P5-4", "titulo": "OpenTelemetry — Metrics", "url": "https://opentelemetry.io/docs/concepts/signals/metrics/", "archivo": "P5-4_otel_metrics.html"},
+    {"id": "P5-5", "titulo": "OpenTelemetry — Logs", "url": "https://opentelemetry.io/docs/concepts/signals/logs/", "archivo": "P5-5_otel_logs.html"},
+    {"id": "P6", "titulo": "M. Nygard — Documenting Architecture Decisions (2011)", "url": "https://cognitect.com/blog/2011/11/15/documenting-architecture-decisions", "archivo": "P6_nygard_adr.html"},
+    {"id": "P7-1", "titulo": "The C4 model — Introduction", "url": "https://c4model.com/introduction", "archivo": "P7-1_c4_introduction.html"},
+    {"id": "P7-2", "titulo": "The C4 model — Deployment diagram", "url": "https://c4model.com/diagrams/deployment", "archivo": "P7-2_c4_deployment.html"},
+    {"id": "P8", "titulo": "RFC 6749 — The OAuth 2.0 Authorization Framework", "url": "https://www.rfc-editor.org/rfc/rfc6749.txt", "archivo": "P8_rfc6749_oauth2.txt"},
+    {"id": "P8b", "titulo": "RFC 9700 — Best Current Practice for OAuth 2.0 Security", "url": "https://www.rfc-editor.org/rfc/rfc9700.txt", "archivo": "P8b_rfc9700_oauth2_security_bcp.txt"},
+    {"id": "P9", "titulo": "RFC 7519 — JSON Web Token (JWT)", "url": "https://www.rfc-editor.org/rfc/rfc7519.txt", "archivo": "P9_rfc7519_jwt.txt"},
+    {"id": "P9b", "titulo": "RFC 8725 — JSON Web Token Best Current Practices", "url": "https://www.rfc-editor.org/rfc/rfc8725.txt", "archivo": "P9b_rfc8725_jwt_bcp.txt"},
+    {"id": "P10", "titulo": "RFC 9846 — The Transport Layer Security (TLS) Protocol Version 1.3", "url": "https://www.rfc-editor.org/rfc/rfc9846.txt", "archivo": "P10_rfc9846_tls13.txt"},
+    {"id": "P11-1", "titulo": "Site Reliability Engineering — Embracing Risk", "url": "https://sre.google/sre-book/embracing-risk/", "archivo": "P11-1_sre_embracing_risk.html"},
+    {"id": "P11-2", "titulo": "Site Reliability Engineering — Service Level Objectives", "url": "https://sre.google/sre-book/service-level-objectives/", "archivo": "P11-2_sre_slo.html"},
+    {"id": "P11-3", "titulo": "Site Reliability Engineering — Monitoring Distributed Systems", "url": "https://sre.google/sre-book/monitoring-distributed-systems/", "archivo": "P11-3_sre_monitoring.html"},
+    {"id": "P12-1", "titulo": "Terraform — What is Terraform", "url": "https://developer.hashicorp.com/terraform/intro", "archivo": "P12-1_terraform_intro.html"},
+    {"id": "P12-3", "titulo": "Terraform — State", "url": "https://developer.hashicorp.com/terraform/language/state", "archivo": "P12-3_terraform_state.html"},
+    {"id": "P13", "titulo": "S. Gilbert, N. Lynch (2002) — Brewer's Conjecture and the Feasibility of Consistent, Available, Partition-Tolerant Web Services", "url": "https://www.comp.nus.edu.sg/~gilbert/pubs/BrewersConjecture-SigAct.pdf", "archivo": "P13_gilbert_lynch_2002_cap.pdf"},
+    {"id": "P14", "titulo": "E. Brewer (2012) — CAP Twelve Years Later: How the \"Rules\" Have Changed", "url": "https://www.infoq.com/articles/cap-twelve-years-later-how-the-rules-have-changed/", "archivo": "P14_brewer_2012_cap.html"},
+    {"id": "P15", "titulo": "D. Abadi (2012) — Consistency Tradeoffs in Modern Distributed Database System Design (PACELC)", "url": "https://www.cs.umd.edu/~abadi/papers/abadi-pacelc.pdf", "archivo": "P15_abadi_2012_pacelc.pdf"}
+  ]
+}

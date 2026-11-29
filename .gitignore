@@ -16,6 +16,12 @@ venv/
 *.bin
 models/
 
+# --- Material del curso: se indexa localmente pero no se publica ---
+corpus/curso/
+
+# --- Fuentes públicas: se descargan con scripts/download_corpus.py ---
+corpus/publico/
+
 # --- Base vectorial (se regenera con el script de ingesta) ---
 chroma_data/
 

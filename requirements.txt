@@ -1,0 +1,5 @@
+# Ingesta y RAG
+chromadb==1.5.9          # base vectorial embebida y persistente
+fastembed==0.9.1         # embeddings locales con ONNX (sin PyTorch)
+pymupdf==2.2             # extracción de texto de PDF por página
+beautifulsoup4==4.15.0   # extracción del contenido principal de páginas HTML

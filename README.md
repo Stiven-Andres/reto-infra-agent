@@ -4,12 +4,38 @@ Agente especializado en Infraestructura de TI con RAG, herramienta de cálculo p
 lógica de decisión escrita a mano, modelo ajustado con LoRA/QLoRA y canal de Telegram,
 desplegado con Docker Compose en un VPS.
 
-> Estado: en construcción (paso 1 — preparación del repositorio).
+> Estado: en construcción.
+
+## Decisiones de diseño
+
+| Decisión | Elección | Justificación |
+|---|---|---|
+| Herramienta propia | Calculadora de disponibilidad y SLA | Fórmulas propias y verificables con tests exactos (serie, paralelo, downtime permitido, cumplimiento de SLA); casos límite claros; se relaciona con documentos del corpus sobre SLO/SLA. |
+| Núcleo del corpus | Presentaciones del curso (indexadas localmente, no publicadas en el repo) | Cubren exactamente los temas de la asignatura y permiten citar por diapositiva. Son material del curso, así que el repositorio solo las lista en `corpus/sources.md`. |
+| Complemento del corpus | Fuentes primarias públicas: las citadas en clase, RFC de seguridad, el libro de SRE de Google y artículos sobre CAP/PACELC | Son verificables y de acceso libre, y amplían los temas de las diapositivas con la fuente original. |
+| Almacenamiento de fuentes públicas | Script `scripts/download_corpus.py` + `corpus/manifest.json`; los archivos no se suben | Algunas fuentes (libro SRE, artículos de IEEE/ACM) no permiten redistribución. El script hace reproducible el corpus y registra el SHA-256 de cada archivo. |
+| Versión de TLS 1.3 | RFC 9846 en lugar del RFC 8446 | El RFC 8446 quedó obsoleto en julio de 2026. |
+| Texto de diapositivas en imagen | Transcripción manual revisada por el autor, en lugar de OCR | Son 24 imágenes con diseño (columnas, diagramas) donde el OCR produce texto desordenado. La transcripción literal es fiel y verificable. |
+| Modelo de embeddings | `paraphrase-multilingual-mpnet-base-v2` local vía fastembed (ONNX, sin PyTorch); provisional hasta medir recall@k | Es multilingüe (pregunta en español, corpus en español e inglés) y admite 512 tokens, suficiente para fragmentos de ~800 caracteres. Medido: ~1,4 GB de RAM; similitud ES–EN del mismo tema 0,96 frente a 0,32 entre temas distintos. Se descartó `paraphrase-multilingual-MiniLM-L12-v2` porque trunca a 128 tokens y cortaría los fragmentos. |
+| Base vectorial | Chroma embebida y persistente (`chroma_data/`), distancia coseno | No necesita un servidor aparte y guarda los metadatos de cita junto a cada fragmento. |
+| Unidad de cita y fragmentación | Diapositiva, página, sección de RFC o sección web; fragmentos de ~800 caracteres con 150 de solapamiento que no cruzan secciones | Cada fragmento conserva una única cita exacta. El solapamiento evita partir una idea entre dos fragmentos. |
+| Fuente para IaC | Documentación oficial de Terraform en lugar de la presentación externa de IaC | La presentación contiene datos desactualizados (licencia MPL 2.0, archivo `terraform.state`). El RAG respondería con ellos como si fueran ciertos. |
 
 ## Configuración de secretos
 
 1. Copia `.env.example` como `.env`.
 2. Llena los valores. El archivo `.env` está excluido del control de versiones.
+
+## Construir el corpus y el índice
+
+```powershell
+python -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+.\.venv\Scripts\python.exe scripts/download_corpus.py   # fuentes públicas -> corpus/publico/
+.\.venv\Scripts\python.exe -m ingesta.indexar           # extrae, fragmenta e indexa en chroma_data/
+```
+
+El material del curso (`corpus/curso/`) no se publica en el repositorio. Las diapositivas que son imagen (C3 y C6) se indexan desde sus transcripciones en `corpus/curso/transcripciones/`.
 
 ## Secciones pendientes
 
