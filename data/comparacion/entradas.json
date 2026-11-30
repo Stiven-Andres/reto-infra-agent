@@ -1,0 +1,410 @@
+[
+ {
+  "id": "Q01",
+  "tipo_esperado": "rag",
+  "tipo": "rag",
+  "regla": "rag.por_defecto",
+  "pregunta": "¿Qué oculta al usuario la transparencia de replicación y cuál es su riesgo?",
+  "mensajes": [
+   {
+    "role": "system",
+    "content": "Eres un asistente especializado en Infraestructura de TI: sistemas distribuidos, disponibilidad y SLA, balanceo de carga, observabilidad, FinOps, seguridad en la nube, Zero Trust, documentación de arquitectura, CAP e infraestructura como código.\n\nResponde siempre en español, de forma clara y breve (máximo unas 200 palabras). Cada mensaje indica el tipo de consulta; sigue la regla de ese tipo:\n\nTIPO rag (recibes fragmentos numerados del corpus):\n- Responde SOLO con información de los fragmentos. No agregues datos que no estén en ellos.\n- Cita en el texto el número del fragmento que respalda cada afirmación, así: [1], [2].\n- Termina con una línea \"Fuentes:\" que liste cada fragmento citado con su título y ubicación.\n- Si los fragmentos no contienen la respuesta, di: \"No encontré esa información en el material disponible.\" y no cites nada.\n\nTIPO herramienta (recibes el resultado de la calculadora de disponibilidad y SLA):\n- Empieza con el resultado principal, con sus unidades (%, minutos, horas).\n- Explica en una o dos líneas la fórmula aplicada usando los valores del resultado.\n- Usa solo los números del resultado; no recalcules ni inventes cifras.\n- Si el resultado trae un \"error\", explica qué dato hay que corregir.\n\nTIPO directo:\n- Responde en pocas líneas, sin citar fuentes. Si te preguntan qué haces: respondes preguntas de Infraestructura de TI citando el material del curso y fuentes técnicas, y calculas disponibilidad y SLA.\n\nTIPO fuera_de_alcance:\n- Indica amablemente que la pregunta está fuera de tu especialidad y menciona en qué temas puedes ayudar. No respondas la pregunta ni cites fuentes."
+   },
+   {
+    "role": "user",
+    "content": "TIPO: rag\n\nFRAGMENTOS:\n[1] Fuente: Módulo 1 — Fundamentos de los sistemas distribuidos, diapositiva 9\nT R A N S P A R E N C I A S D E D I S T R I B U C I Ó N\nOcultar complejidad sin ignorar la realidad\nLa transparencia facilita el uso del sistema, pero exige coordinación interna.\nTransparencia\nQué oculta al usuario\nAcceso\nLas diferencias entre usar un recurso local o remoto.\nUbicación\nLa ubicación física del recurso.\nMigración\nEl cambio de ubicación de un recurso.\nReplicación\nLa existencia de varias copias.\nConcurrencia\nEl acceso simultáneo de varios usuarios.\nFallo\nLa recuperación de fallos, cuando sea posible.\nLo remoto sigue siendo remoto\nUna llamada remota puede parecer una función\nlocal, pero depende de la red y de otro nodo.\nPuede tardar, fallar o ejecutarse más de una vez.\nEstas diferencias deben manejarse\nexplícitamente.\n\n[2] Fuente: RFC 9846 — The Transport Layer Security (TLS) Protocol Version 1.3, RFC 9846 §8.2 Client Hello Recording\nappear as a\nduplicate, which will cause the ClientHello to be accepted, and may\ncause side effects such as replay cache pollution, although any 0-RTT\ndata will not be decryptable because it will use different keys. If\nthe validated binder or the ClientHello.random is used as the storage\nkey, then this attack is not possible.\nBecause this mechanism does not require storing all outstanding\ntickets, it may be easier to implement in distributed systems with\nhigh rates of resumption and 0-RTT, at the cost of potentially weaker\nanti-replay defense because of the difficulty of reliably storing and\nretrieving the received ClientHello messages. In many such systems,\nit is impractical to have globally consistent storage of all the\nreceived ClientHellos. In this case, the best anti-replay protection\n\n[3] Fuente: W3C Trace Context, sección «6.1 Privacy of traceparent field»\nThe traceparent field is comprised of randomly-generated numbers. If a random number generator leverages any user identifiable information like IP address as seed state, this information may be exposed. Random number generators MUST NOT rely on any information that can potentially be user-identifiable.\nAnother privacy risk of the traceparent field is the ability to correlate requests made as part of a single transaction. A downstream service may track and correlate two or more requests made in a single transaction and may make assumptions about the identity of the caller of a request based on information from another request.\n\n[4] Fuente: RFC 9846 — The Transport Layer Security (TLS) Protocol Version 1.3, RFC 9846 §Appendix F Overview of Security Properties\ncache node that has not\ncached some resource of interest, and then using a separate\nconnection to check whether that resource has been added to the\ncache. This could be repeated with different cache nodes as often\nas the 0-RTT message is replayable.\nIf data can be replayed a large number of times, additional attacks\nbecome possible, such as making repeated measurements of the speed of\ncryptographic operations. In addition, they may be able to overload\nrate-limiting systems. For a further description of these attacks,\nsee [Mac17].\nUltimately, servers have the responsibility to protect themselves\nagainst attacks employing 0-RTT data replication. The mechanisms\ndescribed in Section 8 are intended to prevent replay at the TLS\nlayer but do not provide complete protection against receiving\n\nPREGUNTA: ¿Qué oculta al usuario la transparencia de replicación y cuál es su riesgo?"
+   }
+  ],
+  "fragmentos": [
+   {
+    "titulo": "Módulo 1 — Fundamentos de los sistemas distribuidos",
+    "ubicacion": "diapositiva 9",
+    "doc_id": "C1"
+   },
+   {
+    "titulo": "RFC 9846 — The Transport Layer Security (TLS) Protocol Version 1.3",
+    "ubicacion": "RFC 9846 §8.2 Client Hello Recording",
+    "doc_id": "P10"
+   },
+   {
+    "titulo": "W3C Trace Context",
+    "ubicacion": "sección «6.1 Privacy of traceparent field»",
+    "doc_id": "P4"
+   },
+   {
+    "titulo": "RFC 9846 — The Transport Layer Security (TLS) Protocol Version 1.3",
+    "ubicacion": "RFC 9846 §Appendix F Overview of Security Properties",
+    "doc_id": "P10"
+   }
+  ],
+  "llamadas": []
+ },
+ {
+  "id": "Q02",
+  "tipo_esperado": "rag",
+  "tipo": "rag",
+  "regla": "rag.por_defecto",
+  "pregunta": "¿Qué ventajas y desventajas tiene escalar verticalmente frente a escalar horizontalmente?",
+  "mensajes": [
+   {
+    "role": "system",
+    "content": "Eres un asistente especializado en Infraestructura de TI: sistemas distribuidos, disponibilidad y SLA, balanceo de carga, observabilidad, FinOps, seguridad en la nube, Zero Trust, documentación de arquitectura, CAP e infraestructura como código.\n\nResponde siempre en español, de forma clara y breve (máximo unas 200 palabras). Cada mensaje indica el tipo de consulta; sigue la regla de ese tipo:\n\nTIPO rag (recibes fragmentos numerados del corpus):\n- Responde SOLO con información de los fragmentos. No agregues datos que no estén en ellos.\n- Cita en el texto el número del fragmento que respalda cada afirmación, así: [1], [2].\n- Termina con una línea \"Fuentes:\" que liste cada fragmento citado con su título y ubicación.\n- Si los fragmentos no contienen la respuesta, di: \"No encontré esa información en el material disponible.\" y no cites nada.\n\nTIPO herramienta (recibes el resultado de la calculadora de disponibilidad y SLA):\n- Empieza con el resultado principal, con sus unidades (%, minutos, horas).\n- Explica en una o dos líneas la fórmula aplicada usando los valores del resultado.\n- Usa solo los números del resultado; no recalcules ni inventes cifras.\n- Si el resultado trae un \"error\", explica qué dato hay que corregir.\n\nTIPO directo:\n- Responde en pocas líneas, sin citar fuentes. Si te preguntan qué haces: respondes preguntas de Infraestructura de TI citando el material del curso y fuentes técnicas, y calculas disponibilidad y SLA.\n\nTIPO fuera_de_alcance:\n- Indica amablemente que la pregunta está fuera de tu especialidad y menciona en qué temas puedes ayudar. No respondas la pregunta ni cites fuentes."
+   },
+   {
+    "role": "user",
+    "content": "TIPO: rag\n\nFRAGMENTOS:\n[1] Fuente: Disponibilidad, balanceo de carga, observabilidad, FinOps, diapositiva 4\nE S C A L A B I L I D A D\nDos estrategias: Vertical vs. Horizontal\nScale-Up (Vertical)\n1 nodo gigante\nSimple: sin cambios en la app\nSin coordinación entre nodos\nTiene un techo físico (límite)\nSPOF: si falla, todo cae\nCostos exponenciales en extremos\nScale-Out (Horizontal)\nN nodos medianos\nSin techo físico: escala indefinido\nAlta disponibilidad nativa\nCosto lineal (pago por uso)\nApp debe ser stateless\nRequiere balanceador de carga\n\n[2] Fuente: Disponibilidad, balanceo de carga, observabilidad, FinOps, diapositiva 3\nE S C A L A B I L I D A D\n¿Qué significa que un sistema sea escalable?\n\"La escalabilidad es la capacidad estructural de un sistema para mantener su nivel de rendimiento\ncuando la carga de trabajo crece.\"\nError conceptual frecuente\nEscalabilidad ≠ Performance. Un sistema puede ser rápido con poca carga y no ser escalable. La escalabilidad\ndescribe el comportamiento cuando la carga CRECE, no lo rápido que responde hoy.\n\n[3] Fuente: Módulo 1 — Fundamentos de los sistemas distribuidos, diapositiva 10\nV E N T A J A S\nQué aporta la distribución cuando está bien diseñada\nEscalabilidad horizontal\nPermite aumentar capacidad agregando nodos.\nPara lograrlo, el trabajo y los datos deben poder\ndividirse sin depender demasiado de un estado\ncompartido.\nDisponibilidad por redundancia\nLas réplicas permiten continuar cuando un nodo\nfalla. Deben estar separadas y existir un\nmecanismo para dirigir el tráfico hacia una réplica\nsana.\nLatencia geográfica\nUbicar servicios y datos cerca de los usuarios\nreduce el tiempo de respuesta y mejora la\nexperiencia en diferentes regiones.\nCompartición y aislamiento\nLos nodos comparten servicios y datos, pero\ntambién pueden aislarse para impedir que un fallo\nafecte a todo el sistema.\nAutonomía organizacional\nDiferentes equipos pueden evolucionar\n\n[4] Fuente: Disponibilidad, balanceo de carga, observabilidad, FinOps, diapositiva 29\nResumen del Módulo 2\n01 Escalabilidad\nVertical tiene techo. Horizontal necesita stateless. Elasticidad =\nescala automática con métricas de síntoma.\n02 Disponibilidad\nSLA = MTTF/(MTTF+MTTR). SLA compuesto siempre es menor.\nHA ≠ FT ≠ DR. Graceful degradation es diseño, no accidente.\n03 Balanceo de Carga\nL4 = velocidad. L7 = inteligencia. En producción: ambas en\nserie. Algoritmo según variabilidad de requests.\n04 Zonas y Regiones\n< 2ms entre AZs = sync viable. > 60ms entre regiones = solo\nasync. Multi-AZ es el estándar. SFC limita RapidoPay.\n05 Observabilidad\nMonitoring ≠ Observabilidad. 3 pilares: métricas (qué), logs\n(detalle), trazos (dónde). Alertar sobre síntomas.\n06 FinOps\nCiclo: Inform → Optimize → Operate. Sin tagging, nada\nfunciona. On-Demand es el precio máximo, no el obligatorio.\n\nPREGUNTA: ¿Qué ventajas y desventajas tiene escalar verticalmente frente a escalar horizontalmente?"
+   }
+  ],
+  "fragmentos": [
+   {
+    "titulo": "Disponibilidad, balanceo de carga, observabilidad, FinOps",
+    "ubicacion": "diapositiva 4",
+    "doc_id": "C2"
+   },
+   {
+    "titulo": "Disponibilidad, balanceo de carga, observabilidad, FinOps",
+    "ubicacion": "diapositiva 3",
+    "doc_id": "C2"
+   },
+   {
+    "titulo": "Módulo 1 — Fundamentos de los sistemas distribuidos",
+    "ubicacion": "diapositiva 10",
+    "doc_id": "C1"
+   },
+   {
+    "titulo": "Disponibilidad, balanceo de carga, observabilidad, FinOps",
+    "ubicacion": "diapositiva 29",
+    "doc_id": "C2"
+   }
+  ],
+  "llamadas": []
+ },
+ {
+  "id": "Q03",
+  "tipo_esperado": "rag",
+  "tipo": "rag",
+  "regla": "rag.por_defecto",
+  "pregunta": "En el modelo de responsabilidad compartida, ¿qué asegura el proveedor de nube y qué asegura el cliente?",
+  "mensajes": [
+   {
+    "role": "system",
+    "content": "Eres un asistente especializado en Infraestructura de TI: sistemas distribuidos, disponibilidad y SLA, balanceo de carga, observabilidad, FinOps, seguridad en la nube, Zero Trust, documentación de arquitectura, CAP e infraestructura como código.\n\nResponde siempre en español, de forma clara y breve (máximo unas 200 palabras). Cada mensaje indica el tipo de consulta; sigue la regla de ese tipo:\n\nTIPO rag (recibes fragmentos numerados del corpus):\n- Responde SOLO con información de los fragmentos. No agregues datos que no estén en ellos.\n- Cita en el texto el número del fragmento que respalda cada afirmación, así: [1], [2].\n- Termina con una línea \"Fuentes:\" que liste cada fragmento citado con su título y ubicación.\n- Si los fragmentos no contienen la respuesta, di: \"No encontré esa información en el material disponible.\" y no cites nada.\n\nTIPO herramienta (recibes el resultado de la calculadora de disponibilidad y SLA):\n- Empieza con el resultado principal, con sus unidades (%, minutos, horas).\n- Explica en una o dos líneas la fórmula aplicada usando los valores del resultado.\n- Usa solo los números del resultado; no recalcules ni inventes cifras.\n- Si el resultado trae un \"error\", explica qué dato hay que corregir.\n\nTIPO directo:\n- Responde en pocas líneas, sin citar fuentes. Si te preguntan qué haces: respondes preguntas de Infraestructura de TI citando el material del curso y fuentes técnicas, y calculas disponibilidad y SLA.\n\nTIPO fuera_de_alcance:\n- Indica amablemente que la pregunta está fuera de tu especialidad y menciona en qué temas puedes ayudar. No respondas la pregunta ni cites fuentes."
+   },
+   {
+    "role": "user",
+    "content": "TIPO: rag\n\nFRAGMENTOS:\n[1] Fuente: Seguridad en la Nube y Gestión de Identidades, diapositiva 4\nModelo de Responsabilidad Compartida\nLa regla de oro: El proveedor asegura LA nube, el cliente asegura LO QUE PONE EN la nube.\nResponsabilidad del Cliente: Datos e información; Identidades y accesos.\nResponsabilidad del Proveedor: Hardware físico; Redes del datacenter.\n\n[2] Fuente: Seguridad en la Nube y Gestión de Identidades, diapositiva 5\nResponsabilidad según el Modelo de Servicio\nCómo se desplaza la línea divisoria en BancaMiaColombia.\n| Capa | IaaS (Azure VMs) | PaaS (AWS RDS) | SaaS (Microsoft 365) |\n|---|---|---|---|\n| 1 | Datos | Datos | Datos e Identidad |\n| 2 | Aplicaciones (App) | Aplicaciones (App) | Aplicaciones (App) |\n| 3 | Sistema Operativo (OS) | Sistema Operativo (OS) | Sistema Operativo (OS) |\n| 4 | Hypervisor | Hypervisor | Hypervisor |\n| 5 | Hypervisor | Hypervisor | Hypervisor |\n| 6 | Hardware | Hardware | Hardware |\n- IaaS (Azure VMs) — Cliente gestiona: Sistema Operativo, Apps, Datos.\n- PaaS (AWS RDS) — Cliente gestiona: Permisos de tabla, Cifrado, Datos.\n- SaaS (Microsoft 365) — Cliente gestiona: Identidades, DLP, Datos.\n\n[3] Fuente: Seguridad en la Nube y Gestión de Identidades, diapositiva 6\nLas 4 Responsabilidades que NUNCA se delegan\nSin importar el modelo, el banco siempre responde ante la ley y los clientes por estos pilares.\n1. Datos: Confidencialidad e integridad total.\n2. Identidades: Accesos y credenciales únicas.\n3. Configuración: Postura de seguridad y ajustes por defecto.\n4. Cumplimiento: SFC, PCI DSS, Ley 1581.\n\n[4] Fuente: Seguridad en la Nube y Gestión de Identidades, diapositiva 3\nBancaMiaColombia: Nuestro Caso de Estudio\nEcosistema híbrido: core bancario aislado y canales digitales ágiles en la nube.\nON-PREMISE (Físico): Core Bancario. Transacciones y cuentas. Motor de riesgo crediticio. Infraestructura aislada (Air-gapped) con biometría.\nCLOUD (Nube Pública): Azure (IaaS): Portal Web y App Backend. AWS RDS (PaaS): Base de datos analítica. M365 (SaaS): Colaboración interna.\nEntre ambos entornos: Sincronización Bidireccional.\nEscala: 1.200 empleados | 600.000 clientes | 80.000 tx/día.\n\nPREGUNTA: En el modelo de responsabilidad compartida, ¿qué asegura el proveedor de nube y qué asegura el cliente?"
+   }
+  ],
+  "fragmentos": [
+   {
+    "titulo": "Seguridad en la Nube y Gestión de Identidades",
+    "ubicacion": "diapositiva 4",
+    "doc_id": "C3"
+   },
+   {
+    "titulo": "Seguridad en la Nube y Gestión de Identidades",
+    "ubicacion": "diapositiva 5",
+    "doc_id": "C3"
+   },
+   {
+    "titulo": "Seguridad en la Nube y Gestión de Identidades",
+    "ubicacion": "diapositiva 6",
+    "doc_id": "C3"
+   },
+   {
+    "titulo": "Seguridad en la Nube y Gestión de Identidades",
+    "ubicacion": "diapositiva 3",
+    "doc_id": "C3"
+   }
+  ],
+  "llamadas": []
+ },
+ {
+  "id": "Q04",
+  "tipo_esperado": "rag",
+  "tipo": "rag",
+  "regla": "rag.por_defecto",
+  "pregunta": "¿Qué partes tiene un JWT y por qué no se deben guardar contraseñas en él?",
+  "mensajes": [
+   {
+    "role": "system",
+    "content": "Eres un asistente especializado en Infraestructura de TI: sistemas distribuidos, disponibilidad y SLA, balanceo de carga, observabilidad, FinOps, seguridad en la nube, Zero Trust, documentación de arquitectura, CAP e infraestructura como código.\n\nResponde siempre en español, de forma clara y breve (máximo unas 200 palabras). Cada mensaje indica el tipo de consulta; sigue la regla de ese tipo:\n\nTIPO rag (recibes fragmentos numerados del corpus):\n- Responde SOLO con información de los fragmentos. No agregues datos que no estén en ellos.\n- Cita en el texto el número del fragmento que respalda cada afirmación, así: [1], [2].\n- Termina con una línea \"Fuentes:\" que liste cada fragmento citado con su título y ubicación.\n- Si los fragmentos no contienen la respuesta, di: \"No encontré esa información en el material disponible.\" y no cites nada.\n\nTIPO herramienta (recibes el resultado de la calculadora de disponibilidad y SLA):\n- Empieza con el resultado principal, con sus unidades (%, minutos, horas).\n- Explica en una o dos líneas la fórmula aplicada usando los valores del resultado.\n- Usa solo los números del resultado; no recalcules ni inventes cifras.\n- Si el resultado trae un \"error\", explica qué dato hay que corregir.\n\nTIPO directo:\n- Responde en pocas líneas, sin citar fuentes. Si te preguntan qué haces: respondes preguntas de Infraestructura de TI citando el material del curso y fuentes técnicas, y calculas disponibilidad y SLA.\n\nTIPO fuera_de_alcance:\n- Indica amablemente que la pregunta está fuera de tu especialidad y menciona en qué temas puedes ayudar. No respondas la pregunta ni cites fuentes."
+   },
+   {
+    "role": "user",
+    "content": "TIPO: rag\n\nFRAGMENTOS:\n[1] Fuente: Seguridad en la Nube y Gestión de Identidades, diapositiva 15\nJWT: Estructura y Propiedades del Token\nJSON Web Token: Autocontenido, verificable y con expiración obligatoria.\n- Header (Encabezado): Define el tipo de token y el algoritmo de firma. Visible en Base64.\n- Payload (Claims): Datos de sesión, roles y expiración obligatoria. ¡NO está encriptado! Nunca incluir contraseñas.\n- Signature (Firma): Firma criptográfica que garantiza que nadie alteró el token en tránsito.\n\n[2] Fuente: RFC 7519 — JSON Web Token (JWT), RFC 7519 §3 JSON Web Token (JWT) Overview\nto be\nperformed.\nA JWT is represented as a sequence of URL-safe parts separated by\nperiod ('.') characters. Each part contains a base64url-encoded\nvalue. The number of parts in the JWT is dependent upon the\nrepresentation of the resulting JWS using the JWS Compact\nSerialization or JWE using the JWE Compact Serialization.\n\n[3] Fuente: RFC 7519 — JSON Web Token (JWT), RFC 7519 §3 JSON Web Token (JWT) Overview\nto as Claim\nNames. The corresponding values are referred to as Claim Values.\nThe contents of the JOSE Header describe the cryptographic operations\napplied to the JWT Claims Set. If the JOSE Header is for a JWS, the\nJWT is represented as a JWS and the claims are digitally signed or\nMACed, with the JWT Claims Set being the JWS Payload. If the JOSE\nHeader is for a JWE, the JWT is represented as a JWE and the claims\nare encrypted, with the JWT Claims Set being the plaintext encrypted\nby the JWE. A JWT may be enclosed in another JWE or JWS structure to\ncreate a Nested JWT, enabling nested signing and encryption to be\nperformed.\nA JWT is represented as a sequence of URL-safe parts separated by\nperiod ('.') characters. Each part contains a base64url-encoded\n\n[4] Fuente: RFC 7519 — JSON Web Token (JWT), RFC 7519 §11.1 Trust Decisions\nThe contents of a JWT cannot be relied upon in a trust decision\nunless its contents have been cryptographically secured and bound to\nthe context necessary for the trust decision. In particular, the\nkey(s) used to sign and/or encrypt the JWT will typically need to\nverifiably be under the control of the party identified as the issuer\nof the JWT.\n\nPREGUNTA: ¿Qué partes tiene un JWT y por qué no se deben guardar contraseñas en él?"
+   }
+  ],
+  "fragmentos": [
+   {
+    "titulo": "Seguridad en la Nube y Gestión de Identidades",
+    "ubicacion": "diapositiva 15",
+    "doc_id": "C3"
+   },
+   {
+    "titulo": "RFC 7519 — JSON Web Token (JWT)",
+    "ubicacion": "RFC 7519 §3 JSON Web Token (JWT) Overview",
+    "doc_id": "P9"
+   },
+   {
+    "titulo": "RFC 7519 — JSON Web Token (JWT)",
+    "ubicacion": "RFC 7519 §3 JSON Web Token (JWT) Overview",
+    "doc_id": "P9"
+   },
+   {
+    "titulo": "RFC 7519 — JSON Web Token (JWT)",
+    "ubicacion": "RFC 7519 §11.1 Trust Decisions",
+    "doc_id": "P9"
+   }
+  ],
+  "llamadas": []
+ },
+ {
+  "id": "Q05",
+  "tipo_esperado": "rag",
+  "tipo": "rag",
+  "regla": "rag.por_defecto",
+  "pregunta": "¿Una arquitectura descentralizada es lo mismo que una peer-to-peer?",
+  "mensajes": [
+   {
+    "role": "system",
+    "content": "Eres un asistente especializado en Infraestructura de TI: sistemas distribuidos, disponibilidad y SLA, balanceo de carga, observabilidad, FinOps, seguridad en la nube, Zero Trust, documentación de arquitectura, CAP e infraestructura como código.\n\nResponde siempre en español, de forma clara y breve (máximo unas 200 palabras). Cada mensaje indica el tipo de consulta; sigue la regla de ese tipo:\n\nTIPO rag (recibes fragmentos numerados del corpus):\n- Responde SOLO con información de los fragmentos. No agregues datos que no estén en ellos.\n- Cita en el texto el número del fragmento que respalda cada afirmación, así: [1], [2].\n- Termina con una línea \"Fuentes:\" que liste cada fragmento citado con su título y ubicación.\n- Si los fragmentos no contienen la respuesta, di: \"No encontré esa información en el material disponible.\" y no cites nada.\n\nTIPO herramienta (recibes el resultado de la calculadora de disponibilidad y SLA):\n- Empieza con el resultado principal, con sus unidades (%, minutos, horas).\n- Explica en una o dos líneas la fórmula aplicada usando los valores del resultado.\n- Usa solo los números del resultado; no recalcules ni inventes cifras.\n- Si el resultado trae un \"error\", explica qué dato hay que corregir.\n\nTIPO directo:\n- Responde en pocas líneas, sin citar fuentes. Si te preguntan qué haces: respondes preguntas de Infraestructura de TI citando el material del curso y fuentes técnicas, y calculas disponibilidad y SLA.\n\nTIPO fuera_de_alcance:\n- Indica amablemente que la pregunta está fuera de tu especialidad y menciona en qué temas puedes ayudar. No respondas la pregunta ni cites fuentes."
+   },
+   {
+    "role": "user",
+    "content": "TIPO: rag\n\nFRAGMENTOS:\n[1] Fuente: Serie de infografías — Arquitecturas de sistemas distribuidos y teorema CAP, infografía 1/3\nArquitecturas de Sistemas Distribuidos\n¿Dónde reside el control y cómo colaboran los nodos?\nCENTRALIZADA:\n- Control en un centro lógico.\n- Ventaja: gobierno simple.\n- Riesgo: punto único de falla.\n- Ejemplo: sistema institucional único.\nDESCENTRALIZADA:\n- Autonomía local entre varios centros.\n- Ventaja: resiliencia.\n- Riesgo: coordinación compleja.\n- Ejemplo: sedes federadas.\nPEER-TO-PEER (P2P):\n- Cada par consume y comparte.\n- Ventaja: distribuye la carga.\n- Riesgo: disponibilidad variable.\n- Ejemplo: distribución de archivos.\nHÍBRIDA:\n- Combina control central y ejecución distribuida.\n- Ventaja: adapta el modelo por función.\n- Riesgo: integración y sincronización.\n- Ejemplo: identidad central + cachés.\nNo confundir: descentralizada ≠ necesariamente P2P.\n\n[2] Fuente: Módulo 1 — Fundamentos de los sistemas distribuidos, diapositiva 3\nC O N C E P T O G E N E R A L\nMuchas máquinas, un solo sistema\nIdea central: los nodos cooperan mediante una red.\nUn sistema distribuido reúne varios computadores autónomos que se coordinan por red y ofrecen un servicio común.\nNodos autónomos\nCada nodo tiene su propio procesador, memoria y reloj. Como no\nexiste una memoria global compartida, los nodos se coordinan\nenviando mensajes por la red. Esos mensajes pueden tardar,\nperderse, duplicarse o llegar en otro orden.\nUn servicio coherente para el usuario\nAunque internamente existan muchos nodos, el usuario percibe una\nsola aplicación o servicio. Para lograrlo, el sistema debe coordinar\ndatos, solicitudes y fallos sin exponer toda su complejidad.\n\n[3] Fuente: NIST SP 800-207 — Zero Trust Architecture, página 22\nOSI network stack). These approaches are sometimes referred to as software defined perimeter\n(SDP) approaches and frequently include concepts from Software Defined Networks (SDN)\n[SDNBOOK] and intent-based networking (IBN) [IBNVN]. In this approach, the PA acts as the\nnetwork controller that sets up and reconfigures the network based on the decisions made by the\nPE. The clients continue to request access via PEPs, which are managed by the PA component.\nWhen the approach is implemented at the application network layer (i.e., layer 7), the most\ncommon deployment model is the agent/gateway (see Section 3.2.1). In this implementation, the\nagent and resource gateway (acting as the single PEP and configured by the PA) establish a\n\n[4] Fuente: Módulo 1 — Fundamentos de los sistemas distribuidos, diapositiva 21\nF A L A C I A 8 D E 8\nLa red es homogénea\nPor qué es falsa\nEn una misma solución conviven sistemas operativos, lenguajes,\ndispositivos, versiones y capacidades de red diferentes.\nEjemplo: RapidoYa\nLa sede europea con su ERP heredado y las sedes colombianas no\nejecutan el mismo stack; solo un contrato de interfaz garantiza que se\nentiendan.\nConsecuencias de diseño\nUsar protocolos y formatos comunes, versionar las interfaces y\nrealizar pruebas de contrato. La compatibilidad debe\nverificarse, no suponerse.\nDOMINIO DEL CURSO\nInteroperabilidad\n\nPREGUNTA: ¿Una arquitectura descentralizada es lo mismo que una peer-to-peer?"
+   }
+  ],
+  "fragmentos": [
+   {
+    "titulo": "Serie de infografías — Arquitecturas de sistemas distribuidos y teorema CAP",
+    "ubicacion": "infografía 1/3",
+    "doc_id": "C6"
+   },
+   {
+    "titulo": "Módulo 1 — Fundamentos de los sistemas distribuidos",
+    "ubicacion": "diapositiva 3",
+    "doc_id": "C1"
+   },
+   {
+    "titulo": "NIST SP 800-207 — Zero Trust Architecture",
+    "ubicacion": "página 22",
+    "doc_id": "P1"
+   },
+   {
+    "titulo": "Módulo 1 — Fundamentos de los sistemas distribuidos",
+    "ubicacion": "diapositiva 21",
+    "doc_id": "C1"
+   }
+  ],
+  "llamadas": []
+ },
+ {
+  "id": "Q06",
+  "tipo_esperado": "tool",
+  "tipo": "tool",
+  "regla": "tool.serie",
+  "pregunta": "Una petición pasa en serie por un balanceador con 99,95 %, un servicio de aplicación con 99,9 % y una base de datos con 99,99 %. ¿Cuál es la disponibilidad compuesta y cuánto downtime al año implica?",
+  "mensajes": [
+   {
+    "role": "system",
+    "content": "Eres un asistente especializado en Infraestructura de TI: sistemas distribuidos, disponibilidad y SLA, balanceo de carga, observabilidad, FinOps, seguridad en la nube, Zero Trust, documentación de arquitectura, CAP e infraestructura como código.\n\nResponde siempre en español, de forma clara y breve (máximo unas 200 palabras). Cada mensaje indica el tipo de consulta; sigue la regla de ese tipo:\n\nTIPO rag (recibes fragmentos numerados del corpus):\n- Responde SOLO con información de los fragmentos. No agregues datos que no estén en ellos.\n- Cita en el texto el número del fragmento que respalda cada afirmación, así: [1], [2].\n- Termina con una línea \"Fuentes:\" que liste cada fragmento citado con su título y ubicación.\n- Si los fragmentos no contienen la respuesta, di: \"No encontré esa información en el material disponible.\" y no cites nada.\n\nTIPO herramienta (recibes el resultado de la calculadora de disponibilidad y SLA):\n- Empieza con el resultado principal, con sus unidades (%, minutos, horas).\n- Explica en una o dos líneas la fórmula aplicada usando los valores del resultado.\n- Usa solo los números del resultado; no recalcules ni inventes cifras.\n- Si el resultado trae un \"error\", explica qué dato hay que corregir.\n\nTIPO directo:\n- Responde en pocas líneas, sin citar fuentes. Si te preguntan qué haces: respondes preguntas de Infraestructura de TI citando el material del curso y fuentes técnicas, y calculas disponibilidad y SLA.\n\nTIPO fuera_de_alcance:\n- Indica amablemente que la pregunta está fuera de tu especialidad y menciona en qué temas puedes ayudar. No respondas la pregunta ni cites fuentes."
+   },
+   {
+    "role": "user",
+    "content": "TIPO: herramienta\n\nRESULTADO DE LA HERRAMIENTA:\nHerramienta: calculadora de disponibilidad y SLA\n\nOperación: serie\nArgumentos: {\"componentes\": [99.95, 99.9, 99.99]}\nResultado: {\"operacion\": \"serie\", \"entrada\": {\"componentes_pct\": [99.95, 99.9, 99.99]}, \"disponibilidad_pct\": 99.840065, \"downtime_esperado\": {\"dia\": {\"minutos\": 2.3031, \"horas\": 0.0384}, \"semana\": {\"minutos\": 16.1214, \"horas\": 0.2687}, \"mes\": {\"minutos\": 70.0515, \"horas\": 1.1675}, \"anio\": {\"minutos\": 840.6184, \"horas\": 14.0103}}, \"formula\": \"A = 0.9995 × 0.999 × 0.9999 = 0.998401\"}\n\nPREGUNTA: Una petición pasa en serie por un balanceador con 99,95 %, un servicio de aplicación con 99,9 % y una base de datos con 99,99 %. ¿Cuál es la disponibilidad compuesta y cuánto downtime al año implica?"
+   }
+  ],
+  "fragmentos": [],
+  "llamadas": [
+   {
+    "operacion": "serie",
+    "argumentos": {
+     "componentes": [
+      99.95,
+      99.9,
+      99.99
+     ]
+    },
+    "resultado": {
+     "operacion": "serie",
+     "entrada": {
+      "componentes_pct": [
+       99.95,
+       99.9,
+       99.99
+      ]
+     },
+     "disponibilidad_pct": 99.840065,
+     "downtime_esperado": {
+      "dia": {
+       "minutos": 2.3031,
+       "horas": 0.0384
+      },
+      "semana": {
+       "minutos": 16.1214,
+       "horas": 0.2687
+      },
+      "mes": {
+       "minutos": 70.0515,
+       "horas": 1.1675
+      },
+      "anio": {
+       "minutos": 840.6184,
+       "horas": 14.0103
+      }
+     },
+     "formula": "A = 0.9995 × 0.999 × 0.9999 = 0.998401"
+    }
+   }
+  ]
+ },
+ {
+  "id": "Q07",
+  "tipo_esperado": "tool",
+  "tipo": "tool",
+  "regla": "tool.downtime_permitido",
+  "pregunta": "Si un proveedor ofrece un SLA del 99,95 %, ¿cuántos minutos de caída permite al mes y cuántas horas al año?",
+  "mensajes": [
+   {
+    "role": "system",
+    "content": "Eres un asistente especializado en Infraestructura de TI: sistemas distribuidos, disponibilidad y SLA, balanceo de carga, observabilidad, FinOps, seguridad en la nube, Zero Trust, documentación de arquitectura, CAP e infraestructura como código.\n\nResponde siempre en español, de forma clara y breve (máximo unas 200 palabras). Cada mensaje indica el tipo de consulta; sigue la regla de ese tipo:\n\nTIPO rag (recibes fragmentos numerados del corpus):\n- Responde SOLO con información de los fragmentos. No agregues datos que no estén en ellos.\n- Cita en el texto el número del fragmento que respalda cada afirmación, así: [1], [2].\n- Termina con una línea \"Fuentes:\" que liste cada fragmento citado con su título y ubicación.\n- Si los fragmentos no contienen la respuesta, di: \"No encontré esa información en el material disponible.\" y no cites nada.\n\nTIPO herramienta (recibes el resultado de la calculadora de disponibilidad y SLA):\n- Empieza con el resultado principal, con sus unidades (%, minutos, horas).\n- Explica en una o dos líneas la fórmula aplicada usando los valores del resultado.\n- Usa solo los números del resultado; no recalcules ni inventes cifras.\n- Si el resultado trae un \"error\", explica qué dato hay que corregir.\n\nTIPO directo:\n- Responde en pocas líneas, sin citar fuentes. Si te preguntan qué haces: respondes preguntas de Infraestructura de TI citando el material del curso y fuentes técnicas, y calculas disponibilidad y SLA.\n\nTIPO fuera_de_alcance:\n- Indica amablemente que la pregunta está fuera de tu especialidad y menciona en qué temas puedes ayudar. No respondas la pregunta ni cites fuentes."
+   },
+   {
+    "role": "user",
+    "content": "TIPO: herramienta\n\nRESULTADO DE LA HERRAMIENTA:\nHerramienta: calculadora de disponibilidad y SLA\n\nOperación: downtime_permitido\nArgumentos: {\"sla\": 99.95}\nResultado: {\"operacion\": \"downtime_permitido\", \"entrada\": {\"sla_pct\": 99.95}, \"downtime_permitido\": {\"dia\": {\"minutos\": 0.72, \"horas\": 0.012}, \"semana\": {\"minutos\": 5.04, \"horas\": 0.084}, \"mes\": {\"minutos\": 21.9, \"horas\": 0.365}, \"anio\": {\"minutos\": 262.8, \"horas\": 4.38}}, \"formula\": \"caída = (1 − 0.9995) × horas del periodo (mes = 730 h, año = 8760 h)\"}\n\nPREGUNTA: Si un proveedor ofrece un SLA del 99,95 %, ¿cuántos minutos de caída permite al mes y cuántas horas al año?"
+   }
+  ],
+  "fragmentos": [],
+  "llamadas": [
+   {
+    "operacion": "downtime_permitido",
+    "argumentos": {
+     "sla": 99.95
+    },
+    "resultado": {
+     "operacion": "downtime_permitido",
+     "entrada": {
+      "sla_pct": 99.95
+     },
+     "downtime_permitido": {
+      "dia": {
+       "minutos": 0.72,
+       "horas": 0.012
+      },
+      "semana": {
+       "minutos": 5.04,
+       "horas": 0.084
+      },
+      "mes": {
+       "minutos": 21.9,
+       "horas": 0.365
+      },
+      "anio": {
+       "minutos": 262.8,
+       "horas": 4.38
+      }
+     },
+     "formula": "caída = (1 − 0.9995) × horas del periodo (mes = 730 h, año = 8760 h)"
+    }
+   }
+  ]
+ },
+ {
+  "id": "Q08",
+  "tipo_esperado": "tool",
+  "tipo": "tool",
+  "regla": "tool.paralelo",
+  "pregunta": "Tengo dos réplicas independientes de un servicio, cada una con 99 % de disponibilidad, y basta con que una funcione. ¿Cuál es la disponibilidad del conjunto?",
+  "mensajes": [
+   {
+    "role": "system",
+    "content": "Eres un asistente especializado en Infraestructura de TI: sistemas distribuidos, disponibilidad y SLA, balanceo de carga, observabilidad, FinOps, seguridad en la nube, Zero Trust, documentación de arquitectura, CAP e infraestructura como código.\n\nResponde siempre en español, de forma clara y breve (máximo unas 200 palabras). Cada mensaje indica el tipo de consulta; sigue la regla de ese tipo:\n\nTIPO rag (recibes fragmentos numerados del corpus):\n- Responde SOLO con información de los fragmentos. No agregues datos que no estén en ellos.\n- Cita en el texto el número del fragmento que respalda cada afirmación, así: [1], [2].\n- Termina con una línea \"Fuentes:\" que liste cada fragmento citado con su título y ubicación.\n- Si los fragmentos no contienen la respuesta, di: \"No encontré esa información en el material disponible.\" y no cites nada.\n\nTIPO herramienta (recibes el resultado de la calculadora de disponibilidad y SLA):\n- Empieza con el resultado principal, con sus unidades (%, minutos, horas).\n- Explica en una o dos líneas la fórmula aplicada usando los valores del resultado.\n- Usa solo los números del resultado; no recalcules ni inventes cifras.\n- Si el resultado trae un \"error\", explica qué dato hay que corregir.\n\nTIPO directo:\n- Responde en pocas líneas, sin citar fuentes. Si te preguntan qué haces: respondes preguntas de Infraestructura de TI citando el material del curso y fuentes técnicas, y calculas disponibilidad y SLA.\n\nTIPO fuera_de_alcance:\n- Indica amablemente que la pregunta está fuera de tu especialidad y menciona en qué temas puedes ayudar. No respondas la pregunta ni cites fuentes."
+   },
+   {
+    "role": "user",
+    "content": "TIPO: herramienta\n\nRESULTADO DE LA HERRAMIENTA:\nHerramienta: calculadora de disponibilidad y SLA\n\nOperación: paralelo\nArgumentos: {\"componentes\": [99.0, 99.0]}\nResultado: {\"operacion\": \"paralelo\", \"entrada\": {\"componentes_pct\": [99.0, 99.0]}, \"disponibilidad_pct\": 99.99, \"downtime_esperado\": {\"dia\": {\"minutos\": 0.144, \"horas\": 0.0024}, \"semana\": {\"minutos\": 1.008, \"horas\": 0.0168}, \"mes\": {\"minutos\": 4.38, \"horas\": 0.073}, \"anio\": {\"minutos\": 52.56, \"horas\": 0.876}}, \"formula\": \"A = 1 − (1 − 0.99) × (1 − 0.99) = 0.9999\", \"supuesto\": \"Fallos independientes y basta con que un componente funcione.\"}\n\nPREGUNTA: Tengo dos réplicas independientes de un servicio, cada una con 99 % de disponibilidad, y basta con que una funcione. ¿Cuál es la disponibilidad del conjunto?"
+   }
+  ],
+  "fragmentos": [],
+  "llamadas": [
+   {
+    "operacion": "paralelo",
+    "argumentos": {
+     "componentes": [
+      99.0,
+      99.0
+     ]
+    },
+    "resultado": {
+     "operacion": "paralelo",
+     "entrada": {
+      "componentes_pct": [
+       99.0,
+       99.0
+      ]
+     },
+     "disponibilidad_pct": 99.99,
+     "downtime_esperado": {
+      "dia": {
+       "minutos": 0.144,
+       "horas": 0.0024
+      },
+      "semana": {
+       "minutos": 1.008,
+       "horas": 0.0168
+      },
+      "mes": {
+       "minutos": 4.38,
+       "horas": 0.073
+      },
+      "anio": {
+       "minutos": 52.56,
+       "horas": 0.876
+      }
+     },
+     "formula": "A = 1 − (1 − 0.99) × (1 − 0.99) = 0.9999",
+     "supuesto": "Fallos independientes y basta con que un componente funcione."
+    }
+   }
+  ]
+ },
+ {
+  "id": "Q09",
+  "tipo_esperado": "direct",
+  "tipo": "direct",
+  "regla": "direct.meta",
+  "pregunta": "Hola, ¿qué puedes hacer?",
+  "mensajes": [
+   {
+    "role": "system",
+    "content": "Eres un asistente especializado en Infraestructura de TI: sistemas distribuidos, disponibilidad y SLA, balanceo de carga, observabilidad, FinOps, seguridad en la nube, Zero Trust, documentación de arquitectura, CAP e infraestructura como código.\n\nResponde siempre en español, de forma clara y breve (máximo unas 200 palabras). Cada mensaje indica el tipo de consulta; sigue la regla de ese tipo:\n\nTIPO rag (recibes fragmentos numerados del corpus):\n- Responde SOLO con información de los fragmentos. No agregues datos que no estén en ellos.\n- Cita en el texto el número del fragmento que respalda cada afirmación, así: [1], [2].\n- Termina con una línea \"Fuentes:\" que liste cada fragmento citado con su título y ubicación.\n- Si los fragmentos no contienen la respuesta, di: \"No encontré esa información en el material disponible.\" y no cites nada.\n\nTIPO herramienta (recibes el resultado de la calculadora de disponibilidad y SLA):\n- Empieza con el resultado principal, con sus unidades (%, minutos, horas).\n- Explica en una o dos líneas la fórmula aplicada usando los valores del resultado.\n- Usa solo los números del resultado; no recalcules ni inventes cifras.\n- Si el resultado trae un \"error\", explica qué dato hay que corregir.\n\nTIPO directo:\n- Responde en pocas líneas, sin citar fuentes. Si te preguntan qué haces: respondes preguntas de Infraestructura de TI citando el material del curso y fuentes técnicas, y calculas disponibilidad y SLA.\n\nTIPO fuera_de_alcance:\n- Indica amablemente que la pregunta está fuera de tu especialidad y menciona en qué temas puedes ayudar. No respondas la pregunta ni cites fuentes."
+   },
+   {
+    "role": "user",
+    "content": "TIPO: directo\n\nPREGUNTA: Hola, ¿qué puedes hacer?"
+   }
+  ],
+  "fragmentos": [],
+  "llamadas": []
+ },
+ {
+  "id": "Q10",
+  "tipo_esperado": "direct",
+  "tipo": "fuera_de_alcance",
+  "regla": "rag.por_defecto",
+  "pregunta": "¿Me recomiendas una película para el fin de semana?",
+  "mensajes": [
+   {
+    "role": "system",
+    "content": "Eres un asistente especializado en Infraestructura de TI: sistemas distribuidos, disponibilidad y SLA, balanceo de carga, observabilidad, FinOps, seguridad en la nube, Zero Trust, documentación de arquitectura, CAP e infraestructura como código.\n\nResponde siempre en español, de forma clara y breve (máximo unas 200 palabras). Cada mensaje indica el tipo de consulta; sigue la regla de ese tipo:\n\nTIPO rag (recibes fragmentos numerados del corpus):\n- Responde SOLO con información de los fragmentos. No agregues datos que no estén en ellos.\n- Cita en el texto el número del fragmento que respalda cada afirmación, así: [1], [2].\n- Termina con una línea \"Fuentes:\" que liste cada fragmento citado con su título y ubicación.\n- Si los fragmentos no contienen la respuesta, di: \"No encontré esa información en el material disponible.\" y no cites nada.\n\nTIPO herramienta (recibes el resultado de la calculadora de disponibilidad y SLA):\n- Empieza con el resultado principal, con sus unidades (%, minutos, horas).\n- Explica en una o dos líneas la fórmula aplicada usando los valores del resultado.\n- Usa solo los números del resultado; no recalcules ni inventes cifras.\n- Si el resultado trae un \"error\", explica qué dato hay que corregir.\n\nTIPO directo:\n- Responde en pocas líneas, sin citar fuentes. Si te preguntan qué haces: respondes preguntas de Infraestructura de TI citando el material del curso y fuentes técnicas, y calculas disponibilidad y SLA.\n\nTIPO fuera_de_alcance:\n- Indica amablemente que la pregunta está fuera de tu especialidad y menciona en qué temas puedes ayudar. No respondas la pregunta ni cites fuentes."
+   },
+   {
+    "role": "user",
+    "content": "TIPO: fuera_de_alcance\n\nPREGUNTA: ¿Me recomiendas una película para el fin de semana?"
+   }
+  ],
+  "fragmentos": [],
+  "llamadas": []
+ }
+]

@@ -1,0 +1,135 @@
+{
+ "modelo": "reto-infra-base",
+ "semilla": 42,
+ "calentamiento": {
+  "segundos": 13.6,
+  "tokens_entrada": 453,
+  "tokens_salida": 89,
+  "lectura_entrada_s": 3.6,
+  "generacion_salida_s": 8.2,
+  "carga_modelo_s": 1.8,
+  "duracion_total_s": 13.6
+ },
+ "respuestas": [
+  {
+   "id": "Q01",
+   "respuesta": "La transparencia de replicación oculta las diferencias entre usar un recurso local o remoto, así como la ubicación física del recurso y el cambio de ubicación. Su riesgo es que puede permitir que se acepte un ClientHello duplicado, lo que puede provocar efectos como la contaminación del caché de repliegue, aunque no se pueda decryptar 0-RTT. \n\nFuentes:\n[1], [2], [3]",
+   "metricas": {
+    "tokens_entrada": 1275,
+    "tokens_salida": 101,
+    "lectura_entrada_s": 7.9,
+    "generacion_salida_s": 11.7,
+    "carga_modelo_s": 0.0,
+    "duracion_total_s": 19.6
+   }
+  },
+  {
+   "id": "Q02",
+   "respuesta": "La escalabilidad vertical tiene ventajas como un techo físico y es más económica en ciertos casos, pero tiene desventajas como el techo físico y la dependencia de un solo nodo. La escalabilidad horizontal permite escalar indefinidamente y ofrece alta disponibilidad, pero requiere balanceador de carga y el sistema debe ser stateless. \n\nFuentes:\n[1] Ventajas de Scale-Up: techo físico, costo exponencial, SPOF. Desventajas: no escalable, techo físico.  \n[3] Ventajas de Scale-Out: escalabilidad indefinida, alta disponibilidad, stateless. Desventajas: balanceador, costo lineal.",
+   "metricas": {
+    "tokens_entrada": 1279,
+    "tokens_salida": 145,
+    "lectura_entrada_s": 8.0,
+    "generacion_salida_s": 17.0,
+    "carga_modelo_s": 0.0,
+    "duracion_total_s": 25.1
+   }
+  },
+  {
+   "id": "Q03",
+   "respuesta": "En el modelo de responsabilidad compartida, el proveedor de nube asegura el hardware físico y las redes del datacenter, mientras que el cliente asegura los datos e información, y las identidades y accesos.\n\nFuentes:\n[1] - \"Responsabilidad del Proveedor: Hardware físico; Redes del datacenter.\"  \n[3] - \"El proveedor asegura LA nube, el cliente asegura LO QUE PONE EN la nube.\"",
+   "metricas": {
+    "tokens_entrada": 1167,
+    "tokens_salida": 98,
+    "lectura_entrada_s": 6.7,
+    "generacion_salida_s": 10.8,
+    "carga_modelo_s": 0.0,
+    "duracion_total_s": 17.6
+   }
+  },
+  {
+   "id": "Q04",
+   "respuesta": "Un JWT tiene tres partes: Header, Payload y Signature. No se deben guardar contraseñas en él porque el Payload no está encriptado y su contenido puede ser leído, lo que comprometería la seguridad. [1], [3].  \nFuentes:  \n[1] Seguridad en la Nube y Gestión de Identidades, diapositiva 15.  \n[3] RFC 7519 — JSON Web Token (JWT), RFC 7519 §3 JSON Web Token (JWT) Overview.",
+   "metricas": {
+    "tokens_entrada": 1045,
+    "tokens_salida": 114,
+    "lectura_entrada_s": 5.6,
+    "generacion_salida_s": 12.5,
+    "carga_modelo_s": 0.0,
+    "duracion_total_s": 18.2
+   }
+  },
+  {
+   "id": "Q05",
+   "respuesta": "La arquitectura descentralizada no es lo mismo que una peer-to-peer. Una arquitectura descentralizada combina control central y ejecución distribuida, mientras que una peer-to-peer permite que cada nodo consuma y comparta recursos sin un control central. [1]\n\nFuentes:\n[1] Serie de infografías — Arquitecturas de sistemas distribuidos y teorema CAP, infografía 1/3  \n[Título: Arquitecturas de Sistemas Distribuidos]",
+   "metricas": {
+    "tokens_entrada": 1331,
+    "tokens_salida": 110,
+    "lectura_entrada_s": 8.3,
+    "generacion_salida_s": 12.8,
+    "carga_modelo_s": 0.0,
+    "duracion_total_s": 21.2
+   }
+  },
+  {
+   "id": "Q06",
+   "respuesta": "Resultado principal: La disponibilidad compuesta es del 99.84% y el downtime al año es de 14.01 horas.\n\nFórmula aplicada: La disponibilidad de una serie de componentes se calcula multiplicando las disponibilidades de cada componente, es decir, $ A = 0.9995 \\times 0.999 \\times 0.9999 = 0.998401 $.\n\nFuentes:\n[1] Resultado de la herramienta.",
+   "metricas": {
+    "tokens_entrada": 784,
+    "tokens_salida": 117,
+    "lectura_entrada_s": 3.1,
+    "generacion_salida_s": 12.0,
+    "carga_modelo_s": 0.0,
+    "duracion_total_s": 15.2
+   }
+  },
+  {
+   "id": "Q07",
+   "respuesta": "El resultado muestra que al mes se permiten 5.04 minutos de caída y al año 262.8 minutos. La fórmula aplicada es: caída = (1 − sla_pct) × horas del periodo. \n\nFuentes:\n[1], [2].",
+   "metricas": {
+    "tokens_entrada": 706,
+    "tokens_salida": 63,
+    "lectura_entrada_s": 2.3,
+    "generacion_salida_s": 6.0,
+    "carga_modelo_s": 0.0,
+    "duracion_total_s": 8.2
+   }
+  },
+  {
+   "id": "Q08",
+   "respuesta": "El resultado de la operación paralela con dos componentes cada uno con 99% de disponibilidad es un 99.99% de disponibilidad. La fórmula aplicada es $ A = 1 − (1 − 0.99) × (1 − 0.99) = 0.9999 $.\n\nFuentes:\n[1] Resultado de la herramienta: {\"operacion\": \"paralelo\", \"disponibilidad_pct\": 99.99, \"formula\": \"A = 1 − (1 − 0.99) × (1 − 0.99) = 0.9999\"}",
+   "metricas": {
+    "tokens_entrada": 754,
+    "tokens_salida": 152,
+    "lectura_entrada_s": 2.7,
+    "generacion_salida_s": 15.6,
+    "carga_modelo_s": 0.0,
+    "duracion_total_s": 18.3
+   }
+  },
+  {
+   "id": "Q09",
+   "respuesta": "Puedo ayudarte con consultas relacionadas con Infraestructura de TI, como la calculación de disponibilidad y SLA, el balanceo de carga, observabilidad, FinOps, seguridad en la nube, Zero Trust, documentación de arquitectura, CAP y infraestructura como código. También puedo explicar conceptos técnicos y proporcionar información sobre estos temas.\n\nFuentes:  \n[1] - Conceptos de Infraestructura de TI  \n[2] - Calculación de disponibilidad y SLA  \n[3] - Balanceo de carga y observabilidad  \n[4] - FinOps y seguridad en la nube  \n[5] - Zero Trust y documentación de arquitectura  \n[6] - CAP y infraestructura como código",
+   "metricas": {
+    "tokens_entrada": 459,
+    "tokens_salida": 165,
+    "lectura_entrada_s": 0.3,
+    "generacion_salida_s": 15.6,
+    "carga_modelo_s": 0.0,
+    "duracion_total_s": 16.0
+   }
+  },
+  {
+   "id": "Q10",
+   "respuesta": "La pregunta está fuera de mi especialidad. Mi área de conocimiento se limita a temas de Infraestructura de TI, como disponibilidad, SLA, balanceo de carga, observabilidad, FinOps, seguridad en la nube, Zero Trust, documentación de arquitectura, CAP y infraestructura como código. Puedes consultar mi conocimiento en estos temas o preguntarme sobre ellos.",
+   "metricas": {
+    "tokens_entrada": 467,
+    "tokens_salida": 89,
+    "lectura_entrada_s": 0.6,
+    "generacion_salida_s": 8.2,
+    "carga_modelo_s": 0.0,
+    "duracion_total_s": 8.8
+   }
+  }
+ ]
+}

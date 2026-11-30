@@ -1,0 +1,135 @@
+{
+ "modelo": "reto-infra-ajustado",
+ "semilla": 42,
+ "calentamiento": {
+  "segundos": 8.3,
+  "tokens_entrada": 453,
+  "tokens_salida": 26,
+  "lectura_entrada_s": 3.5,
+  "generacion_salida_s": 2.2,
+  "carga_modelo_s": 2.5,
+  "duracion_total_s": 8.3
+ },
+ "respuestas": [
+  {
+   "id": "Q01",
+   "respuesta": "La transparencia de replicación oculta las diferencias entre usar un recurso local o remoto, la ubicación física del recurso, la migración o la replicación de un recurso [1]. Su riesgo es que al no manejarse explícitamente, una llamada remota pueda parecer una función local, pero dependa de la red y de otro nodo, y pueda tardar, fallar o ejecutarse más de una vez [1].\n\nFuentes:\n[1] Módulo 1 — Fundamentos de los sistemas distribuidos, diapositiva 9\n[1] RFC 9846 — The Transport Layer Security (TLS) Protocol Version 1.3, RFC 9846 §8.2 Client Hello Recording",
+   "metricas": {
+    "tokens_entrada": 1275,
+    "tokens_salida": 166,
+    "lectura_entrada_s": 7.7,
+    "generacion_salida_s": 19.1,
+    "carga_modelo_s": 0.0,
+    "duracion_total_s": 26.8
+   }
+  },
+  {
+   "id": "Q02",
+   "respuesta": "Escalabilidad vertical tiene un techo físico y es SPOF; escalabilidad horizontal no tiene techo físico y es nativa de alta disponibilidad, pero requiere balanceador de carga y que la app sea stateless [1].\n\nFuentes:\n[1] Disponibilidad, balanceo de carga, observabilidad, FinOps, diapositiva 4\n[2] Disponibilidad, balanceo de carga, observabilidad, FinOps, diapositiva 3",
+   "metricas": {
+    "tokens_entrada": 1279,
+    "tokens_salida": 102,
+    "lectura_entrada_s": 7.7,
+    "generacion_salida_s": 11.7,
+    "carga_modelo_s": 0.0,
+    "duracion_total_s": 19.5
+   }
+  },
+  {
+   "id": "Q03",
+   "respuesta": "En el modelo de responsabilidad compartida, el proveedor asegura **la nube** y el cliente asegura **lo que pone en la nube** [1].\n\nEl proveedor asegura:\n- El hardware físico.\n- Las redes del datacenter.\n\nEl cliente asegura:\n- Los datos e información.\n- Las identidades y accesos [1].\n\nFuentes:\n[1] Seguridad en la Nube y Gestión de Identidades, diapositiva 4",
+   "metricas": {
+    "tokens_entrada": 1167,
+    "tokens_salida": 102,
+    "lectura_entrada_s": 6.5,
+    "generacion_salida_s": 11.0,
+    "carga_modelo_s": 0.0,
+    "duracion_total_s": 17.6
+   }
+  },
+  {
+   "id": "Q04",
+   "respuesta": "Un JWT tiene tres partes: Header, Payload y Signature [1].\n\nEl Header define el tipo de token y el algoritmo de firma, y está visible en Base64 [1]. El Payload contiene datos de sesión, roles y expiración obligatoria, pero no está encriptado [1]. La Signature es la firma criptográfica que garantiza que nadie alteró el token en tránsito [1].\n\nNo se deben guardar contraseñas en él porque el Payload no está encriptado [1].\n\nFuentes:\n[1] Seguridad en la Nube y Gestión de Identidades, diapositiva 15",
+   "metricas": {
+    "tokens_entrada": 1045,
+    "tokens_salida": 137,
+    "lectura_entrada_s": 5.3,
+    "generacion_salida_s": 14.8,
+    "carga_modelo_s": 0.0,
+    "duracion_total_s": 20.2
+   }
+  },
+  {
+   "id": "Q05",
+   "respuesta": "No, una arquitectura descentralizada no es lo mismo que una peer-to-peer [1].\n\nUna arquitectura descentralizada combina control central y ejecución distribuida, adaptándose por función [1]. Una peer-to-peer combina consumo y comparto, pero su disponibilidad varía [1].\n\nUna arquitectura descentralizada no necesariamente es peer-to-peer, y viceversa [1].\n\nFuentes:\n[1] Serie de infografías — Arquitecturas de sistemas distribuidos y teorema CAP, infografía 1/3",
+   "metricas": {
+    "tokens_entrada": 1331,
+    "tokens_salida": 125,
+    "lectura_entrada_s": 7.9,
+    "generacion_salida_s": 14.4,
+    "carga_modelo_s": 0.0,
+    "duracion_total_s": 22.4
+   }
+  },
+  {
+   "id": "Q06",
+   "respuesta": "La disponibilidad compuesta es de **99,8401 %**.\n\nEl downtime esperado al año es de **14,01 h**.\n\nSe calcula como A = 0,9995 × 0,999 × 0,9999 = 0,998401.\n\nFuentes:\n[1] calculadora de disponibilidad y SLA",
+   "metricas": {
+    "tokens_entrada": 784,
+    "tokens_salida": 89,
+    "lectura_entrada_s": 3.0,
+    "generacion_salida_s": 9.0,
+    "carga_modelo_s": 0.0,
+    "duracion_total_s": 12.0
+   }
+  },
+  {
+   "id": "Q07",
+   "respuesta": "Al mes, el SLA permite 21,9 min de caída y al año 4,38 h.\n\nSe calcula como caída = (1 − 0,9995) × horas del periodo (mes = 730 h, año = 8760 h).\n\nFuentes:\n[1] calculadora de disponibilidad y SLA",
+   "metricas": {
+    "tokens_entrada": 706,
+    "tokens_salida": 81,
+    "lectura_entrada_s": 2.1,
+    "generacion_salida_s": 7.7,
+    "carga_modelo_s": 0.0,
+    "duracion_total_s": 9.8
+   }
+  },
+  {
+   "id": "Q08",
+   "respuesta": "La disponibilidad del conjunto es de **99,99 %**.\n\nSe calcula como A = 1 − (1 − 0,99) × (1 − 0,99) = 0,9999.\n\nSe supone que los fallos son independientes y basta con que una funcione.\n\nFuentes:\n[1] Calculadora de disponibilidad y SLA",
+   "metricas": {
+    "tokens_entrada": 754,
+    "tokens_salida": 87,
+    "lectura_entrada_s": 2.6,
+    "generacion_salida_s": 8.7,
+    "carga_modelo_s": 0.0,
+    "duracion_total_s": 11.3
+   }
+  },
+  {
+   "id": "Q09",
+   "respuesta": "Puedo ayudarte con preguntas de Infraestructura de TI, como disponibilidad, SLA, balanceo de carga, observabilidad, FinOps, seguridad en la nube, Zero Trust, documentación de arquitectura, CAP o infraestructura como código. También calculo disponibilidad y SLA con la calculadora de disponibilidad y SLA.\n\n¿Qué necesitas?",
+   "metricas": {
+    "tokens_entrada": 459,
+    "tokens_salida": 84,
+    "lectura_entrada_s": 0.3,
+    "generacion_salida_s": 7.7,
+    "carga_modelo_s": 0.0,
+    "duracion_total_s": 8.0
+   }
+  },
+  {
+   "id": "Q10",
+   "respuesta": "No puedo ayudarte con recomendaciones de películas, porque eso está fuera de mi especialidad. Puedo ayudarte con temas de Infraestructura de TI, como disponibilidad, SLA, CAP, observabilidad, seguridad en la nube, etc.",
+   "metricas": {
+    "tokens_entrada": 467,
+    "tokens_salida": 56,
+    "lectura_entrada_s": 0.6,
+    "generacion_salida_s": 4.9,
+    "carga_modelo_s": 0.0,
+    "duracion_total_s": 5.5
+   }
+  }
+ ]
+}

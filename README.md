@@ -92,6 +92,44 @@ Construcción: `python -m dataset.construir_entradas` → `python -m dataset.ens
 
 **Verificación de la plantilla** (`python -m eval.verificar_plantilla reto-infra-base reto-infra-ajustado`): se compara la salida de `/api/chat` (plantilla del Modelfile) con la de `/api/generate` en modo raw con el texto armado exactamente como en el entrenamiento, con temperatura 0. Las salidas coinciden en los dos modelos y el texto mide lo mismo (453 tokens). **Hallazgo:** si no se envía `think: false`, Ollama reconoce a Qwen3 como modelo con razonamiento e ignora el bloque `<think></think>` vacío de la plantilla (449 tokens en lugar de 453), y el modelo se pone a razonar en inglés. Por eso el generador envía siempre `think: false`.
 
+## Comparación: modelo base vs modelo ajustado
+
+- **Criterio:** `docs/criterio_comparacion.md`, congelado en el commit `1216681` (2026-11-30 14:56) **antes** de generar cualquier respuesta. Mide formato, estructura, uso correcto de la herramienta y citación de fuentes, no conocimiento factual. Son 3 dimensiones de 0 a 2 puntos por pregunta, 60 puntos en total, con puntuación automática (`eval/comparacion.py`, probada con `tests/test_comparacion.py`).
+- **Condiciones:** las mismas 10 preguntas (`data/comparison_questions.json`), el mismo prompt de sistema, **los mismos fragmentos y resultados de herramienta** (armados una sola vez en `data/comparacion/entradas.json`), los mismos parámetros (temperatura 0,2, semilla 42, `think: false`), la misma plantilla y la misma cuantización (Q4_K_M), en el mismo VPS con un modelo cargado a la vez. Solo cambian los pesos.
+
+| Tipo | Preguntas | Base | **Ajustado** |
+|---|---|---|---|
+| RAG | 5 | 20/30 | **28/30** |
+| Herramienta | 3 | 10/18 | **15/18** |
+| Directa | 1 | 3/6 | **6/6** |
+| Fuera de alcance | 1 | 6/6 | **6/6** |
+| **Total** | 10 | **39/60 (65 %)** | **55/60 (92 %)** |
+
+**Lo que corrigió el fine-tuning:**
+- **Citas en el texto (R1):** el base no citó en 3 de las 5 preguntas RAG; el ajustado citó en las 5.
+- **"Fuentes" con título y ubicación (R2):** el base escribió "Fuentes: [1], [2], [3]" sin títulos; el ajustado listó título y ubicación exactos en 3 de 5, y en las otras 2 tuvo un error menor (una línea repetida, una fuente listada sin citar).
+- **Herramienta:** el base usó LaTeX, copió JSON crudo e **inventó una cifra** (Q07: 5,04 min/mes, frente a 21,9); el ajustado presentó las tres cifras correctas, con la fórmula y sus valores.
+- **Respuesta directa:** el base agregó "Fuentes" a un saludo; el ajustado no.
+
+**Lo que no corrigió:**
+- El ajustado sigue agregando "Fuentes: [1] calculadora…" en las respuestas de herramienta (H3 = 1 en las tres), aunque ningún ejemplo de herramienta del dataset lo hace.
+- En una prueba previa en producción, el ajustado presentó una vez la cifra de otro periodo (525,6 min, que es el valor anual, como si fuera mensual). Un modelo de 1.7B puede elegir mal entre los cuatro periodos del resultado de la calculadora.
+
+Resultado completo, con las 20 respuestas: `eval/results/comparacion_modelos.md`. Reproducible con `python -m eval.comparacion preparar | ejecutar --modelo … | puntuar`.
+
+## Informe de latencia
+
+Medido en el VPS de producción: AWS EC2 `c7i.xlarge` (4 vCPU Intel Xeon Platinum 8488C, 7,6 GiB de RAM, sin GPU), Ubuntu 24.04, Ollama 0.40.19 en Docker, Q4_K_M, contexto 4096, máximo 400 tokens de salida. Se usan las 10 preguntas de comparación y se mide la duración total de la generación que informa Ollama.
+
+| Modelo | Latencia promedio | Mínima | Máxima | Tokens de salida (promedio) | Carga del modelo en memoria |
+|---|---|---|---|---|---|
+| reto-infra-base | 16,8 s | 8,2 s | 25,1 s | 115 | 13,6 s |
+| **reto-infra-ajustado** | **15,3 s** | 5,5 s | 26,8 s | 103 | 8,3 s |
+
+- La recuperación (embeddings + búsqueda) suma menos de 0,5 s; el resto es generación en CPU.
+- La carga del modelo en memoria ocurre solo en la primera petición, porque Ollama lo mantiene cargado 24 h (`OLLAMA_KEEP_ALIVE`). No se usa un endpoint con escalado a cero, así que no hay arranque en frío de ese tipo.
+- El ajustado es algo más rápido porque escribe respuestas más cortas y directas: 103 tokens de promedio frente a 115.
+
 ## Levantar con Docker Compose
 
 Requisitos en el host: Docker con Compose, el archivo `.env` (ver `.env.example`), el índice en `chroma_data/` y la caché del modelo de embeddings en `models/` (si falta, se descarga en el primer arranque).
