@@ -25,6 +25,9 @@ corpus/publico/
 # --- Base vectorial (se regenera con el script de ingesta) ---
 chroma_data/
 
+# --- Trazas de pruebas locales (las trazas del entregable van en trazas/trazas.jsonl) ---
+trazas/desarrollo.jsonl
+
 # --- Notebooks ---
 .ipynb_checkpoints/
 

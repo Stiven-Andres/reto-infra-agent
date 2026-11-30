@@ -27,6 +27,10 @@ desplegado con Docker Compose en un VPS.
 | Operaciones de la herramienta | Serie, paralelo, downtime permitido, disponibilidad desde MTTF/MTTR y cumplimiento de SLA (`herramientas/sla.py`) | Cubren las fórmulas de la diapositiva C2 y las tres preguntas de herramienta del conjunto de comparación. Cada resultado incluye la fórmula aplicada, para que el modelo pueda explicar el cálculo. |
 | Formato de entrada de la herramienta | Disponibilidades siempre en porcentaje (0 < x ≤ 100) | Evita la ambigüedad entre "1" como 1 % o como 100 %. El clasificador extrae el número tal como lo escribe el usuario. |
 | Validación y errores | Se rechazan valores no numéricos, booleanos, NaN o infinitos, fuera de rango, listas vacías, más de 50 componentes, MTTF ≤ 0, MTTR < 0, caída negativa o mayor que el periodo y periodos desconocidos. `ejecutar()` nunca lanza una excepción: devuelve `{"error": ...}` con un mensaje en español | El agente puede mostrarle al usuario qué dato corregir en lugar de fallar. El cumplimiento se compara en minutos con una tolerancia mínima, porque en punto flotante 99,9/100 ≠ 0,999 y una caída justo en el límite daba "no cumple" (lo detectó un test). |
+| Clasificador | Reglas escritas a mano (`agente/clasificador.py`), sin LLM | Costo 0, determinista, responde en milisegundos y se puede explicar línea por línea. Cuando una redacción no la capta ninguna regla, se agrega una regla y queda registrado en las trazas. Si las reglas se quedan cortas, se puede pasar a un esquema híbrido (reglas + LLM por API) sin cambiar el loop. |
+| Orden de las reglas | 1) TOOL, 2) DIRECT, 3) RAG por defecto | TOOL va primero para que "Hola, ¿cuánto downtime permite 99,9 %?" no se trate como saludo. Un saludo solo es DIRECT si no trae otra pregunta ("Hola, ¿qué es CAP?" va a RAG). La herramienta solo se usa si la pregunta trae números: "¿Qué es el SLA compuesto?" va a RAG. |
+| Fuera de alcance | Segundo filtro en el loop: si la similitud coseno del mejor fragmento es menor que 0,37, se responde que está fuera de la especialidad, sin citar | Las reglas no pueden enumerar todos los temas ajenos. Umbral calibrado con `eval/calibrar_umbral.py`: preguntas del dominio con similitud ≥ 0,442 y preguntas fuera de tema (lista propia, distinta del conjunto de comparación) ≤ 0,296; se usa el punto medio. La traza registra la corrección de `rag` a `fuera_de_alcance`. |
+| Generador inyectable | El loop recibe la función `generar(tipo, pregunta, contexto)` | En producción será el modelo servido por Ollama; en los tests es una plantilla determinista, así el loop se prueba sin cargar modelos. |
 | Fuente para IaC | Documentación oficial de Terraform en lugar de la presentación externa de IaC | La presentación contiene datos desactualizados (licencia MPL 2.0, archivo `terraform.state`). El RAG respondería con ellos como si fueran ciertos. |
 
 ## Configuración de secretos
@@ -45,14 +49,29 @@ python -m venv .venv
 
 El material del curso (`corpus/curso/`) no se publica en el repositorio. Las diapositivas que son imagen (C3 y C6) se indexan desde sus transcripciones en `corpus/curso/transcripciones/`.
 
-## Tests de la herramienta
+## Lógica de decisión
+
+```
+pregunta ─► clasificar() ─┬─ tool ───► calculadora SLA ──────────────────────┐
+                          ├─ rag ────► recuperar 4 fragmentos ─┬─ relevantes ─┤
+                          │                                    └─ similitud < 0,37 ─► fuera de alcance
+                          └─ direct ─────────────────────────────────────────┤
+                                                                              ▼
+                                          generar(tipo, pregunta, contexto) ─► respuesta + traza JSONL
+```
+
+- Código: `agente/clasificador.py` (reglas) y `agente/agente.py` (loop).
+- Cada traza registra la pregunta, la clasificación y la regla que se disparó, la operación y los argumentos de la herramienta, los fragmentos recuperados con su similitud, la corrección por umbral si la hubo, la latencia por etapa y la respuesta.
+- Prueba desde la terminal: `python -m agente.cli "¿Qué es el teorema CAP?"`.
+
+## Tests
 
 ```powershell
 .\.venv\Scripts\python.exe -m pip install -r requirements-dev.txt
 .\.venv\Scripts\python.exe -m pytest tests/
 ```
 
-46 tests. Verifican los valores de las diapositivas del curso (tabla de "nueves" y SLA compuesto de C2), las tres preguntas de herramienta del conjunto de comparación, propiedades como "la serie nunca supera al componente más débil" y los casos límite de validación.
+73 tests: 46 de la calculadora, 21 del clasificador y 6 del loop de decisión. Los del clasificador usan preguntas propias, distintas de los conjuntos congelados. Los de la calculadora verifican los valores de las diapositivas del curso (tabla de "nueves" y SLA compuesto de C2), las tres preguntas de herramienta del conjunto de comparación, propiedades como "la serie nunca supera al componente más débil" y los casos límite de validación.
 
 ## Resultados de recuperación
 

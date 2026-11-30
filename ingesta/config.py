@@ -58,3 +58,11 @@ PERFIL = PERFILES[os.getenv("EMBEDDING_PROFILE", "gemma")]
 
 # Modo de recuperación por defecto del agente: "vector", "bm25" o "hibrido".
 MODO_RECUPERACION = os.getenv("RETRIEVAL_MODE", "vector")
+
+# Fragmentos que se recuperan por pregunta (el k declarado en la evaluación).
+K_RECUPERACION = int(os.getenv("RETRIEVAL_K", "4"))
+
+# Similitud coseno mínima del mejor fragmento para considerar que el corpus tiene algo relevante.
+# Calibrado con eval/calibrar_umbral.py: preguntas del dominio >= 0,442 y fuera de tema <= 0,296;
+# se usa el punto medio.
+UMBRAL_RELEVANCIA = float(os.getenv("RELEVANCE_THRESHOLD", "0.37"))
