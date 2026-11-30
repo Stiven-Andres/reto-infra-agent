@@ -23,6 +23,7 @@ REPO = "StivenPaloma/qwen3-1.7b-reto-infra-gguf"
 ARCHIVO = "qwen3-1.7b-reto-infra.Q4_K_M.gguf"
 TAMANO = 1_107_409_312
 SHA256 = "64781ad0d691058030531217ca2b97c9859de7ca27a18dd5c9686600407138d3"
+MAX_INTENTOS = 10
 
 RAIZ = Path(os.getenv("RAIZ_APP", "/app"))
 DESTINO = RAIZ / "models" / "gguf" / ARCHIVO
@@ -44,28 +45,42 @@ def descargar_gguf() -> None:
         return
     DESTINO.parent.mkdir(parents=True, exist_ok=True)
     url = f"https://huggingface.co/{REPO}/resolve/main/{ARCHIVO}"
-    peticion = urllib.request.Request(url, headers={"User-Agent": "reto-infra-agent"})
     token = os.getenv("HF_TOKEN", "").strip()
-    if token:
-        peticion.add_header("Authorization", f"Bearer {token}")
     parcial = DESTINO.with_suffix(".part")
     print(f"Descargando {ARCHIVO} (~1,1 GB) de {REPO} ...", flush=True)
-    try:
-        respuesta = urllib.request.urlopen(peticion)
-    except urllib.error.HTTPError as e:
-        sys.exit(f"Hugging Face respondió {e.code} al descargar el GGUF"
-                 + (" (¿repositorio privado? definir HF_TOKEN en .env)" if e.code in (401, 403) else ""))
-    with respuesta as r, parcial.open("wb") as f:
-        leidos, siguiente = 0, 0
-        while bloque := r.read(1 << 20):
-            f.write(bloque)
-            leidos += len(bloque)
-            if leidos >= siguiente:
-                print(f"  {leidos / TAMANO:.0%}", flush=True)
-                siguiente += TAMANO // 10
+    # La conexión con la CDN se puede cortar a mitad de la descarga (observado en una prueba):
+    # se reanuda desde el último byte recibido (HTTP Range) hasta MAX_INTENTOS veces.
+    siguiente = 0
+    for intento in range(1, MAX_INTENTOS + 1):
+        leidos = parcial.stat().st_size if parcial.exists() else 0
+        if leidos >= TAMANO:
+            break
+        peticion = urllib.request.Request(url, headers={"User-Agent": "reto-infra-agent",
+                                                        "Range": f"bytes={leidos}-"})
+        if token:
+            peticion.add_header("Authorization", f"Bearer {token}")
+        try:
+            with urllib.request.urlopen(peticion, timeout=60) as r, parcial.open("ab") as f:
+                if leidos and r.status != 206:  # el servidor ignoró el Range: empezar de cero
+                    f.truncate(0)
+                    leidos = 0
+                while bloque := r.read(1 << 20):
+                    f.write(bloque)
+                    leidos += len(bloque)
+                    if leidos >= siguiente:
+                        print(f"  {leidos / TAMANO:.0%}", flush=True)
+                        siguiente = (leidos // (TAMANO // 10) + 1) * (TAMANO // 10)
+        except urllib.error.HTTPError as e:
+            sys.exit(f"Hugging Face respondió {e.code} al descargar el GGUF"
+                     + (" (¿repositorio privado? definir HF_TOKEN en .env)" if e.code in (401, 403) else ""))
+        except (urllib.error.URLError, OSError) as e:
+            print(f"  conexión interrumpida ({e}); reintento {intento}/{MAX_INTENTOS}", flush=True)
+            continue
+        if leidos < TAMANO:
+            print(f"  descarga cortada en {leidos:,} de {TAMANO:,} bytes; reanudando ({intento}/{MAX_INTENTOS})", flush=True)
     if parcial.stat().st_size != TAMANO or _sha256(parcial) != SHA256:
         parcial.unlink()
-        sys.exit("El GGUF descargado no coincide con el tamaño o el SHA-256 esperados")
+        sys.exit("El GGUF descargado no coincide con el tamaño o el SHA-256 esperados; volver a ejecutar")
     parcial.replace(DESTINO)
     print("GGUF descargado y verificado (SHA-256 correcto)")
 
