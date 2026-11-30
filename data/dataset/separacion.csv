@@ -1,0 +1,161 @@
+id_entrenamiento,pregunta,id_congelada_mas_parecida,pregunta_congelada,similitud,coincidencia_literal
+rag-001,¿Qué es un sistema distribuido?,Q05,¿Una arquitectura descentralizada es lo mismo que una peer-to-peer?,0.447,no
+rag-002,¿Qué significa que en un sistema distribuido ocurra un fallo parcial?,E03,"¿Qué diferencia hay entre falta, error y fallo?",0.470,no
+rag-003,¿Por qué los nodos de un sistema distribuido se coordinan enviando mensajes?,E02,¿Cómo se logra el efecto 'exactamente una vez' en la entrega de mensajes?,0.402,no
+rag-004,¿Cuáles son las cinco características fundamentales de un sistema distribuido?,Q05,¿Una arquitectura descentralizada es lo mismo que una peer-to-peer?,0.392,no
+rag-005,¿Qué diferencia hay entre desfase y deriva de los relojes físicos?,E03,"¿Qué diferencia hay entre falta, error y fallo?",0.331,no
+rag-006,¿Para qué sirven los relojes lógicos?,E05,¿Cuál es la diferencia entre un balanceador L4 y uno L7?,0.293,no
+rag-007,"¿En qué se diferencian concurrencia, paralelismo y distribución?",E13,"Durante una partición de red, ¿cuándo conviene priorizar consistencia (CP) y cuándo disponibilidad (AP)?",0.388,no
+rag-008,¿Qué ventajas aporta un sistema distribuido bien diseñado?,Q05,¿Una arquitectura descentralizada es lo mismo que una peer-to-peer?,0.425,no
+rag-009,¿Cuáles son los principales desafíos estructurales de distribuir un sistema?,Q05,¿Una arquitectura descentralizada es lo mismo que una peer-to-peer?,0.326,no
+rag-010,¿Por qué una llamada remota no se comporta igual que una llamada local?,Q05,¿Una arquitectura descentralizada es lo mismo que una peer-to-peer?,0.348,no
+rag-011,¿Qué consecuencias de diseño tiene asumir que la latencia es cero?,E01,¿Por qué es falsa la suposición de que la red es confiable y qué consecuencias de diseño tiene?,0.536,no
+rag-012,¿Por qué es falso suponer que el ancho de banda es infinito?,E01,¿Por qué es falsa la suposición de que la red es confiable y qué consecuencias de diseño tiene?,0.445,no
+rag-013,¿Qué propone el enfoque Zero Trust frente a la falacia de que la red es segura?,E17,"Según NIST SP 800-207, ¿cuáles son los principios (tenets) de Zero Trust?",0.591,no
+rag-014,¿Por qué las aplicaciones deben buscar servicios por nombres lógicos y no por IP fijas?,E13,"Durante una partición de red, ¿cuándo conviene priorizar consistencia (CP) y cuándo disponibilidad (AP)?",0.346,no
+rag-015,¿Qué implica la falacia de que hay un solo administrador?,Q08,"Tengo dos réplicas independientes de un servicio, cada una con 99 % de disponibilidad, y basta con que una funcione. ¿Cuál es la disponibilidad del conjunto?",0.317,no
+rag-016,¿Por qué mover datos entre regiones puede afectar los costos en la nube?,Q03,"En el modelo de responsabilidad compartida, ¿qué asegura el proveedor de nube y qué asegura el cliente?",0.360,no
+rag-017,¿Cómo se maneja la heterogeneidad de la red en un sistema distribuido?,Q05,¿Una arquitectura descentralizada es lo mismo que una peer-to-peer?,0.464,no
+rag-018,¿Cómo trabajan los detectores de fallos con sospechas en lugar de certezas?,E01,¿Por qué es falsa la suposición de que la red es confiable y qué consecuencias de diseño tiene?,0.373,no
+rag-019,¿Qué tipos de fallo existen según su comportamiento?,E03,"¿Qué diferencia hay entre falta, error y fallo?",0.687,no
+rag-020,¿Qué es el modelo de proceso crash-recovery?,Q03,"En el modelo de responsabilidad compartida, ¿qué asegura el proveedor de nube y qué asegura el cliente?",0.321,no
+rag-021,¿Por qué es difícil distinguir un nodo caído de uno lento?,E03,"¿Qué diferencia hay entre falta, error y fallo?",0.365,no
+rag-022,¿Qué supone el modelo de sincronía parcialmente síncrono?,Q03,"En el modelo de responsabilidad compartida, ¿qué asegura el proveedor de nube y qué asegura el cliente?",0.327,no
+rag-023,¿Por qué un timeout no confirma que una operación falló?,E03,"¿Qué diferencia hay entre falta, error y fallo?",0.376,no
+rag-024,¿Qué diferencia hay entre escalabilidad y rendimiento?,Q02,¿Qué ventajas y desventajas tiene escalar verticalmente frente a escalar horizontalmente?,0.548,no
+rag-025,¿Qué es la elasticidad y cómo se diferencia de la escalabilidad?,Q02,¿Qué ventajas y desventajas tiene escalar verticalmente frente a escalar horizontalmente?,0.467,no
+rag-026,¿Qué es el cooldown period en una política de autoescalado?,Q07,"Si un proveedor ofrece un SLA del 99,95 %, ¿cuántos minutos de caída permite al mes y cuántas horas al año?",0.257,no
+rag-027,¿Cómo se calcula la disponibilidad a partir del MTTF y el MTTR?,Q08,"Tengo dos réplicas independientes de un servicio, cada una con 99 % de disponibilidad, y basta con que una funcione. ¿Cuál es la disponibilidad del conjunto?",0.464,no
+rag-028,¿Por qué agregar servicios en cadena reduce el SLA total del sistema?,Q07,"Si un proveedor ofrece un SLA del 99,95 %, ¿cuántos minutos de caída permite al mes y cuántas horas al año?",0.490,no
+rag-029,¿Qué es la degradación elegante (graceful degradation)?,E02,¿Cómo se logra el efecto 'exactamente una vez' en la entrega de mensajes?,0.194,no
+rag-030,¿Cómo funciona el algoritmo de balanceo Least Connections?,E05,¿Cuál es la diferencia entre un balanceador L4 y uno L7?,0.407,no
+rag-031,¿Qué es Power of Two Choices en balanceo de carga?,E05,¿Cuál es la diferencia entre un balanceador L4 y uno L7?,0.315,no
+rag-032,¿Qué diferencia hay entre un health check L4 y uno L7?,E05,¿Cuál es la diferencia entre un balanceador L4 y uno L7?,0.695,no
+rag-033,¿Qué funciones de seguridad puede cumplir un balanceador de carga?,E05,¿Cuál es la diferencia entre un balanceador L4 y uno L7?,0.453,no
+rag-034,"¿Qué latencia hay entre zonas de disponibilidad y entre regiones, y qué implica para la replicación?",Q08,"Tengo dos réplicas independientes de un servicio, cada una con 99 % de disponibilidad, y basta con que una funcione. ¿Cuál es la disponibilidad del conjunto?",0.491,no
+rag-035,¿Qué ventajas tiene un despliegue Multi-AZ activo-activo?,Q08,"Tengo dos réplicas independientes de un servicio, cada una con 99 % de disponibilidad, y basta con que una funcione. ¿Cuál es la disponibilidad del conjunto?",0.305,no
+rag-036,¿Qué diferencia hay entre monitoring y observabilidad?,E12,¿Qué diferencia hay entre un runbook y un playbook?,0.286,no
+rag-037,¿Qué son los modelos RED y USE?,E08,¿Qué diferencia hay entre RBAC y ABAC?,0.287,no
+rag-038,¿Qué es un trace distribuido y qué es un span?,E16,¿Qué campos tiene el encabezado traceparent de W3C Trace Context?,0.330,no
+rag-039,¿Qué modelos de contratación existen en la nube según FinOps?,E07,¿Cuáles son las fases del ciclo de FinOps y qué se hace en cada una?,0.530,no
+rag-040,¿Cómo se complementan FinOps y observabilidad?,E07,¿Cuáles son las fases del ciclo de FinOps y qué se hace en cada una?,0.600,no
+rag-041,¿Qué partes de BancaMiaColombia están on-premise y cuáles en la nube pública?,Q03,"En el modelo de responsabilidad compartida, ¿qué asegura el proveedor de nube y qué asegura el cliente?",0.366,no
+rag-042,¿Qué responsabilidades nunca se delegan al proveedor de nube?,Q03,"En el modelo de responsabilidad compartida, ¿qué asegura el proveedor de nube y qué asegura el cliente?",0.715,no
+rag-043,¿Qué componentes tiene la gestión de identidades y accesos (IAM)?,Q04,¿Qué partes tiene un JWT y por qué no se deben guardar contraseñas en él?,0.440,no
+rag-044,¿Qué es el principio de menor privilegio y cómo se aplica a un cajero?,E17,"Según NIST SP 800-207, ¿cuáles son los principios (tenets) de Zero Trust?",0.244,no
+rag-045,¿Qué hace Azure AD Connect en un entorno híbrido?,Q05,¿Una arquitectura descentralizada es lo mismo que una peer-to-peer?,0.264,no
+rag-046,¿Qué es una passkey FIDO2 y por qué resiste el phishing?,Q04,¿Qué partes tiene un JWT y por qué no se deben guardar contraseñas en él?,0.394,no
+rag-047,¿Qué cambia OAuth 2.1 respecto a OAuth 2.0?,E09,¿Cuáles son los cuatro roles de OAuth 2.0?,0.604,no
+rag-048,¿Cuáles son los cinco pilares del modelo de madurez Zero Trust de CISA?,E17,"Según NIST SP 800-207, ¿cuáles son los principios (tenets) de Zero Trust?",0.571,no
+rag-049,¿Qué es la microsegmentación?,E15,¿Qué es un presupuesto de errores (error budget) y para qué sirve?,0.249,no
+rag-050,¿Qué es el acceso Just-In-Time?,Q04,¿Qué partes tiene un JWT y por qué no se deben guardar contraseñas en él?,0.325,no
+rag-051,¿En qué se diferencia una VPN clásica de un modelo ZTNA?,Q05,¿Una arquitectura descentralizada es lo mismo que una peer-to-peer?,0.307,no
+rag-052,¿Qué estándares se usan para cifrar datos en tránsito y en reposo?,E17,"Según NIST SP 800-207, ¿cuáles son los principios (tenets) de Zero Trust?",0.404,no
+rag-053,¿Qué preguntas responde la documentación de infraestructura?,E11,¿Cuáles son las tres capas de la documentación de infraestructura?,0.754,no
+rag-054,¿En qué se diferencia documentar infraestructura de documentar software?,E11,¿Cuáles son las tres capas de la documentación de infraestructura?,0.668,no
+rag-055,¿Qué contiene la capa de estructura de la documentación?,E11,¿Cuáles son las tres capas de la documentación de infraestructura?,0.699,no
+rag-056,¿Qué tipos de diagramas de infraestructura existen y qué pregunta responde cada uno?,E11,¿Cuáles son las tres capas de la documentación de infraestructura?,0.580,no
+rag-057,¿Qué muestra un diagrama de red lógico?,E01,¿Por qué es falsa la suposición de que la red es confiable y qué consecuencias de diseño tiene?,0.398,no
+rag-058,¿Qué ventajas y desventajas tiene una topología en estrella frente a una malla?,E01,¿Por qué es falsa la suposición de que la red es confiable y qué consecuencias de diseño tiene?,0.343,no
+rag-059,¿Qué es un diagrama de despliegue en el modelo C4?,E11,¿Cuáles son las tres capas de la documentación de infraestructura?,0.305,no
+rag-060,¿Qué muestra un diagrama de recuperación ante desastres?,E04,"¿En qué se diferencian alta disponibilidad, tolerancia a fallos y recuperación ante desastres en cuanto a RTO y RPO?",0.423,no
+rag-061,¿Qué secciones tiene un ADR según el formato de Nygard?,E11,¿Cuáles son las tres capas de la documentación de infraestructura?,0.288,no
+rag-062,¿Qué significa docs as code?,E11,¿Cuáles son las tres capas de la documentación de infraestructura?,0.364,no
+rag-063,¿Qué diferencia hay entre los modelos de proceso fail-stop y fail-silent?,E03,"¿Qué diferencia hay entre falta, error y fallo?",0.509,no
+rag-064,¿Qué son las instancias Spot o preemptible y para qué cargas sirven?,Q08,"Tengo dos réplicas independientes de un servicio, cada una con 99 % de disponibilidad, y basta con que una funcione. ¿Cuál es la disponibilidad del conjunto?",0.329,no
+rag-065,¿Qué es una arquitectura híbrida en sistemas distribuidos?,Q05,¿Una arquitectura descentralizada es lo mismo que una peer-to-peer?,0.487,no
+rag-066,¿Qué significa cada letra del teorema CAP?,E13,"Durante una partición de red, ¿cuándo conviene priorizar consistencia (CP) y cuándo disponibilidad (AP)?",0.294,no
+rag-067,¿Qué restricción impone la Superintendencia Financiera de Colombia a los datos financieros?,Q01,¿Qué oculta al usuario la transparencia de replicación y cuál es su riesgo?,0.231,no
+rag-068,¿Por qué no conviene buscar un 100 % de disponibilidad según el libro de SRE?,Q08,"Tengo dos réplicas independientes de un servicio, cada una con 99 % de disponibilidad, y basta con que una funcione. ¿Cuál es la disponibilidad del conjunto?",0.487,no
+rag-069,¿Qué componentes lógicos tiene una arquitectura Zero Trust según NIST?,E17,"Según NIST SP 800-207, ¿cuáles son los principios (tenets) de Zero Trust?",0.665,no
+rag-070,¿Qué etapas de madurez define el modelo de madurez Zero Trust de CISA?,E17,"Según NIST SP 800-207, ¿cuáles son los principios (tenets) de Zero Trust?",0.478,no
+rag-071,¿Qué es FinOps según la FinOps Foundation?,E07,¿Cuáles son las fases del ciclo de FinOps y qué se hace en cada una?,0.720,no
+rag-072,¿Cuáles son los principios de FinOps?,E07,¿Cuáles son las fases del ciclo de FinOps y qué se hace en cada una?,0.708,no
+rag-073,¿Qué es la observabilidad según OpenTelemetry?,Q08,"Tengo dos réplicas independientes de un servicio, cada una con 99 % de disponibilidad, y basta con que una funcione. ¿Cuál es la disponibilidad del conjunto?",0.264,no
+rag-074,¿Qué son las señales en OpenTelemetry?,E09,¿Cuáles son los cuatro roles de OAuth 2.0?,0.297,no
+rag-075,¿Qué información contiene el encabezado tracestate?,E16,¿Qué campos tiene el encabezado traceparent de W3C Trace Context?,0.630,no
+rag-076,"¿Qué son los SLI, los SLO y los SLA según el libro de SRE de Google?",Q07,"Si un proveedor ofrece un SLA del 99,95 %, ¿cuántos minutos de caída permite al mes y cuántas horas al año?",0.354,no
+rag-077,¿Cuáles son las cuatro señales doradas del monitoreo?,E06,¿Sobre qué se debe alertar según la regla de oro del diseño de alertas?,0.452,no
+rag-078,¿Qué es Terraform y cómo funciona su flujo de trabajo?,E14,¿Dónde guarda Terraform el estado de la infraestructura por defecto?,0.619,no
+rag-079,¿Qué es un refresh token en OAuth 2.0?,E09,¿Cuáles son los cuatro roles de OAuth 2.0?,0.625,no
+rag-080,¿Qué recomienda el RFC 8725 sobre los algoritmos de firma de los JWT?,Q04,¿Qué partes tiene un JWT y por qué no se deben guardar contraseñas en él?,0.518,no
+sin_respuesta-001,¿Cómo se configura un clúster de Kafka con replicación entre centros de datos?,Q08,"Tengo dos réplicas independientes de un servicio, cada una con 99 % de disponibilidad, y basta con que una funcione. ¿Cuál es la disponibilidad del conjunto?",0.377,no
+sin_respuesta-002,¿Qué comandos de kubectl sirven para escalar un deployment?,Q02,¿Qué ventajas y desventajas tiene escalar verticalmente frente a escalar horizontalmente?,0.340,no
+sin_respuesta-003,¿Cuánto cuesta por hora una instancia m5.large en AWS?,Q07,"Si un proveedor ofrece un SLA del 99,95 %, ¿cuántos minutos de caída permite al mes y cuántas horas al año?",0.307,no
+sin_respuesta-004,¿Cómo se instala Prometheus en un servidor Ubuntu?,E14,¿Dónde guarda Terraform el estado de la infraestructura por defecto?,0.268,no
+sin_respuesta-005,¿Qué diferencias hay entre PostgreSQL y MySQL en replicación?,Q01,¿Qué oculta al usuario la transparencia de replicación y cuál es su riesgo?,0.383,no
+sin_respuesta-006,¿Cómo funciona el algoritmo de consenso Raft paso a paso?,E07,¿Cuáles son las fases del ciclo de FinOps y qué se hace en cada una?,0.269,no
+sin_respuesta-007,¿Qué es un service mesh como Istio?,Q05,¿Una arquitectura descentralizada es lo mismo que una peer-to-peer?,0.346,no
+sin_respuesta-008,¿Cómo se configura un certificado de Let's Encrypt en Nginx?,E17,"Según NIST SP 800-207, ¿cuáles son los principios (tenets) de Zero Trust?",0.280,no
+sin_respuesta-009,¿Qué es BGP y cómo se usa en internet?,Q05,¿Una arquitectura descentralizada es lo mismo que una peer-to-peer?,0.331,no
+sin_respuesta-010,¿Cuál es la diferencia entre RAID 5 y RAID 10?,E04,"¿En qué se diferencian alta disponibilidad, tolerancia a fallos y recuperación ante desastres en cuanto a RTO y RPO?",0.343,no
+sin_respuesta-011,¿Cómo se hace un backup incremental con rsync?,E08,¿Qué diferencia hay entre RBAC y ABAC?,0.288,no
+sin_respuesta-012,¿Qué es una VLAN y cómo se configura en un switch?,E13,"Durante una partición de red, ¿cuándo conviene priorizar consistencia (CP) y cuándo disponibilidad (AP)?",0.264,no
+sin_respuesta-013,¿Cómo funciona el protocolo DNSSEC?,E17,"Según NIST SP 800-207, ¿cuáles son los principios (tenets) de Zero Trust?",0.306,no
+sin_respuesta-014,¿Qué es Ansible y cómo se escribe un playbook?,E12,¿Qué diferencia hay entre un runbook y un playbook?,0.566,no
+sin_respuesta-015,¿Cómo se calcula el costo de transferencia de datos en Google Cloud?,Q03,"En el modelo de responsabilidad compartida, ¿qué asegura el proveedor de nube y qué asegura el cliente?",0.366,no
+sin_respuesta-016,¿Qué es el teorema FLP sobre consenso?,E13,"Durante una partición de red, ¿cuándo conviene priorizar consistencia (CP) y cuándo disponibilidad (AP)?",0.242,no
+sin_respuesta-017,¿Cómo se configura un firewall con iptables?,E08,¿Qué diferencia hay entre RBAC y ABAC?,0.269,no
+sin_respuesta-018,¿Qué es un ataque de denegación de servicio distribuido y cómo se mitiga con anycast?,Q06,"Una petición pasa en serie por un balanceador con 99,95 %, un servicio de aplicación con 99,9 % y una base de datos con 99,99 %. ¿Cuál es la disponibilidad compuesta y cuánto downtime al año implica?",0.331,no
+sin_respuesta-019,¿Qué es eBPF y para qué sirve?,E15,¿Qué es un presupuesto de errores (error budget) y para qué sirve?,0.353,no
+sin_respuesta-020,¿Cómo se implementa un circuit breaker con la librería Resilience4j?,Q06,"Una petición pasa en serie por un balanceador con 99,95 %, un servicio de aplicación con 99,9 % y una base de datos con 99,99 %. ¿Cuál es la disponibilidad compuesta y cuánto downtime al año implica?",0.256,no
+sin_respuesta-021,¿Qué métricas expone por defecto el node exporter de Prometheus?,E14,¿Dónde guarda Terraform el estado de la infraestructura por defecto?,0.304,no
+sin_respuesta-022,¿Qué es la consistencia causal en bases de datos?,Q06,"Una petición pasa en serie por un balanceador con 99,95 %, un servicio de aplicación con 99,9 % y una base de datos con 99,99 %. ¿Cuál es la disponibilidad compuesta y cuánto downtime al año implica?",0.329,no
+sin_respuesta-023,¿Cómo se configura la autenticación SAML en Okta?,E09,¿Cuáles son los cuatro roles de OAuth 2.0?,0.371,no
+sin_respuesta-024,¿Qué es GitOps y cómo funciona Argo CD?,E07,¿Cuáles son las fases del ciclo de FinOps y qué se hace en cada una?,0.387,no
+herramienta-001,"¿Cuál es la disponibilidad de un sistema que pasa en serie por componentes de 99,9 % y 99,5 %?",Q06,"Una petición pasa en serie por un balanceador con 99,95 %, un servicio de aplicación con 99,9 % y una base de datos con 99,99 %. ¿Cuál es la disponibilidad compuesta y cuánto downtime al año implica?",0.647,no
+herramienta-002,"Calcula la disponibilidad en serie de un API gateway de 99,98 %, un servicio de 99,7 % y una base de datos de 99,9 %",Q06,"Una petición pasa en serie por un balanceador con 99,95 %, un servicio de aplicación con 99,9 % y una base de datos con 99,99 %. ¿Cuál es la disponibilidad compuesta y cuánto downtime al año implica?",0.657,no
+herramienta-003,"Si una aplicación depende de tres servicios de 99,8 %, 99,9 % y 99,7 %, ¿qué disponibilidad compuesta tiene?",Q06,"Una petición pasa en serie por un balanceador con 99,95 %, un servicio de aplicación con 99,9 % y una base de datos con 99,99 %. ¿Cuál es la disponibilidad compuesta y cuánto downtime al año implica?",0.703,no
+herramienta-004,"Mi sitio pasa por un CDN de 99,99% y un servidor de 99%. ¿Qué disponibilidad tiene en serie?",Q08,"Tengo dos réplicas independientes de un servicio, cada una con 99 % de disponibilidad, y basta con que una funcione. ¿Cuál es la disponibilidad del conjunto?",0.606,no
+herramienta-005,"¿Qué SLA compuesto tienen cuatro servicios encadenados de 99,95 % cada uno: 99,95%, 99,95%, 99,95% y 99,95%?",Q07,"Si un proveedor ofrece un SLA del 99,95 %, ¿cuántos minutos de caída permite al mes y cuántas horas al año?",0.587,no
+herramienta-006,Disponibilidad en serie de 98 % y 99 %,Q08,"Tengo dos réplicas independientes de un servicio, cada una con 99 % de disponibilidad, y basta con que una funcione. ¿Cuál es la disponibilidad del conjunto?",0.605,no
+herramienta-007,"Tengo tres réplicas de 95 % cada una, ¿qué disponibilidad logro en paralelo?",Q08,"Tengo dos réplicas independientes de un servicio, cada una con 99 % de disponibilidad, y basta con que una funcione. ¿Cuál es la disponibilidad del conjunto?",0.716,no
+herramienta-008,¿Qué disponibilidad tiene un servicio con redundancia de dos nodos de 99 % y 98 %?,Q08,"Tengo dos réplicas independientes de un servicio, cada una con 99 % de disponibilidad, y basta con que una funcione. ¿Cuál es la disponibilidad del conjunto?",0.698,no
+herramienta-009,"Con dos instancias en paralelo de 99,9 % cada una, ¿cuál es la disponibilidad combinada?",Q08,"Tengo dos réplicas independientes de un servicio, cada una con 99 % de disponibilidad, y basta con que una funcione. ¿Cuál es la disponibilidad del conjunto?",0.745,no
+herramienta-010,Calcula la disponibilidad de cuatro réplicas de 90 % en redundancia,Q08,"Tengo dos réplicas independientes de un servicio, cada una con 99 % de disponibilidad, y basta con que una funcione. ¿Cuál es la disponibilidad del conjunto?",0.677,no
+herramienta-011,"Si tengo failover entre dos bases de datos de 99,5 % y 99,9 %, ¿qué disponibilidad obtengo?",Q06,"Una petición pasa en serie por un balanceador con 99,95 %, un servicio de aplicación con 99,9 % y una base de datos con 99,99 %. ¿Cuál es la disponibilidad compuesta y cuánto downtime al año implica?",0.602,no
+herramienta-012,"Dos zonas en paralelo con 97 % de disponibilidad cada una, ¿qué disponibilidad tiene el conjunto?",Q08,"Tengo dos réplicas independientes de un servicio, cada una con 99 % de disponibilidad, y basta con que una funcione. ¿Cuál es la disponibilidad del conjunto?",0.600,no
+herramienta-013,"¿Cuánto downtime al año permite un SLA de 99,85 %?",Q07,"Si un proveedor ofrece un SLA del 99,95 %, ¿cuántos minutos de caída permite al mes y cuántas horas al año?",0.771,no
+herramienta-014,"¿Cuántos minutos de caída al mes permite un 99,99 %?",Q07,"Si un proveedor ofrece un SLA del 99,95 %, ¿cuántos minutos de caída permite al mes y cuántas horas al año?",0.654,no
+herramienta-015,"¿Cuánto tiempo de caída por semana permite un SLA de 99,5 %?",Q07,"Si un proveedor ofrece un SLA del 99,95 %, ¿cuántos minutos de caída permite al mes y cuántas horas al año?",0.802,no
+herramienta-016,¿Cuántas horas de downtime al año permite un SLA de 98 %?,Q07,"Si un proveedor ofrece un SLA del 99,95 %, ¿cuántos minutos de caída permite al mes y cuántas horas al año?",0.754,no
+herramienta-017,"¿Cuánta caída permite un SLA de 99,9 % al día?",Q07,"Si un proveedor ofrece un SLA del 99,95 %, ¿cuántos minutos de caída permite al mes y cuántas horas al año?",0.742,no
+herramienta-018,"Compara el downtime permitido al año de un SLA de 99 % y uno de 99,9 %",Q07,"Si un proveedor ofrece un SLA del 99,95 %, ¿cuántos minutos de caída permite al mes y cuántas horas al año?",0.719,no
+herramienta-019,"¿Cuánto downtime permiten al mes los SLA de 99,5%, 99,9% y 99,99%?",Q07,"Si un proveedor ofrece un SLA del 99,95 %, ¿cuántos minutos de caída permite al mes y cuántas horas al año?",0.772,no
+herramienta-020,"¿Cuántos minutos al mes permite un SLA de 99,7?",Q07,"Si un proveedor ofrece un SLA del 99,95 %, ¿cuántos minutos de caída permite al mes y cuántas horas al año?",0.774,no
+herramienta-021,"¿Cuántas horas al año de caída permite un SLA de 99,1?",Q07,"Si un proveedor ofrece un SLA del 99,95 %, ¿cuántos minutos de caída permite al mes y cuántas horas al año?",0.810,no
+herramienta-022,"Un servidor tiene un MTTF de 2000 horas y un MTTR de 4 horas, ¿cuál es su disponibilidad?",Q08,"Tengo dos réplicas independientes de un servicio, cada una con 99 % de disponibilidad, y basta con que una funcione. ¿Cuál es la disponibilidad del conjunto?",0.503,no
+herramienta-023,"Si un equipo falla cada 720 horas en promedio y tarda 2 horas en recuperarse, ¿qué disponibilidad tiene? MTTF 720 horas, MTTR 2 horas",Q08,"Tengo dos réplicas independientes de un servicio, cada una con 99 % de disponibilidad, y basta con que una funcione. ¿Cuál es la disponibilidad del conjunto?",0.502,no
+herramienta-024,Calcula la disponibilidad con MTTF de 500 h y MTTR de 1 h,Q08,"Tengo dos réplicas independientes de un servicio, cada una con 99 % de disponibilidad, y basta con que una funcione. ¿Cuál es la disponibilidad del conjunto?",0.444,no
+herramienta-025,¿Qué disponibilidad tiene un sistema con MTTF de 10000 horas y MTTR de 8 horas?,Q08,"Tengo dos réplicas independientes de un servicio, cada una con 99 % de disponibilidad, y basta con que una funcione. ¿Cuál es la disponibilidad del conjunto?",0.431,no
+herramienta-026,"MTTF de 168 horas y MTTR de 0,5 horas, ¿cuál es la disponibilidad?",Q08,"Tengo dos réplicas independientes de un servicio, cada una con 99 % de disponibilidad, y basta con que una funcione. ¿Cuál es la disponibilidad del conjunto?",0.397,no
+herramienta-027,"Este mes tuvimos 30 minutos de caída, ¿cumplimos el SLA de 99,95 %?",Q07,"Si un proveedor ofrece un SLA del 99,95 %, ¿cuántos minutos de caída permite al mes y cuántas horas al año?",0.725,no
+herramienta-028,"En el año tuvimos 9 horas fuera de servicio, ¿se cumplió el SLA de 99,9 %?",Q07,"Si un proveedor ofrece un SLA del 99,95 %, ¿cuántos minutos de caída permite al mes y cuántas horas al año?",0.651,no
+herramienta-029,"Esta semana hubo 45 minutos de caída, ¿cumplimos un SLA de 99,5 %?",Q07,"Si un proveedor ofrece un SLA del 99,95 %, ¿cuántos minutos de caída permite al mes y cuántas horas al año?",0.688,no
+herramienta-030,"Hoy tuvimos 2 minutos de interrupción, ¿cumplimos el 99,9 % diario?",Q06,"Una petición pasa en serie por un balanceador con 99,95 %, un servicio de aplicación con 99,9 % y una base de datos con 99,99 %. ¿Cuál es la disponibilidad compuesta y cuánto downtime al año implica?",0.389,no
+herramienta-031,"El mes pasado hubo 4 horas de caída, ¿se cumplió el SLA de 99,5 %?",Q07,"Si un proveedor ofrece un SLA del 99,95 %, ¿cuántos minutos de caída permite al mes y cuántas horas al año?",0.708,no
+herramienta-032,"Tuvimos 20 minutos de caída este mes, ¿cumplimos el SLA de 99,99 %?",Q07,"Si un proveedor ofrece un SLA del 99,95 %, ¿cuántos minutos de caída permite al mes y cuántas horas al año?",0.702,no
+herramienta-033,¿Cuánta caída al año permite un SLA de 105 %?,Q07,"Si un proveedor ofrece un SLA del 99,95 %, ¿cuántos minutos de caída permite al mes y cuántas horas al año?",0.718,no
+herramienta-034,"Un equipo tiene un MTTF de 0 horas y un MTTR de 3 horas, ¿cuál es su disponibilidad?",Q08,"Tengo dos réplicas independientes de un servicio, cada una con 99 % de disponibilidad, y basta con que una funcione. ¿Cuál es la disponibilidad del conjunto?",0.453,no
+herramienta-035,"Hoy tuvimos 1500 minutos de caída, ¿cumplimos el SLA de 99,9 % diario?",Q07,"Si un proveedor ofrece un SLA del 99,95 %, ¿cuántos minutos de caída permite al mes y cuántas horas al año?",0.664,no
+herramienta-036,"¿Cuál es la disponibilidad en serie de componentes de 0 % y 99,9 %?",Q08,"Tengo dos réplicas independientes de un servicio, cada una con 99 % de disponibilidad, y basta con que una funcione. ¿Cuál es la disponibilidad del conjunto?",0.598,no
+directo-001,Hola,Q09,"Hola, ¿qué puedes hacer?",0.702,no
+directo-002,Buenas noches,Q09,"Hola, ¿qué puedes hacer?",0.377,no
+directo-003,Hola!,Q09,"Hola, ¿qué puedes hacer?",0.691,no
+directo-004,Buenos días,Q09,"Hola, ¿qué puedes hacer?",0.477,no
+directo-005,Buenas tardes,Q09,"Hola, ¿qué puedes hacer?",0.451,no
+directo-006,Gracias,Q09,"Hola, ¿qué puedes hacer?",0.402,no
+directo-007,Muchas gracias,Q09,"Hola, ¿qué puedes hacer?",0.384,no
+directo-008,Hola a todos,Q09,"Hola, ¿qué puedes hacer?",0.639,no
+directo-009,Saludos,Q09,"Hola, ¿qué puedes hacer?",0.521,no
+directo-010,Gracias por todo,Q09,"Hola, ¿qué puedes hacer?",0.375,no
+fuera_de_alcance-001,¿Cuál es la capital de Australia?,Q05,¿Una arquitectura descentralizada es lo mismo que una peer-to-peer?,0.190,no
+fuera_de_alcance-002,¿Me ayudas a escribir un poema de amor?,Q09,"Hola, ¿qué puedes hacer?",0.279,no
+fuera_de_alcance-003,¿Qué equipo ganó la Copa América de 2024?,E03,"¿Qué diferencia hay entre falta, error y fallo?",0.099,no
+fuera_de_alcance-004,¿Cuál es la receta del ajiaco?,E18,¿Qué plantea la formulación PACELC?,0.242,no
+fuera_de_alcance-005,¿Cómo preparo una lasaña?,Q09,"Hola, ¿qué puedes hacer?",0.203,no
+fuera_de_alcance-006,¿Qué signo zodiacal es compatible con Leo?,Q10,¿Me recomiendas una película para el fin de semana?,0.198,no
+fuera_de_alcance-007,¿Cuántos planetas tiene el sistema solar?,Q10,¿Me recomiendas una película para el fin de semana?,0.201,no
+fuera_de_alcance-008,¿Cómo puedo bajar de peso rápido?,Q09,"Hola, ¿qué puedes hacer?",0.275,no
+fuera_de_alcance-009,Tradúceme 'buenos días' al japonés,Q09,"Hola, ¿qué puedes hacer?",0.314,no
+fuera_de_alcance-010,¿Quién pintó la Mona Lisa?,Q10,¿Me recomiendas una película para el fin de semana?,0.155,no

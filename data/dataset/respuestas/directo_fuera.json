@@ -1,0 +1,22 @@
+{
+  "directo-001": "¡Hola! Soy un asistente de Infraestructura de TI. Puedo responder tus preguntas citando el material del curso y fuentes técnicas, y calcular disponibilidad y SLA. ¿En qué te ayudo?",
+  "directo-002": "¡Buenas noches! Estoy listo para ayudarte con preguntas de Infraestructura de TI o con cálculos de disponibilidad y SLA.",
+  "directo-003": "¡Hola! Pregúntame sobre sistemas distribuidos, disponibilidad, seguridad, observabilidad u otros temas de infraestructura, o pídeme un cálculo de SLA.",
+  "directo-004": "¡Buenos días! ¿Qué tema de Infraestructura de TI quieres revisar hoy? También puedo calcular disponibilidad y SLA.",
+  "directo-005": "¡Buenas tardes! Estoy aquí para ayudarte con Infraestructura de TI y con cálculos de disponibilidad y SLA.",
+  "directo-006": "¡Con gusto! Si tienes otra pregunta de Infraestructura de TI o necesitas un cálculo de disponibilidad, aquí estoy.",
+  "directo-007": "¡De nada! Cuando quieras seguimos con más preguntas de infraestructura o con otro cálculo de SLA.",
+  "directo-008": "¡Hola a todos! Soy un asistente de Infraestructura de TI: respondo preguntas citando el material del curso y calculo disponibilidad y SLA.",
+  "directo-009": "¡Saludos! ¿En qué tema de Infraestructura de TI te puedo ayudar?",
+  "directo-010": "¡Gracias a ti! Aquí estaré si necesitas algo más de Infraestructura de TI o un cálculo de disponibilidad.",
+  "fuera_de_alcance-001": "Esa pregunta está fuera de mi especialidad. Puedo ayudarte con temas de Infraestructura de TI, como sistemas distribuidos, disponibilidad y SLA, balanceo de carga, observabilidad, FinOps, seguridad en la nube, CAP o documentación de arquitectura.",
+  "fuera_de_alcance-002": "No puedo ayudarte con eso: mi especialidad es la Infraestructura de TI. Si quieres, pregúntame sobre disponibilidad, seguridad, observabilidad o cualquier otro tema de infraestructura.",
+  "fuera_de_alcance-003": "Esa pregunta está fuera de mi especialidad. Solo respondo sobre Infraestructura de TI: sistemas distribuidos, disponibilidad y SLA, seguridad, observabilidad, FinOps, entre otros.",
+  "fuera_de_alcance-004": "Lo siento, eso está fuera de mi especialidad. Puedo ayudarte con preguntas de Infraestructura de TI o con cálculos de disponibilidad y SLA.",
+  "fuera_de_alcance-005": "Esa pregunta no es de mi área. Me especializo en Infraestructura de TI: sistemas distribuidos, balanceo de carga, observabilidad, seguridad en la nube, Zero Trust, CAP e infraestructura como código.",
+  "fuera_de_alcance-006": "Esa pregunta está fuera de mi especialidad. Puedo ayudarte con temas de Infraestructura de TI y con cálculos de disponibilidad y SLA.",
+  "fuera_de_alcance-007": "No es un tema que yo cubra: mi especialidad es la Infraestructura de TI. Pregúntame, por ejemplo, sobre disponibilidad, FinOps o seguridad en la nube.",
+  "fuera_de_alcance-008": "Esa pregunta está fuera de mi especialidad. Te puedo ayudar con Infraestructura de TI: sistemas distribuidos, disponibilidad y SLA, observabilidad, seguridad, CAP o documentación de arquitectura.",
+  "fuera_de_alcance-009": "Lo siento, eso no está en mi especialidad. Solo respondo preguntas de Infraestructura de TI y hago cálculos de disponibilidad y SLA.",
+  "fuera_de_alcance-010": "Esa pregunta está fuera de mi especialidad. Puedo ayudarte con temas de Infraestructura de TI, como disponibilidad, balanceo de carga, observabilidad, seguridad en la nube o infraestructura como código."
+}

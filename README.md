@@ -47,6 +47,28 @@ desplegado con Docker Compose en un VPS.
 | Servidor de inferencia | Ollama en Docker (imagen oficial `ollama/ollama`, 8,55 GB porque incluye librerías de GPU) | Es igual a como correrá en producción con Docker Compose. Hay que tener en cuenta el tamaño de la imagen en el disco del VPS. |
 | Fuente para IaC | Documentación oficial de Terraform en lugar de la presentación externa de IaC | La presentación contiene datos desactualizados (licencia MPL 2.0, archivo `terraform.state`). El RAG respondería con ellos como si fueran ciertos. |
 
+## Dataset de entrenamiento y separación de datos
+
+`data/dataset/train.jsonl`: **160 ejemplos** en el formato exacto de producción (prompt de sistema congelado + mensaje con `TIPO` + fragmentos o resultado de la herramienta + pregunta).
+
+| Tipo | Ejemplos | Entrada | Respuesta ideal |
+|---|---|---|---|
+| RAG con cita | 80 | Los 4 fragmentos que recupera el recuperador real | Redactada a partir de esos fragmentos: solo información presente en ellos, citas `[n]` y "Fuentes:" con título y ubicación. En 1 caso la búsqueda no trajo la información, así que la respuesta es "No encontré…" |
+| RAG sin respuesta | 24 | Pregunta con los fragmentos de la pregunta RAG menos parecida (similitud 0,02–0,10) | "No encontré esa información en el material disponible." |
+| Herramienta | 36 | Clasificador y calculadora reales, de las 5 operaciones, incluidas 4 entradas inválidas | Generada por `dataset/plantilla_herramienta.py` a partir del resultado real: resultado con unidades, fórmula, y qué corregir si hay error |
+| Directo | 10 | Saludos y agradecimientos | Redactada |
+| Fuera de alcance | 10 | Temas ajenos | Redactada |
+
+Construcción: `python -m dataset.construir_entradas` → `python -m dataset.ensamblar`. El ensamblador valida cada ejemplo: toda cita `[n]` existe, cada línea de "Fuentes" coincide con el título y la ubicación del fragmento, las citas del texto y de "Fuentes" coinciden, los ejemplos sin fuentes no llevan citas, y ninguna respuesta pasa de 200 palabras.
+
+### Declaración de separación entre entrenamiento y evaluación
+
+1. **Orden temporal:** las 18 preguntas de evaluación (`data/eval_questions.json`) y las 10 de comparación (`data/comparison_questions.json`) se congelaron en un commit **anterior** a la creación del dataset.
+2. **Coincidencia literal:** se compara el texto normalizado (minúsculas, sin tildes ni signos) de cada pregunta de entrenamiento con las 28 congeladas. Resultado: 0 coincidencias.
+3. **Reformulaciones:** similitud coseno con el mismo modelo de embeddings del RAG (`dataset/verificar_separacion.py`, detalle en `data/dataset/separacion.csv`). Toda pareja con similitud ≥ 0,85 se revisa a mano. Además se revisaron a mano las 15 parejas más parecidas, aunque estuvieran por debajo del umbral.
+4. **Preguntas reemplazadas** durante la revisión: una superaba el umbral (Zero Trust según NIST, 0,863, frente a E17). Además, por reformular o responderse con el mismo contenido que una pregunta congelada, se reemplazaron 5 de RAG (frente a E02, E13, Q03 y Q05), las preguntas sobre capacidades del agente (frente a Q09), una de fuera de alcance (frente a Q10) y 2 de herramienta que repetían los números de Q06 y Q07.
+5. **Resultado final:** similitud máxima de 0,810, entre una pregunta de herramienta y Q07. Comparten la operación (caída permitida) pero no los valores, y el conjunto de comparación mide el formato de la respuesta, no el resultado numérico.
+
 ## Levantar con Docker Compose
 
 Requisitos en el host: Docker con Compose, el archivo `.env` (ver `.env.example`), el índice en `chroma_data/` y la caché del modelo de embeddings en `models/` (si falta, se descarga en el primer arranque).
