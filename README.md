@@ -16,7 +16,10 @@ desplegado con Docker Compose en un VPS.
 | Almacenamiento de fuentes públicas | Script `scripts/download_corpus.py` + `corpus/manifest.json`; los archivos no se suben | Algunas fuentes (libro SRE, artículos de IEEE/ACM) no permiten redistribución. El script hace reproducible el corpus y registra el SHA-256 de cada archivo. |
 | Versión de TLS 1.3 | RFC 9846 en lugar del RFC 8446 | El RFC 8446 quedó obsoleto en julio de 2026. |
 | Texto de diapositivas en imagen | Transcripción manual revisada por el autor, en lugar de OCR | Son 24 imágenes con diseño (columnas, diagramas) donde el OCR produce texto desordenado. La transcripción literal es fiel y verificable. |
-| Modelo de embeddings | `paraphrase-multilingual-mpnet-base-v2` local vía fastembed (ONNX, sin PyTorch); provisional hasta medir recall@k | Es multilingüe (pregunta en español, corpus en español e inglés) y admite 512 tokens, suficiente para fragmentos de ~800 caracteres. Medido: ~1,4 GB de RAM; similitud ES–EN del mismo tema 0,96 frente a 0,32 entre temas distintos. Se descartó `paraphrase-multilingual-MiniLM-L12-v2` porque trunca a 128 tokens y cortaría los fragmentos. |
+| Modelo de embeddings | **`google/embeddinggemma-300m`**, local vía fastembed (ONNX, sin PyTorch), con los prefijos de consulta y documento que documenta el modelo | Mejor recall@4 medido (18/18 frente a 10/18 de mpnet) y menos RAM (~545 MB frente a ~1.380 MB); ver [Resultados de recuperación](#resultados-de-recuperación). Licencia: *Gemma Terms of Use* de Google (no es Apache 2.0). Los candidatos tenían que ser multilingües (pregunta en español, corpus en español e inglés) y admitir fragmentos de ~800 caracteres. `paraphrase-multilingual-MiniLM-L12-v2` se descartó antes de medir porque trunca a 128 tokens y cortaría los fragmentos. |
+| Qwen3-Embedding-0.6B (cuantizado) | **Descartado** sin completar la medición | Ocupó ~5 GB de RAM al indexar y, tras 2 h 45 min, solo llevaba el 68 % del corpus (1.344/1.974 fragmentos), frente a 13 min de `embeddinggemma-300m`. En un VPS de 8 GB sin GPU, que además aloja el modelo generador, no es viable reindexar cada vez que cambie el corpus. El enunciado no exige ningún modelo de embeddings en particular. |
+| Búsqueda vectorial exacta | Similitud coseno contra todos los fragmentos (NumPy) en lugar del índice aproximado HNSW de Chroma | Con el índice HNSW, la misma evaluación dio 9/18 y 10/18 en dos corridas. Con ~2.000 fragmentos la búsqueda exacta cuesta milisegundos y hace la evaluación reproducible. Chroma queda como almacenamiento persistente. |
+| Búsqueda híbrida | BM25 implementado a mano + fusión por Reciprocal Rank Fusion (K = 60) | Se implementó para recuperar términos técnicos cortos ("L4", "RBAC", "SIM swapping") que la búsqueda semántica diluía. Con mpnet subió el recall@4 de 10/18 a 15/18. Con gemma bajó de 18/18 a 17/18, porque BM25 sobrepondera la palabra "Terraform" en la pregunta E14. **El agente usa búsqueda solo vectorial con gemma.** BM25 queda disponible con `RETRIEVAL_MODE=hibrido`. |
 | Base vectorial | Chroma embebida y persistente (`chroma_data/`), distancia coseno | No necesita un servidor aparte y guarda los metadatos de cita junto a cada fragmento. |
 | Unidad de cita y fragmentación | Diapositiva, página, sección de RFC o sección web; fragmentos de ~800 caracteres con 150 de solapamiento que no cruzan secciones | Cada fragmento conserva una única cita exacta. El solapamiento evita partir una idea entre dos fragmentos. |
 | Conjunto de evaluación | 18 preguntas (~70 % del material del curso, ~30 % de fuentes públicas), k = 4; 10 preguntas de comparación (5 RAG, 3 herramienta, 2 directas) distintas de las anteriores | Cada respuesta esperada se verifica automáticamente contra el texto del corpus (`eval/verificar_eval.py`). Ambos archivos se congelan con un commit antes de crear el dataset de entrenamiento, para evitar la fuga de datos. |
@@ -38,6 +41,23 @@ python -m venv .venv
 ```
 
 El material del curso (`corpus/curso/`) no se publica en el repositorio. Las diapositivas que son imagen (C3 y C6) se indexan desde sus transcripciones en `corpus/curso/transcripciones/`.
+
+## Resultados de recuperación
+
+18 preguntas de `data/eval_questions.json`, k declarado = 4. Una pregunta es acierto si alguno de los k fragmentos recuperados pertenece a su fuente esperada (documento y ubicación). Búsqueda vectorial exacta, resultados idénticos en ejecuciones repetidas.
+
+| Modelo de embeddings | Modo | Recall@1 | **Recall@4** | Recall@8 | RAM del recuperador | Latencia por consulta (mediana) |
+|---|---|---|---|---|---|---|
+| paraphrase-multilingual-mpnet-base-v2 | vector | 7/18 | **10/18** (56 %) | 13/18 | ~1.380 MB | 20 ms |
+| paraphrase-multilingual-mpnet-base-v2 | híbrido | 11/18 | **15/18** (83 %) | 16/18 | ~1.380 MB | 25 ms |
+| embeddinggemma-300m | vector | 16/18 | **18/18** (100 %) | 18/18 | ~545 MB | 34 ms |
+| embeddinggemma-300m | híbrido | 16/18 | **17/18** (94 %) | 17/18 | ~545 MB | 32 ms |
+| (sin embeddings) | BM25 | 12/18 | **16/18** (89 %) | 16/18 | — | — |
+| Qwen3-Embedding-0.6B-Q | — | descartado (ver decisiones) | | | ~5 GB al indexar | — |
+
+- Detalle por pregunta: `eval/results/recall_<perfil>_<modo>.md`. Reproducir con `python -m eval.recall_at_k --matriz`.
+- RAM y latencia medidas en el equipo de desarrollo con `python -m eval.recursos_recuperacion --perfil <perfil> --modo <modo>`. La RAM es el aumento de memoria del proceso al cargar el recuperador. En el VPS se volverán a medir.
+- **Limitación declarada:** la configuración de recuperación se eligió mirando estas mismas 18 preguntas, así que el recall reportado puede ser algo optimista respecto de preguntas nuevas.
 
 ## Secciones pendientes
 

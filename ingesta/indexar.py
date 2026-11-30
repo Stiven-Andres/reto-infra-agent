@@ -14,7 +14,7 @@ from collections import Counter
 import chromadb
 from fastembed import TextEmbedding
 
-from ingesta.config import CACHE_MODELOS, COLECCION, DIRECTORIO_CHROMA, MODELO_EMBEDDINGS
+from ingesta.config import CACHE_MODELOS, DIRECTORIO_CHROMA, PERFIL
 from ingesta.extraer import extraer_corpus
 from ingesta.fragmentar import fragmentar
 
@@ -25,20 +25,22 @@ def main() -> None:
     inicio = time.time()
     secciones = extraer_corpus()
     fragmentos = fragmentar(secciones)
-    print(f"{len(secciones)} secciones -> {len(fragmentos)} fragmentos")
+    print(f"{len(secciones)} secciones -> {len(fragmentos)} fragmentos | perfil '{PERFIL.nombre}' ({PERFIL.modelo})")
 
-    modelo = TextEmbedding(MODELO_EMBEDDINGS, cache_dir=str(CACHE_MODELOS))
+    modelo = TextEmbedding(PERFIL.modelo, cache_dir=str(CACHE_MODELOS))
     cliente = chromadb.PersistentClient(path=str(DIRECTORIO_CHROMA))
+    COLECCION = PERFIL.coleccion
     if COLECCION in [c.name for c in cliente.list_collections()]:
         cliente.delete_collection(COLECCION)
     coleccion = cliente.create_collection(
         COLECCION,
-        metadata={"hnsw:space": "cosine", "modelo_embeddings": MODELO_EMBEDDINGS},
+        metadata={"hnsw:space": "cosine", "modelo_embeddings": PERFIL.modelo},
     )
 
     for i in range(0, len(fragmentos), LOTE):
         lote = fragmentos[i:i + LOTE]
-        vectores = [v.tolist() for v in modelo.embed([f.texto_embedding for f in lote])]
+        textos = [PERFIL.documento(f.metadatos["titulo"], f.metadatos["ubicacion"], f.texto) for f in lote]
+        vectores = [v.tolist() for v in modelo.embed(textos)]
         coleccion.add(
             ids=[f.id for f in lote],
             embeddings=vectores,

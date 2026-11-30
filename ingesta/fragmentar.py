@@ -23,8 +23,7 @@ SOLAPAMIENTO = 150
 class Fragmento:
     id: str
     texto: str            # lo que verá el modelo generador
-    texto_embedding: str  # texto + contexto de documento y ubicación, para mejorar la búsqueda
-    metadatos: dict
+    metadatos: dict       # doc_id, título y ubicación: la cita; el perfil de embeddings los usa como contexto
 
 
 def _unidades(texto: str) -> list[str]:
@@ -79,7 +78,6 @@ def fragmentar_seccion(seccion: Seccion, indice: int) -> list[Fragmento]:
         fragmentos.append(Fragmento(
             id=f"{seccion.doc_id}::{indice:04d}::{n:02d}",
             texto=trozo,
-            texto_embedding=f"{seccion.titulo} — {seccion.ubicacion}\n{trozo}",
             metadatos=metadatos,
         ))
     return fragmentos

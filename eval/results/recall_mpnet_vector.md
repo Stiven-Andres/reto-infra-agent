@@ -1,14 +1,12 @@
-# Recall@k del RAG
+# Recall@k — perfil `mpnet` (sentence-transformers/paraphrase-multilingual-mpnet-base-v2), modo `vector`
 
-- Modelo de embeddings: `sentence-transformers/paraphrase-multilingual-mpnet-base-v2`
-- Fragmentos indexados: 1974
-- Preguntas: 18 · k declarado: **4**
+- Fragmentos indexados: 1974 · Preguntas: 18 · k declarado: **4**
 
 | k | Aciertos | Recall |
 |---|---|---|
-| 1 | 6/18 | 33% |
-| 4 (declarado) | 9/18 | 50% |
-| 8 | 12/18 | 67% |
+| 1 | 7/18 | 39% |
+| 4 (declarado) | 10/18 | 56% |
+| 8 | 13/18 | 72% |
 
 | ID | Tema | Posición del primer acierto | Primer fragmento recuperado |
 |---|---|---|---|
@@ -19,7 +17,7 @@
 | E05 | Balanceo de carga | no está en top 8 | P10 — RFC 9846 §1.3 Major Differences from TLS 1.2 |
 | E06 | Observabilidad — alertas | no está en top 8 | P11-3 — sección «Definitions» |
 | E07 | FinOps | 4 | P3-3 — sección «Continuous Improvement & Usage» |
-| E08 | Seguridad — control de acceso | no está en top 8 | P14 — sección «Why "2 of 3" is missleading» |
+| E08 | Seguridad — control de acceso | 1 | C3 — diapositiva 9 |
 | E09 | Seguridad — OAuth | 2 | P8 — RFC 6749 §10 Security Considerations |
 | E10 | Seguridad — MFA | no está en top 8 | P1 — página 59 |
 | E11 | Documentación — capas | 6 | C4 — diapositiva 5 |
