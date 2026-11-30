@@ -1,0 +1,830 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head><meta charset="UTF-8" /><script>if(navigator.userAgent.match(/MSIE|Internet Explorer/i)||navigator.userAgent.match(/Trident\/7\..*?rv:11/i)){var href=document.location.href;if(!href.match(/[?&]nowprocket/)){if(href.indexOf("?")==-1){if(href.indexOf("#")==-1){document.location.href=href+"?nowprocket=1"}else{document.location.href=href.replace("#","?nowprocket=1#")}}else{if(href.indexOf("#")==-1){document.location.href=href+"&nowprocket=1"}else{document.location.href=href.replace("#","&nowprocket=1#")}}}}</script><script>(()=>{class RocketLazyLoadScripts{constructor(){this.v="2.0.5",this.userEvents=["keydown","keyup","mousedown","mouseup","mousemove","mouseover","mouseout","touchmove","touchstart","touchend","touchcancel","wheel","click","dblclick","input"],this.attributeEvents=["onblur","onclick","oncontextmenu","ondblclick","onfocus","onmousedown","onmouseenter","onmouseleave","onmousemove","onmouseout","onmouseover","onmouseup","onmousewheel","onscroll","onsubmit"]}async t(){this.i(),this.o(),/iP(ad|hone)/.test(navigator.userAgent)&&this.h(),this.u(),this.l(this),this.m(),this.k(this),this.p(this),this._(),await Promise.all([this.R(),this.L()]),this.lastBreath=Date.now(),this.S(this),this.P(),this.D(),this.O(),this.M(),await this.C(this.delayedScripts.normal),await this.C(this.delayedScripts.defer),await this.C(this.delayedScripts.async),await this.T(),await this.F(),await this.j(),await this.A(),window.dispatchEvent(new Event("rocket-allScriptsLoaded")),this.everythingLoaded=!0,this.lastTouchEnd&&await new Promise(t=>setTimeout(t,500-Date.now()+this.lastTouchEnd)),this.I(),this.H(),this.U(),this.W()}i(){this.CSPIssue=sessionStorage.getItem("rocketCSPIssue"),document.addEventListener("securitypolicyviolation",t=>{this.CSPIssue||"script-src-elem"!==t.violatedDirective||"data"!==t.blockedURI||(this.CSPIssue=!0,sessionStorage.setItem("rocketCSPIssue",!0))},{isRocket:!0})}o(){window.addEventListener("pageshow",t=>{this.persisted=t.persisted,this.realWindowLoadedFired=!0},{isRocket:!0}),window.addEventListener("pagehide",()=>{this.onFirstUserAction=null},{isRocket:!0})}h(){let t;function e(e){t=e}window.addEventListener("touchstart",e,{isRocket:!0}),window.addEventListener("touchend",function i(o){o.changedTouches[0]&&t.changedTouches[0]&&Math.abs(o.changedTouches[0].pageX-t.changedTouches[0].pageX)<10&&Math.abs(o.changedTouches[0].pageY-t.changedTouches[0].pageY)<10&&o.timeStamp-t.timeStamp<200&&(window.removeEventListener("touchstart",e,{isRocket:!0}),window.removeEventListener("touchend",i,{isRocket:!0}),"INPUT"===o.target.tagName&&"text"===o.target.type||(o.target.dispatchEvent(new TouchEvent("touchend",{target:o.target,bubbles:!0})),o.target.dispatchEvent(new MouseEvent("mouseover",{target:o.target,bubbles:!0})),o.target.dispatchEvent(new PointerEvent("click",{target:o.target,bubbles:!0,cancelable:!0,detail:1,clientX:o.changedTouches[0].clientX,clientY:o.changedTouches[0].clientY})),event.preventDefault()))},{isRocket:!0})}q(t){this.userActionTriggered||("mousemove"!==t.type||this.firstMousemoveIgnored?"keyup"===t.type||"mouseover"===t.type||"mouseout"===t.type||(this.userActionTriggered=!0,this.onFirstUserAction&&this.onFirstUserAction()):this.firstMousemoveIgnored=!0),"click"===t.type&&t.preventDefault(),t.stopPropagation(),t.stopImmediatePropagation(),"touchstart"===this.lastEvent&&"touchend"===t.type&&(this.lastTouchEnd=Date.now()),"click"===t.type&&(this.lastTouchEnd=0),this.lastEvent=t.type,t.composedPath&&t.composedPath()[0].getRootNode()instanceof ShadowRoot&&(t.rocketTarget=t.composedPath()[0]),this.savedUserEvents.push(t)}u(){this.savedUserEvents=[],this.userEventHandler=this.q.bind(this),this.userEvents.forEach(t=>window.addEventListener(t,this.userEventHandler,{passive:!1,isRocket:!0})),document.addEventListener("visibilitychange",this.userEventHandler,{isRocket:!0})}U(){this.userEvents.forEach(t=>window.removeEventListener(t,this.userEventHandler,{passive:!1,isRocket:!0})),document.removeEventListener("visibilitychange",this.userEventHandler,{isRocket:!0}),this.savedUserEvents.forEach(t=>{(t.rocketTarget||t.target).dispatchEvent(new window[t.constructor.name](t.type,t))})}m(){const t="return false",e=Array.from(this.attributeEvents,t=>"data-rocket-"+t),i="["+this.attributeEvents.join("],[")+"]",o="[data-rocket-"+this.attributeEvents.join("],[data-rocket-")+"]",s=(e,i,o)=>{o&&o!==t&&(e.setAttribute("data-rocket-"+i,o),e["rocket"+i]=new Function("event",o),e.setAttribute(i,t))};new MutationObserver(t=>{for(const n of t)"attributes"===n.type&&(n.attributeName.startsWith("data-rocket-")||this.everythingLoaded?n.attributeName.startsWith("data-rocket-")&&this.everythingLoaded&&this.N(n.target,n.attributeName.substring(12)):s(n.target,n.attributeName,n.target.getAttribute(n.attributeName))),"childList"===n.type&&n.addedNodes.forEach(t=>{if(t.nodeType===Node.ELEMENT_NODE)if(this.everythingLoaded)for(const i of[t,...t.querySelectorAll(o)])for(const t of i.getAttributeNames())e.includes(t)&&this.N(i,t.substring(12));else for(const e of[t,...t.querySelectorAll(i)])for(const t of e.getAttributeNames())this.attributeEvents.includes(t)&&s(e,t,e.getAttribute(t))})}).observe(document,{subtree:!0,childList:!0,attributeFilter:[...this.attributeEvents,...e]})}I(){this.attributeEvents.forEach(t=>{document.querySelectorAll("[data-rocket-"+t+"]").forEach(e=>{this.N(e,t)})})}N(t,e){const i=t.getAttribute("data-rocket-"+e);i&&(t.setAttribute(e,i),t.removeAttribute("data-rocket-"+e))}k(t){Object.defineProperty(HTMLElement.prototype,"onclick",{get(){return this.rocketonclick||null},set(e){this.rocketonclick=e,this.setAttribute(t.everythingLoaded?"onclick":"data-rocket-onclick","this.rocketonclick(event)")}})}S(t){function e(e,i){let o=e[i];e[i]=null,Object.defineProperty(e,i,{get:()=>o,set(s){t.everythingLoaded?o=s:e["rocket"+i]=o=s}})}e(document,"onreadystatechange"),e(window,"onload"),e(window,"onpageshow");try{Object.defineProperty(document,"readyState",{get:()=>t.rocketReadyState,set(e){t.rocketReadyState=e},configurable:!0}),document.readyState="loading"}catch(t){console.log("WPRocket DJE readyState conflict, bypassing")}}l(t){this.originalAddEventListener=EventTarget.prototype.addEventListener,this.originalRemoveEventListener=EventTarget.prototype.removeEventListener,this.savedEventListeners=[],EventTarget.prototype.addEventListener=function(e,i,o){o&&o.isRocket||!t.B(e,this)&&!t.userEvents.includes(e)||t.B(e,this)&&!t.userActionTriggered||e.startsWith("rocket-")||t.everythingLoaded?t.originalAddEventListener.call(this,e,i,o):(t.savedEventListeners.push({target:this,remove:!1,type:e,func:i,options:o}),"mouseenter"!==e&&"mouseleave"!==e||t.originalAddEventListener.call(this,e,t.savedUserEvents.push,o))},EventTarget.prototype.removeEventListener=function(e,i,o){o&&o.isRocket||!t.B(e,this)&&!t.userEvents.includes(e)||t.B(e,this)&&!t.userActionTriggered||e.startsWith("rocket-")||t.everythingLoaded?t.originalRemoveEventListener.call(this,e,i,o):t.savedEventListeners.push({target:this,remove:!0,type:e,func:i,options:o})}}J(t,e){this.savedEventListeners=this.savedEventListeners.filter(i=>{let o=i.type,s=i.target||window;return e!==o||t!==s||(this.B(o,s)&&(i.type="rocket-"+o),this.$(i),!1)})}H(){EventTarget.prototype.addEventListener=this.originalAddEventListener,EventTarget.prototype.removeEventListener=this.originalRemoveEventListener,this.savedEventListeners.forEach(t=>this.$(t))}$(t){t.remove?this.originalRemoveEventListener.call(t.target,t.type,t.func,t.options):this.originalAddEventListener.call(t.target,t.type,t.func,t.options)}p(t){let e;function i(e){return t.everythingLoaded?e:e.split(" ").map(t=>"load"===t||t.startsWith("load.")?"rocket-jquery-load":t).join(" ")}function o(o){function s(e){const s=o.fn[e];o.fn[e]=o.fn.init.prototype[e]=function(){return this[0]===window&&t.userActionTriggered&&("string"==typeof arguments[0]||arguments[0]instanceof String?arguments[0]=i(arguments[0]):"object"==typeof arguments[0]&&Object.keys(arguments[0]).forEach(t=>{const e=arguments[0][t];delete arguments[0][t],arguments[0][i(t)]=e})),s.apply(this,arguments),this}}if(o&&o.fn&&!t.allJQueries.includes(o)){const e={DOMContentLoaded:[],"rocket-DOMContentLoaded":[]};for(const t in e)document.addEventListener(t,()=>{e[t].forEach(t=>t())},{isRocket:!0});o.fn.ready=o.fn.init.prototype.ready=function(i){function s(){parseInt(o.fn.jquery)>2?setTimeout(()=>i.bind(document)(o)):i.bind(document)(o)}return"function"==typeof i&&(t.realDomReadyFired?!t.userActionTriggered||t.fauxDomReadyFired?s():e["rocket-DOMContentLoaded"].push(s):e.DOMContentLoaded.push(s)),this},s("on"),s("one"),s("off"),t.allJQueries.push(o)}e=o}t.allJQueries=[],o(window.jQuery),Object.defineProperty(window,"jQuery",{get:()=>e,set(t){o(t)}})}P(){const t=new Map;document.write=document.writeln=function(e){const i=document.currentScript,o=document.createRange(),s=i.parentElement;let n=t.get(i);void 0===n&&(n=i.nextSibling,t.set(i,n));const c=document.createDocumentFragment();o.setStart(c,0),c.appendChild(o.createContextualFragment(e)),s.insertBefore(c,n)}}async R(){return new Promise(t=>{this.userActionTriggered?t():this.onFirstUserAction=t})}async L(){return new Promise(t=>{document.addEventListener("DOMContentLoaded",()=>{this.realDomReadyFired=!0,t()},{isRocket:!0})})}async j(){return this.realWindowLoadedFired?Promise.resolve():new Promise(t=>{window.addEventListener("load",t,{isRocket:!0})})}M(){this.pendingScripts=[];this.scriptsMutationObserver=new MutationObserver(t=>{for(const e of t)e.addedNodes.forEach(t=>{"SCRIPT"!==t.tagName||!t.src||t.noModule||t.isWPRocket||this.pendingScripts.push({script:t,promise:new Promise(e=>{const i=()=>{const i=this.pendingScripts.findIndex(e=>e.script===t);i>=0&&this.pendingScripts.splice(i,1),e()};t.addEventListener("load",i,{isRocket:!0}),t.addEventListener("error",i,{isRocket:!0}),setTimeout(i,1e3)})})})}),this.scriptsMutationObserver.observe(document,{childList:!0,subtree:!0})}async F(){await this.X(),this.pendingScripts.length?(await this.pendingScripts[0].promise,await this.F()):this.scriptsMutationObserver.disconnect()}D(){this.delayedScripts={normal:[],async:[],defer:[]},document.querySelectorAll("script[type$=rocketlazyloadscript]").forEach(t=>{t.hasAttribute("data-rocket-src")?t.hasAttribute("async")&&!1!==t.async?this.delayedScripts.async.push(t):t.hasAttribute("defer")&&!1!==t.defer||"module"===t.getAttribute("data-rocket-type")?this.delayedScripts.defer.push(t):this.delayedScripts.normal.push(t):this.delayedScripts.normal.push(t)})}async _(){await this.L();let t=[];document.querySelectorAll("script[type$=rocketlazyloadscript][data-rocket-src]").forEach(e=>{let i=e.getAttribute("data-rocket-src");if(i&&!i.startsWith("data:")){i.startsWith("//")&&(i=location.protocol+i);try{const o=new URL(i).origin;o!==location.origin&&t.push({src:o,crossOrigin:e.crossOrigin||"module"===e.getAttribute("data-rocket-type")})}catch(t){}}}),t=[...new Map(t.map(t=>[JSON.stringify(t),t])).values()],this.Y(t,"preconnect")}async G(t){if(await this.K(),!0!==t.noModule||!("noModule"in HTMLScriptElement.prototype))return new Promise(e=>{let i;function o(){(i||t).setAttribute("data-rocket-status","executed"),e()}try{if(navigator.userAgent.includes("Firefox/")||""===navigator.vendor||this.CSPIssue)i=document.createElement("script"),[...t.attributes].forEach(t=>{let e=t.nodeName;"type"!==e&&("data-rocket-type"===e&&(e="type"),"data-rocket-src"===e&&(e="src"),i.setAttribute(e,t.nodeValue))}),t.text&&(i.text=t.text),t.nonce&&(i.nonce=t.nonce),i.hasAttribute("src")?(i.addEventListener("load",o,{isRocket:!0}),i.addEventListener("error",()=>{i.setAttribute("data-rocket-status","failed-network"),e()},{isRocket:!0}),setTimeout(()=>{i.isConnected||e()},1)):(i.text=t.text,o()),i.isWPRocket=!0,t.parentNode.replaceChild(i,t);else{const i=t.getAttribute("data-rocket-type"),s=t.getAttribute("data-rocket-src");i?(t.type=i,t.removeAttribute("data-rocket-type")):t.removeAttribute("type"),t.addEventListener("load",o,{isRocket:!0}),t.addEventListener("error",i=>{this.CSPIssue&&i.target.src.startsWith("data:")?(console.log("WPRocket: CSP fallback activated"),t.removeAttribute("src"),this.G(t).then(e)):(t.setAttribute("data-rocket-status","failed-network"),e())},{isRocket:!0}),s?(t.fetchPriority="high",t.removeAttribute("data-rocket-src"),t.src=s):t.src="data:text/javascript;base64,"+window.btoa(unescape(encodeURIComponent(t.text)))}}catch(i){t.setAttribute("data-rocket-status","failed-transform"),e()}});t.setAttribute("data-rocket-status","skipped")}async C(t){const e=t.shift();return e?(e.isConnected&&await this.G(e),this.C(t)):Promise.resolve()}O(){this.Y([...this.delayedScripts.normal,...this.delayedScripts.defer,...this.delayedScripts.async],"preload")}Y(t,e){this.trash=this.trash||[];let i=!0;var o=document.createDocumentFragment();t.forEach(t=>{const s=t.getAttribute&&t.getAttribute("data-rocket-src")||t.src;if(s&&!s.startsWith("data:")){const n=document.createElement("link");n.href=s,n.rel=e,"preconnect"!==e&&(n.as="script",n.fetchPriority=i?"high":"low"),t.getAttribute&&"module"===t.getAttribute("data-rocket-type")&&(n.crossOrigin=!0),t.crossOrigin&&(n.crossOrigin=t.crossOrigin),t.integrity&&(n.integrity=t.integrity),t.nonce&&(n.nonce=t.nonce),o.appendChild(n),this.trash.push(n),i=!1}}),document.head.appendChild(o)}W(){this.trash.forEach(t=>t.remove())}async T(){try{document.readyState="interactive"}catch(t){}this.fauxDomReadyFired=!0;try{await this.K(),this.J(document,"readystatechange"),document.dispatchEvent(new Event("rocket-readystatechange")),await this.K(),document.rocketonreadystatechange&&document.rocketonreadystatechange(),await this.K(),this.J(document,"DOMContentLoaded"),document.dispatchEvent(new Event("rocket-DOMContentLoaded")),await this.K(),this.J(window,"DOMContentLoaded"),window.dispatchEvent(new Event("rocket-DOMContentLoaded"))}catch(t){console.error(t)}}async A(){try{document.readyState="complete"}catch(t){}try{await this.K(),this.J(document,"readystatechange"),document.dispatchEvent(new Event("rocket-readystatechange")),await this.K(),document.rocketonreadystatechange&&document.rocketonreadystatechange(),await this.K(),this.J(window,"load"),window.dispatchEvent(new Event("rocket-load")),await this.K(),window.rocketonload&&window.rocketonload(),await this.K(),this.allJQueries.forEach(t=>t(window).trigger("rocket-jquery-load")),await this.K(),this.J(window,"pageshow");const t=new Event("rocket-pageshow");t.persisted=this.persisted,window.dispatchEvent(t),await this.K(),window.rocketonpageshow&&window.rocketonpageshow({persisted:this.persisted})}catch(t){console.error(t)}}async K(){Date.now()-this.lastBreath>45&&(await this.X(),this.lastBreath=Date.now())}async X(){return document.hidden?new Promise(t=>setTimeout(t)):new Promise(t=>requestAnimationFrame(t))}B(t,e=window){return e===document&&"readystatechange"===t||(e===document&&"DOMContentLoaded"===t||(e===window&&"DOMContentLoaded"===t||(e===window&&"load"===t||e===window&&"pageshow"===t)))}static run(){(new RocketLazyLoadScripts).t()}}RocketLazyLoadScripts.run()})();
+</script>
+    
+    <meta name="google-site-verification" content="nYrvrZxaEOkElbSYE3XhIyblbkXK8IgI5qO3T9QUgws" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="preconnect" href="https://js.hsforms.net">
+    
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="shortcut icon" href="https://www.finops.org/wp-content/themes/finops-foundation/favicon.ico?32" />
+
+    
+                <link rel="canonical" href="https://www.finops.org/framework/phases/" />
+    
+    
+        <meta name="twitter:card" content="summary_large_image" />
+
+            <title>FinOps Phases</title>
+<link data-rocket-prefetch href="https://cdn.jsdelivr.net" rel="dns-prefetch">
+<link data-rocket-preload as="style" data-wpr-hosted-gf-parameters="family=IBM+Plex+Sans:wght@300;400;500;600;700&family=DM+Mono:wght@500&family=DM+Sans:wght@400;500;600;700&display=swap" href="https://www.finops.org/wp-content/cache/fonts/1/google-fonts/css/1/f/8/f890603747cf7dc08723c72669825.css" rel="preload">
+<link data-wpr-hosted-gf-parameters="family=IBM+Plex+Sans:wght@300;400;500;600;700&family=DM+Mono:wght@500&family=DM+Sans:wght@400;500;600;700&display=swap" href="https://www.finops.org/wp-content/cache/fonts/1/google-fonts/css/1/f/8/f890603747cf7dc08723c72669825.css" media="print" onload="this.media=&#039;all&#039;" rel="stylesheet">
+<noscript data-wpr-hosted-gf-parameters=""><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@300;400;500;600;700&#038;family=DM+Mono:wght@500&#038;family=DM+Sans:wght@400;500;600;700&#038;display=swap"></noscript><link rel="preload" data-rocket-preload as="image" href="https://www.finops.org/wp-content/themes/finops-foundation/assets/images/subnav-bg.svg" fetchpriority="high">
+        <meta property="og:title" content="FinOps Phases" />
+        <meta name="twitter:title" content="FinOps Phases" />
+    
+            <meta name="description" content="The FinOps journey consists of three iterative phases: Inform, Optimize and Operate. Understand more about each phase and how to get started.">
+        <meta property="og:description" content="The FinOps journey consists of three iterative phases: Inform, Optimize and Operate. Understand more about each phase and how to get started." />
+        <meta name="twitter:description" content="The FinOps journey consists of three iterative phases: Inform, Optimize and Operate. Understand more about each phase and how to get started." />
+    
+                <meta property="og:image" content="https://www.finops.org/wp-content/uploads/2024/03/Overview-Phases-1.91_1-Meta.png" />
+        <meta property="og:image:width" content="1200" />
+        <meta property="og:image:height" content="628" />
+        <meta name="twitter:image" content="https://www.finops.org/wp-content/uploads/2024/03/Overview-Phases-1.91_1-Meta.png" />
+            
+    
+<meta name='robots' content='max-image-preview:large' />
+<link rel='dns-prefetch' href='//cdnjs.cloudflare.com' />
+<link rel='dns-prefetch' href='//fonts.googleapis.com' />
+<link rel="alternate" type="application/rss+xml" title="FinOps Foundation &raquo; Feed" href="https://www.finops.org/feed/" />
+<link rel="alternate" type="application/rss+xml" title="FinOps Foundation &raquo; Comments Feed" href="https://www.finops.org/comments/feed/" />
+<link rel="alternate" title="oEmbed (JSON)" type="application/json+oembed" href="https://www.finops.org/wp-json/oembed/1.0/embed?url=https%3A%2F%2Fwww.finops.org%2Fframework%2Fphases%2F" />
+<link rel="alternate" title="oEmbed (XML)" type="text/xml+oembed" href="https://www.finops.org/wp-json/oembed/1.0/embed?url=https%3A%2F%2Fwww.finops.org%2Fframework%2Fphases%2F&#038;format=xml" />
+<style id="wp-img-auto-sizes-contain-inline-css">
+img:is([sizes=auto i],[sizes^="auto," i]){contain-intrinsic-size:3000px 1500px}
+/*# sourceURL=wp-img-auto-sizes-contain-inline-css */
+</style>
+<style id="wp-emoji-styles-inline-css">
+
+	img.wp-smiley, img.emoji {
+		display: inline !important;
+		border: none !important;
+		box-shadow: none !important;
+		height: 1em !important;
+		width: 1em !important;
+		margin: 0 0.07em !important;
+		vertical-align: -0.1em !important;
+		background: none !important;
+		padding: 0 !important;
+	}
+/*# sourceURL=wp-emoji-styles-inline-css */
+</style>
+<style id="classic-theme-styles-inline-css">
+/*! This file is auto-generated */
+.wp-block-button__link{color:#fff;background-color:#32373c;border-radius:9999px;box-shadow:none;text-decoration:none;padding:calc(.667em + 2px) calc(1.333em + 2px);font-size:1.125em}.wp-block-file__button{background:#32373c;color:#fff;text-decoration:none}
+/*# sourceURL=/wp-includes/css/classic-themes.min.css */
+</style>
+
+<style id="global-styles-inline-css">
+:root{--wp--preset--aspect-ratio--square: 1;--wp--preset--aspect-ratio--4-3: 4/3;--wp--preset--aspect-ratio--3-4: 3/4;--wp--preset--aspect-ratio--3-2: 3/2;--wp--preset--aspect-ratio--2-3: 2/3;--wp--preset--aspect-ratio--16-9: 16/9;--wp--preset--aspect-ratio--9-16: 9/16;--wp--preset--color--black: #000000;--wp--preset--color--cyan-bluish-gray: #abb8c3;--wp--preset--color--white: #ffffff;--wp--preset--color--pale-pink: #f78da7;--wp--preset--color--vivid-red: #cf2e2e;--wp--preset--color--luminous-vivid-orange: #ff6900;--wp--preset--color--luminous-vivid-amber: #fcb900;--wp--preset--color--light-green-cyan: #7bdcb5;--wp--preset--color--vivid-green-cyan: #00d084;--wp--preset--color--pale-cyan-blue: #8ed1fc;--wp--preset--color--vivid-cyan-blue: #0693e3;--wp--preset--color--vivid-purple: #9b51e0;--wp--preset--gradient--vivid-cyan-blue-to-vivid-purple: linear-gradient(135deg,rgb(6,147,227) 0%,rgb(155,81,224) 100%);--wp--preset--gradient--light-green-cyan-to-vivid-green-cyan: linear-gradient(135deg,rgb(122,220,180) 0%,rgb(0,208,130) 100%);--wp--preset--gradient--luminous-vivid-amber-to-luminous-vivid-orange: linear-gradient(135deg,rgb(252,185,0) 0%,rgb(255,105,0) 100%);--wp--preset--gradient--luminous-vivid-orange-to-vivid-red: linear-gradient(135deg,rgb(255,105,0) 0%,rgb(207,46,46) 100%);--wp--preset--gradient--very-light-gray-to-cyan-bluish-gray: linear-gradient(135deg,rgb(238,238,238) 0%,rgb(169,184,195) 100%);--wp--preset--gradient--cool-to-warm-spectrum: linear-gradient(135deg,rgb(74,234,220) 0%,rgb(151,120,209) 20%,rgb(207,42,186) 40%,rgb(238,44,130) 60%,rgb(251,105,98) 80%,rgb(254,248,76) 100%);--wp--preset--gradient--blush-light-purple: linear-gradient(135deg,rgb(255,206,236) 0%,rgb(152,150,240) 100%);--wp--preset--gradient--blush-bordeaux: linear-gradient(135deg,rgb(254,205,165) 0%,rgb(254,45,45) 50%,rgb(107,0,62) 100%);--wp--preset--gradient--luminous-dusk: linear-gradient(135deg,rgb(255,203,112) 0%,rgb(199,81,192) 50%,rgb(65,88,208) 100%);--wp--preset--gradient--pale-ocean: linear-gradient(135deg,rgb(255,245,203) 0%,rgb(182,227,212) 50%,rgb(51,167,181) 100%);--wp--preset--gradient--electric-grass: linear-gradient(135deg,rgb(202,248,128) 0%,rgb(113,206,126) 100%);--wp--preset--gradient--midnight: linear-gradient(135deg,rgb(2,3,129) 0%,rgb(40,116,252) 100%);--wp--preset--font-size--small: 13px;--wp--preset--font-size--medium: 20px;--wp--preset--font-size--large: 36px;--wp--preset--font-size--x-large: 42px;--wp--preset--spacing--20: 0.44rem;--wp--preset--spacing--30: 0.67rem;--wp--preset--spacing--40: 1rem;--wp--preset--spacing--50: 1.5rem;--wp--preset--spacing--60: 2.25rem;--wp--preset--spacing--70: 3.38rem;--wp--preset--spacing--80: 5.06rem;--wp--preset--shadow--natural: 6px 6px 9px rgba(0, 0, 0, 0.2);--wp--preset--shadow--deep: 12px 12px 50px rgba(0, 0, 0, 0.4);--wp--preset--shadow--sharp: 6px 6px 0px rgba(0, 0, 0, 0.2);--wp--preset--shadow--outlined: 6px 6px 0px -3px rgb(255, 255, 255), 6px 6px rgb(0, 0, 0);--wp--preset--shadow--crisp: 6px 6px 0px rgb(0, 0, 0);}.wp-block-button{--wp--preset--dimension--25: 25%;--wp--preset--dimension--50: 50%;--wp--preset--dimension--75: 75%;--wp--preset--dimension--100: 100%;}:where(body) { margin: 0; }:where(.is-layout-flex){gap: 0.5em;}:where(.is-layout-grid){gap: 0.5em;}body .is-layout-flex{display: flex;}.is-layout-flex{flex-wrap: wrap;align-items: center;}.is-layout-flex > :is(*, div){margin: 0;}body .is-layout-grid{display: grid;}.is-layout-grid > :is(*, div){margin: 0;}body{padding-top: 0px;padding-right: 0px;padding-bottom: 0px;padding-left: 0px;}:root :where(.wp-element-button, .wp-block-button__link){background-color: #32373c;border-width: 0;color: #fff;font-family: inherit;font-size: inherit;font-style: inherit;font-weight: inherit;letter-spacing: inherit;line-height: inherit;padding-top: calc(0.667em + 2px);padding-right: calc(1.333em + 2px);padding-bottom: calc(0.667em + 2px);padding-left: calc(1.333em + 2px);text-decoration: none;text-transform: inherit;}.has-black-color{color: var(--wp--preset--color--black) !important;}.has-cyan-bluish-gray-color{color: var(--wp--preset--color--cyan-bluish-gray) !important;}.has-white-color{color: var(--wp--preset--color--white) !important;}.has-pale-pink-color{color: var(--wp--preset--color--pale-pink) !important;}.has-vivid-red-color{color: var(--wp--preset--color--vivid-red) !important;}.has-luminous-vivid-orange-color{color: var(--wp--preset--color--luminous-vivid-orange) !important;}.has-luminous-vivid-amber-color{color: var(--wp--preset--color--luminous-vivid-amber) !important;}.has-light-green-cyan-color{color: var(--wp--preset--color--light-green-cyan) !important;}.has-vivid-green-cyan-color{color: var(--wp--preset--color--vivid-green-cyan) !important;}.has-pale-cyan-blue-color{color: var(--wp--preset--color--pale-cyan-blue) !important;}.has-vivid-cyan-blue-color{color: var(--wp--preset--color--vivid-cyan-blue) !important;}.has-vivid-purple-color{color: var(--wp--preset--color--vivid-purple) !important;}.has-black-background-color{background-color: var(--wp--preset--color--black) !important;}.has-cyan-bluish-gray-background-color{background-color: var(--wp--preset--color--cyan-bluish-gray) !important;}.has-white-background-color{background-color: var(--wp--preset--color--white) !important;}.has-pale-pink-background-color{background-color: var(--wp--preset--color--pale-pink) !important;}.has-vivid-red-background-color{background-color: var(--wp--preset--color--vivid-red) !important;}.has-luminous-vivid-orange-background-color{background-color: var(--wp--preset--color--luminous-vivid-orange) !important;}.has-luminous-vivid-amber-background-color{background-color: var(--wp--preset--color--luminous-vivid-amber) !important;}.has-light-green-cyan-background-color{background-color: var(--wp--preset--color--light-green-cyan) !important;}.has-vivid-green-cyan-background-color{background-color: var(--wp--preset--color--vivid-green-cyan) !important;}.has-pale-cyan-blue-background-color{background-color: var(--wp--preset--color--pale-cyan-blue) !important;}.has-vivid-cyan-blue-background-color{background-color: var(--wp--preset--color--vivid-cyan-blue) !important;}.has-vivid-purple-background-color{background-color: var(--wp--preset--color--vivid-purple) !important;}.has-black-border-color{border-color: var(--wp--preset--color--black) !important;}.has-cyan-bluish-gray-border-color{border-color: var(--wp--preset--color--cyan-bluish-gray) !important;}.has-white-border-color{border-color: var(--wp--preset--color--white) !important;}.has-pale-pink-border-color{border-color: var(--wp--preset--color--pale-pink) !important;}.has-vivid-red-border-color{border-color: var(--wp--preset--color--vivid-red) !important;}.has-luminous-vivid-orange-border-color{border-color: var(--wp--preset--color--luminous-vivid-orange) !important;}.has-luminous-vivid-amber-border-color{border-color: var(--wp--preset--color--luminous-vivid-amber) !important;}.has-light-green-cyan-border-color{border-color: var(--wp--preset--color--light-green-cyan) !important;}.has-vivid-green-cyan-border-color{border-color: var(--wp--preset--color--vivid-green-cyan) !important;}.has-pale-cyan-blue-border-color{border-color: var(--wp--preset--color--pale-cyan-blue) !important;}.has-vivid-cyan-blue-border-color{border-color: var(--wp--preset--color--vivid-cyan-blue) !important;}.has-vivid-purple-border-color{border-color: var(--wp--preset--color--vivid-purple) !important;}.has-vivid-cyan-blue-to-vivid-purple-gradient-background{background: var(--wp--preset--gradient--vivid-cyan-blue-to-vivid-purple) !important;}.has-light-green-cyan-to-vivid-green-cyan-gradient-background{background: var(--wp--preset--gradient--light-green-cyan-to-vivid-green-cyan) !important;}.has-luminous-vivid-amber-to-luminous-vivid-orange-gradient-background{background: var(--wp--preset--gradient--luminous-vivid-amber-to-luminous-vivid-orange) !important;}.has-luminous-vivid-orange-to-vivid-red-gradient-background{background: var(--wp--preset--gradient--luminous-vivid-orange-to-vivid-red) !important;}.has-very-light-gray-to-cyan-bluish-gray-gradient-background{background: var(--wp--preset--gradient--very-light-gray-to-cyan-bluish-gray) !important;}.has-cool-to-warm-spectrum-gradient-background{background: var(--wp--preset--gradient--cool-to-warm-spectrum) !important;}.has-blush-light-purple-gradient-background{background: var(--wp--preset--gradient--blush-light-purple) !important;}.has-blush-bordeaux-gradient-background{background: var(--wp--preset--gradient--blush-bordeaux) !important;}.has-luminous-dusk-gradient-background{background: var(--wp--preset--gradient--luminous-dusk) !important;}.has-pale-ocean-gradient-background{background: var(--wp--preset--gradient--pale-ocean) !important;}.has-electric-grass-gradient-background{background: var(--wp--preset--gradient--electric-grass) !important;}.has-midnight-gradient-background{background: var(--wp--preset--gradient--midnight) !important;}.has-small-font-size{font-size: var(--wp--preset--font-size--small) !important;}.has-medium-font-size{font-size: var(--wp--preset--font-size--medium) !important;}.has-large-font-size{font-size: var(--wp--preset--font-size--large) !important;}.has-x-large-font-size{font-size: var(--wp--preset--font-size--x-large) !important;}
+/*# sourceURL=global-styles-inline-css */
+</style>
+
+<link data-minify="1" rel='stylesheet' id='bathe-main-css' href='https://www.finops.org/wp-content/cache/min/1/wp-content/themes/finops-foundation/assets/css/main.css?ver=1795789436' media='all' />
+<link data-minify="1" rel='stylesheet' id='tailwind-css' href='https://www.finops.org/wp-content/cache/min/1/wp-content/themes/finops-foundation/assets/css/tailwind.css?ver=1795789436' media='all' />
+
+<link data-minify="1" rel='stylesheet' id='tfx-banner-css' href='https://www.finops.org/wp-content/cache/min/1/wp-content/themes/finops-foundation/assets/conditional-css/page-blocks/tfx-banner.css?ver=1795789436' media='all' />
+<script id="jquery-core-js" src="https://www.finops.org/wp-includes/js/jquery/jquery.min.js?ver=3.7.1"></script>
+<script id="jquery-migrate-js" src="https://www.finops.org/wp-includes/js/jquery/jquery-migrate.min.js?ver=3.4.1"></script>
+<link rel="https://api.w.org/" href="https://www.finops.org/wp-json/" /><link rel="alternate" title="JSON" type="application/json" href="https://www.finops.org/wp-json/wp/v2/pages/163" /><link rel="EditURI" type="application/rsd+xml" title="RSD" href="https://www.finops.org/xmlrpc.php?rsd" />
+<meta name="generator" content="WordPress 7.1.5" />
+<link rel='shortlink' href='https://www.finops.org/?p=163' />
+<script type="application/ld+json">{"@context":"https:\/\/schema.org","@graph":[{"@type":"Organization","@id":"https:\/\/www.finops.org\/#organization","name":"FinOps Foundation","url":"https:\/\/www.finops.org\/"},{"@type":"WebSite","@id":"https:\/\/www.finops.org\/#website","url":"https:\/\/www.finops.org\/","name":"FinOps Foundation","inLanguage":"en-US","publisher":{"@id":"https:\/\/www.finops.org\/#organization"}},{"@type":"WebPage","@id":"https:\/\/www.finops.org\/framework\/phases\/#webpage","url":"https:\/\/www.finops.org\/framework\/phases\/","name":"FinOps Phases","inLanguage":"en-US","isPartOf":{"@id":"https:\/\/www.finops.org\/#website"},"description":"The FinOps journey consists of three iterative phases: Inform, Optimize and Operate. Understand more about each phase and how to get started."},{"@type":"BreadcrumbList","@id":"https:\/\/www.finops.org\/framework\/phases\/#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"FinOps Foundation","item":"https:\/\/www.finops.org\/"},{"@type":"ListItem","position":2,"name":"Framework Overview","item":"https:\/\/www.finops.org\/framework\/"},{"@type":"ListItem","position":3,"name":"FinOps Phases","item":"https:\/\/www.finops.org\/framework\/phases\/"}]}]}</script>
+<noscript><style id="rocket-lazyload-nojs-css">.rll-youtube-player, [data-lazy-src]{display:none !important;}</style></noscript>
+    <script type="text/rocketlazyloadscript" charset="utf-8" data-rocket-type="text/javascript" data-rocket-src="//js.hsforms.net/forms/embed/v2.js"></script>
+
+    
+        <meta name="google-site-verification" content="grXgn0u-kVO8pdadDLa8YO6CxA2a5W0MYp3gYOHJprc" />
+<meta name="generator" content="WP Rocket 3.24.1" data-wpr-features="wpr_delay_js wpr_defer_js wpr_lazyload_images wpr_preconnect_external_domains wpr_oci wpr_image_dimensions wpr_minify_css wpr_cdn wpr_preload_links wpr_host_fonts_locally wpr_desktop wpr_insights" /></head>
+
+
+<body id="" class="wp-singular page-template-default page page-id-163 page-child parent-pageid-157 wp-theme-finops-foundation  antialiased">
+
+<script type="text/rocketlazyloadscript">
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+
+    gtag('consent', 'default', {
+        'ad_storage': 'denied',
+        'ad_user_data': 'denied',
+        'ad_personalization': 'denied',
+        'analytics_storage': 'denied'
+    });
+
+    document.addEventListener('DOMContentLoaded', () => {
+        setTimeout(initGTM, 1500);
+    });
+    document.addEventListener('scroll', initGTMOnEvent);
+    document.addEventListener('mousemove', initGTMOnEvent);
+    document.addEventListener('touchstart', initGTMOnEvent);
+
+    function initGTMOnEvent(event) {
+        initGTM();
+        event.currentTarget.removeEventListener(event.type, initGTMOnEvent); // remove the event listener that got triggered
+    }
+    function initGTM() {
+        if (window.gtmDidInit) {
+            return false;
+        }
+        window.gtmDidInit = true; // flag to ensure script does not get added to DOM more than once.
+
+        (function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+                new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+            j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+            'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+        })(window,document,'script','dataLayer','GTM-WWF7SVX');
+    }
+
+    var _hsp = window._hsp = window._hsp || [];
+    _hsp.push(['addPrivacyConsentListener', function(consent) {
+        if(consent.categories.analytics){
+            gtag('consent', 'update', {
+                'analytics_storage': 'granted'
+            });
+        }
+        else {
+            gtag('consent', 'update', {
+                'analytics_storage': 'denied'
+            });
+        }
+        // console.log(`functionality: ${consent.categories.functionality}`);
+    }]);
+</script>
+
+
+<div  class="global-search">
+    <link data-minify="1"
+            rel="stylesheet"
+            href="https://www.finops.org/wp-content/cache/min/1/npm/instantsearch.css@7/themes/algolia-min.css?ver=1795789436"
+    />
+
+    <div  class="container mx-auto max-w-8xl relative">
+        <button aria-label="Close search" class="z-10 GlobalSearch_close__DV9Xs shared_text3__svfyZ shared_fg1__gLzCo text-black text-base">Close <svg data-sanity-icon="close" width="1em" height="1em" viewBox="0 0 25 25" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M18 7L7 18M7 7L18 18" stroke="currentColor" stroke-width="1.2"></path></svg></button>
+        <span class="absolute left-0 font-medium text-xl text-black">Search</span>
+        <div  class="grid grid-cols-12 pt-10 relative">
+            <div class="relative col-span-12">
+                <div id="searchbox" class="col-span-12"></div>
+                <div id="suggestions" class="hidden"></div>
+            </div>
+
+            <div class="col-span-12  mb-4 mt-4 flex mobile-scroller">
+                 <div id="algolia-tags-all" class="ff-badge white-badge rounded-xs self-start !p-0 initial-state"></div>
+                 <div id="algolia-tags-list"></div>
+             </div>
+
+            <div class="right-panel pagination-left col-span-12">
+                <div id="hits">
+                    <div class="w-full flex justify-center items-center h-[calc(100vh-220px)]">
+                        <div role="status">
+                            <svg aria-hidden="true" class="w-8 h-8 mr-2 text-gray-200 animate-spin dark:text-gray-600 fill-blue-600" viewBox="0 0 100 101" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M100 50.5908C100 78.2051 77.6142 100.591 50 100.591C22.3858 100.591 0 78.2051 0 50.5908C0 22.9766 22.3858 0.59082 50 0.59082C77.6142 0.59082 100 22.9766 100 50.5908ZM9.08144 50.5908C9.08144 73.1895 27.4013 91.5094 50 91.5094C72.5987 91.5094 90.9186 73.1895 90.9186 50.5908C90.9186 27.9921 72.5987 9.67226 50 9.67226C27.4013 9.67226 9.08144 27.9921 9.08144 50.5908Z" fill="currentColor"/>
+                                <path d="M93.9676 39.0409C96.393 38.4038 97.8624 35.9116 97.0079 33.5539C95.2932 28.8227 92.871 24.3692 89.8167 20.348C85.8452 15.1192 80.8826 10.7238 75.2124 7.41289C69.5422 4.10194 63.2754 1.94025 56.7698 1.05124C51.7666 0.367541 46.6976 0.446843 41.7345 1.27873C39.2613 1.69328 37.813 4.19778 38.4501 6.62326C39.0873 9.04874 41.5694 10.4717 44.0505 10.1071C47.8511 9.54855 51.7191 9.52689 55.5402 10.0491C60.8642 10.7766 65.9928 12.5457 70.6331 15.2552C75.2735 17.9648 79.3347 21.5619 82.5849 25.841C84.9175 28.9121 86.7997 32.2913 88.1811 35.8758C89.083 38.2158 91.5421 39.6781 93.9676 39.0409Z" fill="currentFill"/>
+                            </svg>
+                            <span class="sr-only">Loading...</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="grid place-items-center">
+                    <div id="pagination"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+        <script defer src="https://cdn.jsdelivr.net/npm/algoliasearch@4/dist/algoliasearch-lite.umd.js"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/instantsearch.js@4.56.5"></script>
+    <script type="text/rocketlazyloadscript" defer data-rocket-src="https://cdn.jsdelivr.net/npm/search-insights@2"></script>
+
+         <script type="text/rocketlazyloadscript">
+                  window.global_search_index = 'prod_GLOBAL_SEARCH';
+        window.global_suggestions_index = 'prod_GLOBAL_SEARCH_query_suggestions';
+
+     </script>
+</div>
+
+<div  id="main-header" class="w-full bg-[#111920] relative">
+                <div  class="container mx-auto px-4 sm:px-6">
+            <div  class="flex flex-col md:flex-row md:justify-between py-2 md:justify-start">
+                <div class="flex mobile-logo-wrap justify-between items-center">
+                    <a href="/" class="h-[48px] logo-link flex items-center" aria-label="FinOps Foundation home">
+                        <svg class="block" height="32" viewBox="0 0 182 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M56.5537 20.2699V1.1521H67.9484V3.17795H58.8547V9.58693H67.154V11.6141H58.8547V20.2699H56.5537Z" fill="#ffffff"/>
+                            <path d="M71.8374 2.82079C71.6521 2.83911 71.4649 2.81843 71.2881 2.76006C71.1112 2.7017 70.9486 2.60694 70.8106 2.4819C70.5941 2.23732 70.4812 1.91827 70.4954 1.59199V1.23278C70.4815 0.906349 70.5944 0.587198 70.8106 0.342189C71.1069 0.120064 71.4673 0 71.8377 0C72.2081 0 72.5685 0.120064 72.8649 0.342189C73.0807 0.587379 73.1936 0.906402 73.18 1.23278V1.58861C73.194 1.91483 73.0811 2.23379 72.8649 2.47852C72.727 2.6041 72.5643 2.69944 72.3874 2.75839C72.2104 2.81733 72.0231 2.83859 71.8374 2.82079ZM70.7414 6.13576H72.9333V20.2699H70.7414V6.13576Z" fill="#ffffff"/>
+                            <path d="M75.4533 20.27V6.13576H77.6445V8.41103H77.7543C78.0664 7.65999 78.572 7.00514 79.2197 6.51328C79.9654 6.00914 80.8549 5.76148 81.7539 5.80772C82.3993 5.77624 83.0438 5.88622 83.6423 6.12997C84.2408 6.37372 84.7788 6.74535 85.2186 7.21884C86.129 8.33993 86.5837 9.76283 86.4921 11.2041V20.27H84.3009V11.5681C84.3009 9.02373 83.2325 7.75179 81.0957 7.75224C80.6659 7.75123 80.2377 7.8066 79.8222 7.91694C79.4279 8.01931 79.0532 8.18627 78.7134 8.41103C78.3903 8.62401 78.1226 8.91096 77.9326 9.24808C77.7339 9.61415 77.6346 10.0259 77.6445 10.4423V20.27H75.4533Z" fill="#ffffff"/>
+                            <path d="M97.148 20.5993C95.9969 20.6166 94.8546 20.3975 93.7917 19.9554C92.8064 19.5334 91.9339 18.886 91.2446 18.0651C90.4994 17.1535 89.9461 16.1006 89.618 14.9698C89.2134 13.587 89.0195 12.1512 89.0425 10.7107C89.0187 9.27433 89.2127 7.84266 89.618 6.46446C89.95 5.3354 90.5029 4.2835 91.2446 3.36976C91.9306 2.54214 92.8037 1.88956 93.7917 1.46591C95.9417 0.607391 98.3393 0.607391 100.489 1.46591C101.483 1.88688 102.361 2.53971 103.051 3.36976C103.793 4.28372 104.347 5.33548 104.681 6.46446C105.086 7.84201 105.28 9.27293 105.257 10.7086C105.28 12.1491 105.087 13.5849 104.683 14.9677C104.353 16.0985 103.798 17.1512 103.053 18.0631C102.36 18.8864 101.482 19.5341 100.491 19.9534C99.4324 20.3937 98.2948 20.6135 97.148 20.5993ZM97.148 18.5714C97.9276 18.5795 98.7007 18.4302 99.4212 18.1322C100.104 17.8465 100.717 17.4149 101.215 16.8675C101.732 16.2925 102.128 15.6195 102.38 14.8884C102.664 14.0571 102.803 13.1832 102.79 12.3048V9.11589C102.803 8.2375 102.664 7.36356 102.38 6.53223C102.128 5.80116 101.732 5.12814 101.215 4.55315C100.717 4.00601 100.104 3.57458 99.4212 3.28911C97.9624 2.70172 96.3329 2.70172 94.8741 3.28911C94.1909 3.57441 93.5786 4.00587 93.08 4.55315C92.5629 5.12796 92.1669 5.80104 91.9156 6.53223C91.6317 7.36356 91.4928 8.2375 91.5049 9.11589V12.3048C91.4928 13.1832 91.6317 14.0571 91.9156 14.8884C92.1669 15.6196 92.5629 16.2927 93.08 16.8675C93.5785 17.415 94.1909 17.8467 94.8741 18.1322C95.5947 18.4301 96.3682 18.5793 97.148 18.5708V18.5714Z" fill="#ffffff"/>
+                            <path d="M107.392 6.13572H109.584V8.41099H109.693C109.998 7.59826 110.561 6.90788 111.296 6.44546C112.065 6.00354 112.942 5.78305 113.829 5.80835C114.653 5.79706 115.468 5.97515 116.212 6.32888C116.925 6.67632 117.548 7.18248 118.034 7.80845C118.564 8.50316 118.956 9.29366 119.186 10.1366C119.463 11.1353 119.596 12.168 119.583 13.2042C119.596 14.2405 119.463 15.2735 119.186 16.2724C118.956 17.1154 118.564 17.9058 118.034 18.6006C117.548 19.2263 116.925 19.7323 116.212 20.0795C115.468 20.4337 114.653 20.6121 113.829 20.6007C112.957 20.6402 112.093 20.4119 111.354 19.9465C110.615 19.481 110.036 18.8006 109.695 17.9967H109.586V25.7483H107.394L107.392 6.13572ZM113.227 18.6541C113.771 18.6824 114.314 18.5924 114.82 18.3905C115.326 18.1885 115.782 17.8794 116.157 17.4843C116.894 16.6362 117.277 15.5371 117.226 14.4147V11.9916C117.277 10.8692 116.894 9.77007 116.157 8.92202C115.782 8.52694 115.326 8.21779 114.82 8.01584C114.314 7.81389 113.771 7.72395 113.227 7.7522C112.749 7.74861 112.273 7.81716 111.816 7.95553C111.399 8.07767 111.006 8.26824 110.652 8.51943C110.332 8.7483 110.065 9.0441 109.871 9.3863C109.682 9.71748 109.583 10.0926 109.584 10.4741V15.7607C109.576 16.187 109.675 16.6085 109.871 16.9868C110.062 17.343 110.328 17.6531 110.652 17.895C111.002 18.153 111.396 18.3442 111.816 18.4589C112.274 18.59 112.749 18.6557 113.227 18.6541Z" fill="#ffffff"/>
+                            <path d="M126.747 20.5993C125.6 20.6391 124.462 20.3793 123.446 19.8457C122.554 19.338 121.775 18.6526 121.159 17.832L122.718 16.572C123.216 17.2234 123.84 17.7682 124.552 18.1743C125.276 18.5608 126.088 18.7543 126.908 18.7361C127.681 18.7825 128.447 18.5705 129.086 18.1336C129.308 17.9469 129.491 17.7179 129.624 17.4599C129.757 17.2019 129.837 16.9201 129.86 16.6308C129.883 16.3415 129.848 16.0505 129.757 15.7748C129.667 15.4991 129.522 15.2441 129.333 15.0247C128.795 14.5503 128.116 14.2663 127.401 14.2168L126.278 14.0521C125.663 13.9707 125.057 13.8286 124.47 13.6278C123.952 13.4517 123.467 13.1926 123.032 12.8606C122.624 12.544 122.295 12.1359 122.074 11.6691C121.834 11.1357 121.718 10.555 121.735 9.97057C121.72 9.34213 121.852 8.71888 122.118 8.1494C122.364 7.63995 122.725 7.19453 123.173 6.84809C123.652 6.48578 124.197 6.22075 124.777 6.06797C125.429 5.88984 126.101 5.80204 126.777 5.80703C127.774 5.77386 128.765 5.98073 129.667 6.41025C130.454 6.82139 131.149 7.3898 131.707 8.08027L130.256 9.39514C129.834 8.83331 129.282 8.38263 128.647 8.08209C128.012 7.78154 127.314 7.64018 126.612 7.67022C125.875 7.61683 125.143 7.82516 124.544 8.25852C124.313 8.45479 124.13 8.70126 124.009 8.97909C123.888 9.25691 123.832 9.55872 123.846 9.86144C123.822 10.1515 123.873 10.4429 123.995 10.707C124.118 10.9711 124.307 11.1987 124.544 11.3674C125.161 11.7319 125.847 11.9652 126.558 12.0527L127.653 12.2167C128.882 12.3072 130.051 12.7814 130.995 13.5722C131.327 13.9194 131.586 14.3301 131.755 14.7796C131.925 15.2292 132.002 15.7084 131.981 16.1884C132.01 16.798 131.899 17.4062 131.657 17.9664C131.415 18.5266 131.048 19.024 130.584 19.4207C129.488 20.2604 128.126 20.6786 126.747 20.5993Z" fill="#ffffff"/>
+                            <path d="M56.5537 47.662V28.5428H67.9484V30.5673H58.8547V36.979H67.154V39.0062H58.8547V47.662H56.5537Z" fill="#ffffff"/>
+                            <path d="M76.0673 47.9907C75.1728 48.002 74.286 47.8246 73.4647 47.4702C72.69 47.131 72.0019 46.6213 71.4517 45.9791C70.8726 45.2925 70.4304 44.5013 70.149 43.6482C69.5282 41.6642 69.5282 39.5378 70.149 37.5537C70.428 36.6965 70.8698 35.9011 71.4504 35.2114C72.0004 34.569 72.6886 34.0593 73.4633 33.7203C74.2848 33.3662 75.1715 33.1888 76.066 33.1998C76.9559 33.1881 77.8381 33.3655 78.6544 33.7203C79.4265 34.0638 80.1137 34.5729 80.6673 35.2114C81.2553 35.8981 81.7022 36.6941 81.9822 37.5537C82.604 39.5377 82.604 41.6643 81.9822 43.6482C81.6998 44.5025 81.2531 45.2934 80.6673 45.9764C80.1136 46.6147 79.4264 47.1237 78.6544 47.4675C77.8389 47.8233 76.957 48.0017 76.0673 47.9907ZM76.0673 46.0462C76.6 46.0671 77.1315 45.9809 77.6303 45.7927C78.129 45.6044 78.5849 45.318 78.9709 44.9502C79.3744 44.4981 79.682 43.9688 79.8751 43.3943C80.0681 42.8199 80.1426 42.2122 80.0939 41.6082V39.5816C80.1424 38.9776 80.0679 38.3699 79.8749 37.7955C79.6819 37.2211 79.3743 36.6917 78.9709 36.2396C78.1686 35.5332 77.1363 35.1435 76.0673 35.1435C74.9984 35.1435 73.9661 35.5332 73.1638 36.2396C72.7602 36.6917 72.4526 37.221 72.2595 37.7954C72.0665 38.3699 71.992 38.9776 72.0407 39.5816V41.6082C71.9919 42.2122 72.0663 42.8199 72.2594 43.3944C72.4524 43.9689 72.7601 44.4982 73.1638 44.9502C73.5497 45.318 74.0056 45.6046 74.5043 45.7928C75.0031 45.9811 75.5346 46.0673 76.0673 46.0462Z" fill="#ffffff"/>
+                            <path d="M93.4602 45.3874H93.3511C93.199 45.7223 93.0202 46.0444 92.8164 46.3505C92.6028 46.6707 92.3392 46.9545 92.0356 47.191C91.6978 47.4488 91.3178 47.646 90.9125 47.7739C90.4163 47.9272 89.8987 48.0004 89.3794 47.9907C88.7319 48.0217 88.0855 47.9117 87.4848 47.6681C86.8841 47.4246 86.3435 47.0534 85.9004 46.5803C84.9809 45.4632 84.5205 44.0383 84.6127 42.5943V33.5278H86.8039V42.2297C86.8039 44.774 87.8813 46.0462 90.0362 46.0462C90.466 46.047 90.8942 45.9917 91.3097 45.8815C91.7006 45.7807 92.0713 45.6136 92.4056 45.3874C92.7223 45.1708 92.9849 44.8842 93.1729 44.5497C93.3733 44.175 93.4723 43.7545 93.4602 43.3297V33.5278H95.6522V47.662H93.4602V45.3874Z" fill="#ffffff"/>
+                            <path d="M98.7197 47.662V33.5278H100.912V35.8031H101.021C101.333 35.0522 101.839 34.3974 102.486 33.9053C103.232 33.4009 104.121 33.1532 105.02 33.1998C105.666 33.1685 106.31 33.2785 106.909 33.5221C107.507 33.7657 108.045 34.137 108.485 34.6102C109.396 35.7314 109.85 37.1546 109.759 38.5961V47.662H107.567V38.9601C107.567 36.4167 106.499 35.1445 104.363 35.1436C103.933 35.1428 103.504 35.1984 103.089 35.309C102.694 35.411 102.319 35.578 101.98 35.8031C101.657 36.0162 101.389 36.3031 101.199 36.6401C101.001 37.006 100.902 37.4175 100.912 37.8337V47.6613L98.7197 47.662Z" fill="#ffffff"/>
+                            <path d="M122.003 45.3874H121.893C121.548 46.1884 120.968 46.8659 120.23 47.3306C119.492 47.7954 118.63 48.0255 117.759 47.9907C116.935 48.0023 116.12 47.8242 115.376 47.4702C114.663 47.1231 114.04 46.6169 113.555 45.9906C113.024 45.2964 112.632 44.5057 112.403 43.6625C111.873 41.6517 111.873 39.5381 112.403 37.5273C112.633 36.6842 113.024 35.8936 113.555 35.1992C114.041 34.5731 114.664 34.0669 115.376 33.7196C116.12 33.3659 116.935 33.1878 117.759 33.1991C118.646 33.1739 119.523 33.3946 120.293 33.8369C121.028 34.2993 121.591 34.9897 121.895 35.8024H122.005V27.392H124.196V47.662H122.005L122.003 45.3874ZM118.36 46.0462C118.837 46.0482 119.312 45.9834 119.771 45.8537C120.19 45.7388 120.584 45.5474 120.934 45.2891C121.258 45.0472 121.525 44.7369 121.715 44.3802C121.912 44.0026 122.011 43.5814 122.003 43.1555V37.8689C122.005 37.4873 121.905 37.112 121.715 36.7811C121.521 36.439 121.254 36.1432 120.934 35.9142C120.58 35.6633 120.187 35.4728 119.771 35.3503C119.314 35.2107 118.838 35.1408 118.36 35.1429C117.816 35.1148 117.272 35.2049 116.766 35.4071C116.26 35.6092 115.804 35.9187 115.429 36.3141C114.692 37.162 114.309 38.2609 114.361 39.3831V41.8054C114.309 42.928 114.692 44.0273 115.429 44.8757C115.804 45.2709 116.26 45.5802 116.766 45.7823C117.272 45.9843 117.816 46.0744 118.36 46.0462Z" fill="#ffffff"/>
+                            <path d="M138.273 47.662C137.948 47.6938 137.62 47.6512 137.314 47.5372C137.008 47.4233 136.732 47.2412 136.507 47.0046C136.135 46.5296 135.903 45.9609 135.835 45.3617H135.699C135.435 46.1787 134.892 46.8768 134.166 47.334C133.395 47.7874 132.512 48.015 131.618 47.9907C130.349 48.0686 129.099 47.6561 128.125 46.8385C127.706 46.438 127.377 45.9519 127.162 45.4131C126.947 44.8743 126.85 44.2955 126.878 43.7161C126.848 43.1231 126.966 42.5319 127.222 41.9961C127.478 41.4603 127.863 40.9969 128.344 40.6478C129.321 39.9352 130.841 39.5792 132.905 39.5796H135.699V38.1841C135.727 37.7647 135.669 37.3439 135.527 36.9481C135.386 36.5523 135.164 36.19 134.876 35.8838C134.171 35.3006 133.267 35.0156 132.355 35.0894C131.597 35.0621 130.848 35.2625 130.205 35.6648C129.617 36.0617 129.126 36.5857 128.767 37.1979L127.452 35.9658C127.874 35.1579 128.509 34.4806 129.288 34.007C130.247 33.4366 131.35 33.156 132.465 33.1991C133.908 33.109 135.333 33.557 136.464 34.4564C136.945 34.8983 137.322 35.4412 137.568 36.0461C137.814 36.651 137.923 37.3029 137.887 37.955V45.7168H139.504V47.662H138.273ZM131.973 46.1282C132.481 46.1331 132.988 46.0686 133.479 45.9364C133.901 45.8251 134.3 45.6394 134.657 45.3881C134.968 45.1711 135.229 44.8912 135.424 44.5667C135.605 44.2597 135.698 43.9095 135.695 43.5534V41.2253H132.792C131.842 41.1571 130.891 41.346 130.039 41.7722C129.766 41.935 129.541 42.1685 129.389 42.4482C129.237 42.728 129.164 43.0435 129.176 43.3616V43.9363C129.161 44.2467 129.222 44.5561 129.353 44.8378C129.484 45.1194 129.682 45.3648 129.93 45.5528C130.528 45.9658 131.247 46.1682 131.973 46.1282Z" fill="#ffffff"/>
+                            <path d="M145.178 47.662C144.859 47.6851 144.539 47.6397 144.239 47.5291C143.939 47.4184 143.666 47.2448 143.438 47.0201C143.033 46.5566 142.822 45.9545 142.849 45.3393V35.473H140.521V33.5278H141.836C142.009 33.548 142.185 33.5329 142.352 33.4835C142.519 33.4341 142.674 33.3514 142.809 33.2404C143.012 32.9488 143.104 32.5943 143.069 32.2407V29.611H145.04V33.5278H148.136V35.473H145.04V45.7168H147.917V47.662H145.178Z" fill="#ffffff"/>
+                            <path d="M152.672 30.2134C152.486 30.2311 152.299 30.2098 152.122 30.1509C151.945 30.0919 151.783 29.9967 151.645 29.8712C151.428 29.6262 151.316 29.307 151.33 28.9806V28.6247C151.316 28.2983 151.429 27.9792 151.645 27.7342C151.941 27.512 152.301 27.392 152.672 27.392C153.042 27.392 153.403 27.512 153.699 27.7342C153.915 27.9793 154.028 28.2984 154.014 28.6247V28.9806C154.028 29.307 153.915 29.626 153.699 29.8712C153.561 29.9966 153.398 30.0919 153.221 30.1508C153.044 30.2097 152.857 30.2311 152.672 30.2134ZM151.576 33.5277H153.767V47.6619H151.576V33.5277Z" fill="#ffffff"/>
+                            <path d="M162.461 47.9907C161.567 48.0019 160.68 47.8245 159.859 47.4702C159.084 47.1313 158.396 46.6216 157.846 45.9791C157.268 45.2933 156.826 44.503 156.545 43.6509C155.924 41.6669 155.924 39.5405 156.545 37.5564C156.824 36.699 157.265 35.9036 157.846 35.2141C158.396 34.5714 159.084 34.0616 159.859 33.723C160.68 33.3689 161.567 33.1916 162.461 33.2025C163.351 33.1907 164.233 33.3681 165.05 33.723C165.822 34.0663 166.51 34.5753 167.063 35.2141C167.651 35.901 168.098 36.6969 168.378 37.5564C168.999 39.5405 168.999 41.6669 168.378 43.6509C168.095 44.5051 167.649 45.2959 167.063 45.9791C166.509 46.6176 165.822 47.1266 165.05 47.4702C164.233 47.8254 163.351 48.0028 162.461 47.9907ZM162.461 46.0462C162.994 46.0671 163.525 45.9809 164.024 45.7927C164.523 45.6044 164.979 45.3179 165.365 44.9502C165.768 44.4982 166.076 43.9689 166.269 43.3944C166.462 42.8199 166.537 42.2122 166.488 41.6081V39.5816C166.536 38.9775 166.462 38.3699 166.269 37.7954C166.076 37.221 165.768 36.6916 165.365 36.2395C164.563 35.5332 163.53 35.1436 162.462 35.1436C161.393 35.1436 160.36 35.5332 159.558 36.2395C159.155 36.6916 158.847 37.221 158.654 37.7954C158.461 38.3699 158.387 38.9775 158.435 39.5816V41.6081C158.386 42.2122 158.461 42.8199 158.654 43.3944C158.847 43.9689 159.155 44.4982 159.558 44.9502C159.944 45.318 160.4 45.6045 160.899 45.7928C161.397 45.9811 161.929 46.0672 162.461 46.0462Z" fill="#ffffff"/>
+                            <path d="M170.567 47.662V33.5278H172.759V35.8031H172.868C173.181 35.0523 173.686 34.3975 174.334 33.9053C175.079 33.4009 175.969 33.1532 176.868 33.1998C177.513 33.1685 178.158 33.2785 178.756 33.5221C179.355 33.7657 179.893 34.137 180.333 34.6102C181.244 35.7313 181.699 37.1545 181.607 38.5961V47.662H179.416V38.9601C179.416 36.4167 178.347 35.1445 176.21 35.1436C175.78 35.1428 175.352 35.1984 174.936 35.309C174.542 35.4112 174.167 35.5781 173.827 35.8031C173.504 36.0162 173.237 36.3031 173.047 36.6401C172.848 37.006 172.749 37.4175 172.759 37.8337V47.6613L170.567 47.662Z" fill="#ffffff"/>
+                            <path d="M17.9629 47.662L0 37.6209V16.9753L17.9629 27.0158V47.662Z" fill="#1EA482"/>
+                            <path d="M24.1049 47.662L42.0678 37.6209V16.9753L24.1049 27.0158V47.662Z" fill="#1EA482"/>
+                            <path d="M21.0311 1.15076L3.08179 11.806L21.0311 21.839L38.9805 11.806L21.0311 1.15076Z" fill="#1EA482"/>
+                        </svg>
+
+                    </a>
+
+                    <div class="flex hidden-desktop justify-between">
+                        <button aria-label="Open search" class="search">
+                            <svg xmlns="http://www.w3.org/2000/svg" fill="#fff" viewBox="0 0 30 30" width="30px" height="30px"><path d="M 13 3 C 7.4889971 3 3 7.4889971 3 13 C 3 18.511003 7.4889971 23 13 23 C 15.396508 23 17.597385 22.148986 19.322266 20.736328 L 25.292969 26.707031 A 1.0001 1.0001 0 1 0 26.707031 25.292969 L 20.736328 19.322266 C 22.148986 17.597385 23 15.396508 23 13 C 23 7.4889971 18.511003 3 13 3 z M 13 5 C 17.430123 5 21 8.5698774 21 13 C 21 17.430123 17.430123 21 13 21 C 8.5698774 21 5 17.430123 5 13 C 5 8.5698774 8.5698774 5 13 5 z"/></svg>
+                        </button>
+
+                        <a href="#" class="hc-nav-trigger hc-nav-1" role="button" aria-label="Open Menu" aria-controls="hc-nav-1" aria-expanded="false"><span></span></a>
+                    </div>
+                </div>
+
+                <div class="flex flex-grow tablet-stack nav-and-buttons hidden-mobile">
+    <nav class="flex-grow" id="main-nav">
+        <ul id="menu-main-menu" class="menu"><li id="menu-item-28598" class="menu-item menu-item-type-post_type menu-item-object-topic menu-item-28598"><a href="https://www.finops.org/topic/ai-finops/" class="">AI FinOps</a></li>
+<li id="menu-item-31384" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-has-children menu-item-31384"><a href="https://www.finops.org/community/topics/" class="" aria-expanded="false">Topics<svg data-sanity-icon="chevron-down" width="1em" height="1em" viewBox="0 0 25 25" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M17 10.5L12.5 15L8 10.5" stroke="currentColor" stroke-width="1.2"></path></svg></a><div class="dropdown nav-dropdown"><ul class="nav-dropdown__list"><li class="nav-dropdown__item"><a href="https://www.finops.org/topic/ai-finops/" class="nav-dropdown__link">AI FinOps</a></li><li class="nav-dropdown__item"><a href="https://www.finops.org/topic/optimization/" class="nav-dropdown__link">Optimization</a></li><li class="nav-dropdown__item"><a href="https://www.finops.org/topic/ai-for-finops/" class="nav-dropdown__link">Using AI for FinOps</a></li><li class="nav-dropdown__item"><a href="https://www.finops.org/topic/executive-strategy-alignment/" class="nav-dropdown__link">Executive Strategy Alignment</a></li><li class="nav-dropdown__item"><a href="https://www.finops.org/topic/finops-for-technology-categories/" class="nav-dropdown__link">Technology Categories</a></li><li class="nav-dropdown__item"><a href="https://www.finops.org/topic/adopting-finops/" class="nav-dropdown__link">Adopting FinOps</a></li><li class="nav-dropdown__item"><a href="https://www.finops.org/topic/intersecting-disciplines/" class="nav-dropdown__link">Intersecting Disciplines</a></li><li class="nav-dropdown__item"><a href="https://www.finops.org/topic/shift-left-finops/" class="nav-dropdown__link">Shift Left</a></li><li class="nav-dropdown__item"><a href="https://www.finops.org/topic/focus/" class="nav-dropdown__link">FOCUS Specification</a></li></ul></div></li>
+<li id="menu-item-599" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-has-children menu-item-599"><a href="https://www.finops.org/community/" class="" aria-expanded="false">Community<svg data-sanity-icon="chevron-down" width="1em" height="1em" viewBox="0 0 25 25" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M17 10.5L12.5 15L8 10.5" stroke="currentColor" stroke-width="1.2"></path></svg></a><div class="dropdown nav-dropdown"><ul class="nav-dropdown__list"><li class="nav-dropdown__item"><a href="https://www.finops.org/community/events/" class="nav-dropdown__link">Events</a></li><li class="nav-dropdown__item"><a href="https://jobs.finops.org/" target="_blank" rel="noopener" class="nav-dropdown__link external-url">Jobs Board</a></li></ul></div></li>
+<li id="menu-item-600" class="subnav-training_subnav menu-item menu-item-type-custom menu-item-object-custom menu-item-600"><a href="/training-certification/" class="">Training</a></li>
+<li id="menu-item-22171" class="subnav-framework_subnav menu-item menu-item-type-post_type menu-item-object-page current-page-ancestor menu-item-22171"><a href="https://www.finops.org/framework/" class="">Framework</a></li>
+<li id="menu-item-12211" class="menu-item menu-item-type-custom menu-item-object-custom menu-item-12211"><a target="_blank" href="https://focus.finops.org/" class="external-url">FOCUS</a></li>
+<li id="menu-item-22994" class="nav-rows-7 menu-item menu-item-type-post_type menu-item-object-page menu-item-has-children menu-item-22994"><a href="https://www.finops.org/assets/" class="" aria-expanded="false">Assets<svg data-sanity-icon="chevron-down" width="1em" height="1em" viewBox="0 0 25 25" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M17 10.5L12.5 15L8 10.5" stroke="currentColor" stroke-width="1.2"></path></svg></a><div class="dropdown nav-dropdown"><ul class="nav-dropdown__list"><li class="nav-dropdown__item"><a href="https://www.finops.org/assets/" class="nav-dropdown__link">Asset Library</a></li><li class="nav-dropdown__item"><a href="https://www.finops.org/insights/" class="nav-dropdown__link">Foundation Insights</a></li><li class="nav-dropdown__item"><a href="https://www.finops.org/landscape/" class="nav-dropdown__link">FinOps Landscape</a></li><li class="nav-dropdown__item"><a href="https://data.finops.org/" target="_blank" rel="noopener" class="nav-dropdown__link external-url">State of FinOps</a></li><li class="nav-dropdown__item"><a href="https://www.finops.org/wg/finops-kpis/" class="nav-dropdown__link">KPIs</a></li><li class="nav-dropdown__item"><a href="https://www.finops.org/assets/terminology/" class="nav-dropdown__link">Terminology</a></li><li class="nav-dropdown__item"><a href="https://www.finops.org/session-library/" class="nav-dropdown__link">Session Library</a></li></ul></div></li>
+<li id="menu-item-592" class="nav-rows-7 menu-item menu-item-type-post_type menu-item-object-page menu-item-has-children menu-item-592"><a href="https://www.finops.org/about/" class="" aria-expanded="false">About<svg data-sanity-icon="chevron-down" width="1em" height="1em" viewBox="0 0 25 25" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M17 10.5L12.5 15L8 10.5" stroke="currentColor" stroke-width="1.2"></path></svg></a><div class="dropdown nav-dropdown"><ul class="nav-dropdown__list"><li class="nav-dropdown__item"><a href="https://www.finops.org/introduction/what-is-finops/" class="nav-dropdown__link">What is FinOps</a></li><li class="nav-dropdown__item"><a href="https://www.finops.org/about/" class="nav-dropdown__link">Mission &#038; Structure</a></li><li class="nav-dropdown__item"><a href="https://www.finops.org/about/members/" class="nav-dropdown__link">Member Organizations</a></li><li class="nav-dropdown__item"><a href="https://www.finops.org/about/governing-board/" class="nav-dropdown__link">Governing Board</a></li><li class="nav-dropdown__item"><a href="https://www.finops.org/about/technical-advisory-council/" class="nav-dropdown__link">Technical Advisory Council</a></li><li class="nav-dropdown__item"><a href="https://www.finops.org/about/ambassadors/" class="nav-dropdown__link">Ambassadors</a></li><li class="nav-dropdown__item"><a href="https://www.finops.org/about/staff/" class="nav-dropdown__link">Foundation Staff</a></li></ul></div></li>
+</ul>    </nav>
+    <div class="text-center flex items-center">
+        <button aria-label="Search" class="search">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="#fff" viewBox="0 0 30 30" width="20px" height="20px"><path fill="#fff" d="M 13 3 C 7.4889971 3 3 7.4889971 3 13 C 3 18.511003 7.4889971 23 13 23 C 15.396508 23 17.597385 22.148986 19.322266 20.736328 L 25.292969 26.707031 A 1.0001 1.0001 0 1 0 26.707031 25.292969 L 20.736328 19.322266 C 22.148986 17.597385 23 15.396508 23 13 C 23 7.4889971 18.511003 3 13 3 z M 13 5 C 17.430123 5 21 8.5698774 21 13 C 21 17.430123 17.430123 21 13 21 C 8.5698774 21 5 17.430123 5 13 C 5 8.5698774 8.5698774 5 13 5 z"/></svg>
+        </button>
+        <a href="https://learn.finops.org/" class="ff-button ff-button--outline-light ff-button--md mr-2" data-cta-track="link-to-learn">
+            Get Certified
+        </a>
+        <a href="/join/" class="ff-button ff-button--primary ff-button--md" data-cta-track="link-to-join">
+            Join the Community
+        </a>
+    </div>
+</div>                <div class="flex flex-grow tablet-stack nav-and-buttons hidden-desktop z-[9999]">
+    <nav class="flex-grow" id="mobile-nav">
+        <div class="mobile-nav-container">
+            <ul id="menu-main-menu-1" class="menu"><li class="menu-item menu-item-type-post_type menu-item-object-topic menu-item-28598"><a href="https://www.finops.org/topic/ai-finops/">AI FinOps</a></li>
+<li class="menu-item menu-item-type-post_type menu-item-object-page menu-item-has-children menu-item-31384"><h3 class="open-submenu cursor-pointer relative">Topics<svg data-sanity-icon="chevron-down" width="1em" height="1em" viewBox="0 0 25 25" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M17 10.5L12.5 15L8 10.5" stroke="currentColor" stroke-width="1.2"></path></svg></h3>
+				        <div class="dropdown">
+                            <div class="">
+                <span class="relative back-to-menu pl-6"><svg data-sanity-icon="chevron-down" width="1em" height="1em" viewBox="0 0 25 25" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M17 10.5L12.5 15L8 10.5" stroke="currentColor" stroke-width="1.2"></path></svg> Back to menu</span><a href="https://www.finops.org/community/topics/" class="">Topics</a>
+<ul class="sub-menu depth-0">
+	<li id="menu-item-31624" class="menu-item menu-item-type-post_type menu-item-object-topic menu-item-31624"><a href="https://www.finops.org/topic/ai-finops/">AI FinOps</a></li>
+	<li id="menu-item-31622" class="menu-item menu-item-type-post_type menu-item-object-topic menu-item-31622"><a href="https://www.finops.org/topic/optimization/">Optimization</a></li>
+	<li id="menu-item-31618" class="menu-item menu-item-type-post_type menu-item-object-topic menu-item-31618"><a href="https://www.finops.org/topic/ai-for-finops/">Using AI for FinOps</a></li>
+	<li id="menu-item-31620" class="menu-item menu-item-type-post_type menu-item-object-topic menu-item-31620"><a href="https://www.finops.org/topic/executive-strategy-alignment/">Executive Strategy Alignment</a></li>
+	<li id="menu-item-31619" class="menu-item menu-item-type-post_type menu-item-object-topic menu-item-31619"><a href="https://www.finops.org/topic/finops-for-technology-categories/">Technology Categories</a></li>
+	<li id="menu-item-31621" class="menu-item menu-item-type-post_type menu-item-object-topic menu-item-31621"><a href="https://www.finops.org/topic/adopting-finops/">Adopting FinOps</a></li>
+	<li id="menu-item-31623" class="menu-item menu-item-type-post_type menu-item-object-topic menu-item-31623"><a href="https://www.finops.org/topic/intersecting-disciplines/">Intersecting Disciplines</a></li>
+	<li id="menu-item-31617" class="menu-item menu-item-type-post_type menu-item-object-topic menu-item-31617"><a href="https://www.finops.org/topic/shift-left-finops/">Shift Left</a></li>
+	<li id="menu-item-31625" class="menu-item menu-item-type-post_type menu-item-object-topic menu-item-31625"><a href="https://www.finops.org/topic/focus/">FOCUS Specification</a></li>
+</ul>
+
+				            </div>
+				        </div>
+				    </li>
+<li class="menu-item menu-item-type-post_type menu-item-object-page menu-item-has-children menu-item-599"><h3 class="open-submenu cursor-pointer relative">Community<svg data-sanity-icon="chevron-down" width="1em" height="1em" viewBox="0 0 25 25" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M17 10.5L12.5 15L8 10.5" stroke="currentColor" stroke-width="1.2"></path></svg></h3>
+				        <div class="dropdown">
+                            <div class="">
+                <span class="relative back-to-menu pl-6"><svg data-sanity-icon="chevron-down" width="1em" height="1em" viewBox="0 0 25 25" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M17 10.5L12.5 15L8 10.5" stroke="currentColor" stroke-width="1.2"></path></svg> Back to menu</span><a href="https://www.finops.org/community/" class="">Community</a>
+<ul class="sub-menu depth-0">
+	<li id="menu-item-31626" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-31626"><a href="https://www.finops.org/community/events/">Events</a></li>
+	<li id="menu-item-31627" class="menu-item menu-item-type-custom menu-item-object-custom menu-item-31627"><a href="https://jobs.finops.org/" target="_blank" class="external-url">Jobs Board<img width="16" height="16" class="opacity-40 w-5 h-5 inline-block" src="/wp-content/themes/finops-foundation/assets/images/external-link.svg" alt="External link icon" /></a></li>
+
+                            <li class="column cta block menu-item-has-children">
+                                <h3 class="submenu-title relative">Join the next event <svg data-sanity-icon="chevron-down" width="1em" height="1em" viewBox="0 0 25 25" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M17 10.5L12.5 15L8 10.5" stroke="currentColor" stroke-width="1.2"></path></svg></h3>
+                                <div class="sub-menu depth-1 hidden bg-white/[0.08] border-solid border-white/[0.16]">
+                                <div class="grid grid-cols-1 gap-5 px-6 py-5">
+
+                        
+                                <a href="https://x.finops.org/" class="hover:!border-white !border-white/[0.16] !border-solid !border-1 mb-4 flex items-center !justify-start !px-3 !py-1 !rounded-xs text-white" style="border-width: 1px !important;">
+                                    <img width="1211" height="682" class="mr-3 w-12"  src="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%201211%20682'%3E%3C/svg%3E" alt="" data-lazy-src="https://www.finops.org/wp-content/uploads/2025/02/image.png"><noscript><img width="1211" height="682" class="mr-3 w-12"  src="https://www.finops.org/wp-content/uploads/2025/02/image.png" alt=""></noscript>
+
+                                    <div class="p-2">
+                                        <h5 class="text-white/[0.98] text-sm font-medium">FinOps X</h5>
+
+                                        <div class="flex items-center">
+                            
+                                            <small class="text-white mr-4">June 2-5, 2025</small>
+                                        
+                                        </div>
+                                    </div>
+                                </a>
+                            
+                                    <a href="/community/events/" class="inline-flex text-white justify-center py-2 px-5 button font-medium rounded border border-gray-200 hover:border-gray-300 font-normal mr-2 ">View All Events</a>
+                            </div></div>
+                            </li>
+                        </ul>
+
+				            </div>
+				        </div>
+				    </li>
+<li class="subnav-training_subnav menu-item menu-item-type-custom menu-item-object-custom menu-item-600 menu-item-has-children"><h3 class="open-submenu cursor-pointer relative">Training<svg data-sanity-icon="chevron-down" width="1em" height="1em" viewBox="0 0 25 25" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M17 10.5L12.5 15L8 10.5" stroke="currentColor" stroke-width="1.2"></path></svg></h3>
+				        <div class="dropdown">
+                            <div class="">
+                <span class="relative back-to-menu pl-6"><svg data-sanity-icon="chevron-down" width="1em" height="1em" viewBox="0 0 25 25" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M17 10.5L12.5 15L8 10.5" stroke="currentColor" stroke-width="1.2"></path></svg> Back to menu</span>
+                            <div class="subnav-wrapper">
+                                <ul id="menu-training-sub-nav" class="sub-menu depth-0 subnav-menu"><a href="https://www.finops.org/training-certification/" class="external-url ">Training Catalog</a></li>
+<a href="https://www.finops.org/training-certification/recommended/" class="external-url ">Recommended Training</a></li>
+<a href="https://www.finops.org/training-certification/mentorship/" class="external-url ">Mentorship Program</a></li>
+<a href="https://www.finops.org/training-certification/certified-professionals/" class="external-url ">FinOps Certified Professionals</a></li>
+<a href="https://www.finops.org/training-certification/professional-contributions/" class="external-url ">Professional Contributions</a></li>
+<a href="https://www.finops.org/training-certification/training-faqs/" class="external-url ">FAQs</a></li>
+</ul>
+                            </div>
+                        
+				            </div>
+				        </div>
+				    </li>
+<li class="subnav-framework_subnav menu-item menu-item-type-post_type menu-item-object-page current-page-ancestor menu-item-22171 menu-item-has-children"><h3 class="open-submenu cursor-pointer relative">Framework<svg data-sanity-icon="chevron-down" width="1em" height="1em" viewBox="0 0 25 25" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M17 10.5L12.5 15L8 10.5" stroke="currentColor" stroke-width="1.2"></path></svg></h3>
+				        <div class="dropdown">
+                            <div class="">
+                <span class="relative back-to-menu pl-6"><svg data-sanity-icon="chevron-down" width="1em" height="1em" viewBox="0 0 25 25" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M17 10.5L12.5 15L8 10.5" stroke="currentColor" stroke-width="1.2"></path></svg> Back to menu</span>
+                            <div class="subnav-wrapper">
+                                <ul id="menu-framework-sub-nav" class="sub-menu depth-0 subnav-menu"><a href="https://www.finops.org/framework/" class="external-url ">Overview</a></li>
+<a href="https://www.finops.org/framework/scopes/" class="external-url ">Scopes</a></li>
+<a href="https://www.finops.org/framework/principles/" class="external-url ">Principles</a></li>
+<a href="https://www.finops.org/framework/personas/" class="external-url ">Personas</a></li>
+<a href="https://www.finops.org/framework/phases/" class="external-url ">Phases</a></li>
+<a href="https://www.finops.org/framework/maturity-model/" class="external-url ">Maturity</a></li>
+<a href="https://www.finops.org/framework/domains/" class="external-url ">Domains</a></li>
+<a href="https://www.finops.org/framework/capabilities/" class="external-url ">Capabilities</a></li>
+<a href="https://www.finops.org/framework/technology-categories/" class="external-url ">Technology Categories</a></li>
+<a href="https://www.finops.org/assets/" class="external-url ">Asset Library</a></li>
+</ul>
+                            </div>
+                        
+				            </div>
+				        </div>
+				    </li>
+<li class="menu-item menu-item-type-custom menu-item-object-custom menu-item-12211"><a target="_blank" href="https://focus.finops.org/" target="_blank" class="external-url">FOCUS<img width="16" height="16" class="opacity-40 w-5 h-5 inline-block" src="/wp-content/themes/finops-foundation/assets/images/external-link.svg" alt="External link icon" /></a></li>
+<li class="nav-rows-7 menu-item menu-item-type-post_type menu-item-object-page menu-item-has-children menu-item-22994"><h3 class="open-submenu cursor-pointer relative">Assets<svg data-sanity-icon="chevron-down" width="1em" height="1em" viewBox="0 0 25 25" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M17 10.5L12.5 15L8 10.5" stroke="currentColor" stroke-width="1.2"></path></svg></h3>
+				        <div class="dropdown">
+                            <div class="">
+                <span class="relative back-to-menu pl-6"><svg data-sanity-icon="chevron-down" width="1em" height="1em" viewBox="0 0 25 25" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M17 10.5L12.5 15L8 10.5" stroke="currentColor" stroke-width="1.2"></path></svg> Back to menu</span><a href="https://www.finops.org/assets/" class="">Assets</a>
+<ul class="sub-menu depth-0">
+	<li id="menu-item-31628" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-31628"><a href="https://www.finops.org/assets/">Asset Library</a></li>
+	<li id="menu-item-31629" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-31629"><a href="https://www.finops.org/insights/">Foundation Insights</a></li>
+	<li id="menu-item-31630" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-31630"><a href="https://www.finops.org/landscape/">FinOps Landscape</a></li>
+	<li id="menu-item-31631" class="menu-item menu-item-type-custom menu-item-object-custom menu-item-31631"><a href="https://data.finops.org/" target="_blank" class="external-url">State of FinOps<img width="16" height="16" class="opacity-40 w-5 h-5 inline-block" src="/wp-content/themes/finops-foundation/assets/images/external-link.svg" alt="External link icon" /></a></li>
+	<li id="menu-item-31632" class="menu-item menu-item-type-post_type menu-item-object-project menu-item-31632"><a href="https://www.finops.org/wg/finops-kpis/">KPIs</a></li>
+	<li id="menu-item-31633" class="menu-item menu-item-type-post_type menu-item-object-resource menu-item-31633"><a href="https://www.finops.org/assets/terminology/">Terminology</a></li>
+	<li id="menu-item-31634" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-31634"><a href="https://www.finops.org/session-library/">Session Library</a></li>
+</ul>
+
+				            </div>
+				        </div>
+				    </li>
+<li class="nav-rows-7 menu-item menu-item-type-post_type menu-item-object-page menu-item-has-children menu-item-592"><h3 class="open-submenu cursor-pointer relative">About<svg data-sanity-icon="chevron-down" width="1em" height="1em" viewBox="0 0 25 25" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M17 10.5L12.5 15L8 10.5" stroke="currentColor" stroke-width="1.2"></path></svg></h3>
+				        <div class="dropdown">
+                            <div class="">
+                <span class="relative back-to-menu pl-6"><svg data-sanity-icon="chevron-down" width="1em" height="1em" viewBox="0 0 25 25" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M17 10.5L12.5 15L8 10.5" stroke="currentColor" stroke-width="1.2"></path></svg> Back to menu</span><a href="https://www.finops.org/about/" class="">About</a>
+<ul class="sub-menu depth-0">
+	<li id="menu-item-31454" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-31454"><a href="https://www.finops.org/introduction/what-is-finops/">What is FinOps</a></li>
+	<li id="menu-item-31455" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-31455"><a href="https://www.finops.org/about/">Mission &#038; Structure</a></li>
+	<li id="menu-item-31458" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-31458"><a href="https://www.finops.org/about/members/">Member Organizations</a></li>
+	<li id="menu-item-31456" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-31456"><a href="https://www.finops.org/about/governing-board/">Governing Board</a></li>
+	<li id="menu-item-31457" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-31457"><a href="https://www.finops.org/about/technical-advisory-council/">Technical Advisory Council</a></li>
+	<li id="menu-item-31459" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-31459"><a href="https://www.finops.org/about/ambassadors/">Ambassadors</a></li>
+	<li id="menu-item-31460" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-31460"><a href="https://www.finops.org/about/staff/">Foundation Staff</a></li>
+
+                            <li class="column cta block menu-item-has-children">
+                                <h3 class="submenu-title relative">Get Involved <svg data-sanity-icon="chevron-down" width="1em" height="1em" viewBox="0 0 25 25" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M17 10.5L12.5 15L8 10.5" stroke="currentColor" stroke-width="1.2"></path></svg></h3>
+                                <div class="sub-menu depth-1 hidden bg-white/[0.08] border-solid border-white/[0.16]">
+                                <div class="grid grid-cols-1 gap-5 px-6 py-5">
+
+                        
+                                <a href="/membership/" class="hover:!border-white !border-white/[0.16] !border-solid !border-1 mb-4 flex items-center !justify-start !px-3 !py-1 !rounded-xs text-white" style="border-width: 1px !important;">
+                                    <img width="720" height="405" class="mr-3 w-12"  src="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%20720%20405'%3E%3C/svg%3E" alt="" data-lazy-src="https://www.finops.org/wp-content/uploads/2024/07/FinOps-Individual-Thumbnail-v1.png"><noscript><img width="720" height="405" class="mr-3 w-12"  src="https://www.finops.org/wp-content/uploads/2024/07/FinOps-Individual-Thumbnail-v1.png" alt=""></noscript>
+
+                                    <div class="p-2">
+                                        <h5 class="text-white/[0.98] text-sm font-medium">Join as an Individual</h5>
+
+                                        <div class="flex items-center">
+                            
+                                        </div>
+                                    </div>
+                                </a>
+                            </div></div>
+                            </li>
+                        </ul>
+
+				            </div>
+				        </div>
+				    </li>
+</ul>        </div>
+        <div class="mobile-nav-buttons">
+            <a href="https://learn.finops.org/" class="ff-button ff-button--outline-light ff-button--lg mr-2 w-full self-start">
+                Get Certified
+            </a>
+            <a href="/join/" class="ff-button ff-button--primary ff-button--lg w-full self-start">
+                Join the Community
+            </a>
+        </div>
+    </nav>
+</div>            </div>
+        </div>
+</div>
+
+
+<div  class="tfx-bar">
+		<div  class="tfx-bar__inner container mx-auto">
+			<img class="tfx-bar__chevron tfx-bar__chevron--left" src="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%20693%201800'%3E%3C/svg%3E" data-lazy-srcset="https://www.finops.org/wp-content/themes/finops-foundation/assets/images/tfx-chevron-left-400.webp 400w, https://www.finops.org/wp-content/themes/finops-foundation/assets/images/tfx-chevron-left.webp 693w" data-lazy-sizes="(max-width: 767px) 74px, (max-width: 1023px) 112px, 196px" alt="" aria-hidden="true" width="693" height="1800" decoding="async" fetchpriority="low" data-lazy-src="https://www.finops.org/wp-content/themes/finops-foundation/assets/images/tfx-chevron-left.webp"><noscript><img class="tfx-bar__chevron tfx-bar__chevron--left" src="https://www.finops.org/wp-content/themes/finops-foundation/assets/images/tfx-chevron-left.webp" srcset="https://www.finops.org/wp-content/themes/finops-foundation/assets/images/tfx-chevron-left-400.webp 400w, https://www.finops.org/wp-content/themes/finops-foundation/assets/images/tfx-chevron-left.webp 693w" sizes="(max-width: 767px) 74px, (max-width: 1023px) 112px, 196px" alt="" aria-hidden="true" width="693" height="1800" decoding="async" fetchpriority="low"></noscript>
+	<img class="tfx-bar__chevron tfx-bar__chevron--right" src="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%20690%201800'%3E%3C/svg%3E" data-lazy-srcset="https://www.finops.org/wp-content/themes/finops-foundation/assets/images/tfx-chevron-right-400.webp 400w, https://www.finops.org/wp-content/themes/finops-foundation/assets/images/tfx-chevron-right.webp 690w" data-lazy-sizes="(max-width: 767px) 74px, (max-width: 1023px) 112px, 196px" alt="" aria-hidden="true" width="690" height="1800" decoding="async" fetchpriority="low" data-lazy-src="https://www.finops.org/wp-content/themes/finops-foundation/assets/images/tfx-chevron-right.webp"><noscript><img class="tfx-bar__chevron tfx-bar__chevron--right" src="https://www.finops.org/wp-content/themes/finops-foundation/assets/images/tfx-chevron-right.webp" srcset="https://www.finops.org/wp-content/themes/finops-foundation/assets/images/tfx-chevron-right-400.webp 400w, https://www.finops.org/wp-content/themes/finops-foundation/assets/images/tfx-chevron-right.webp 690w" sizes="(max-width: 767px) 74px, (max-width: 1023px) 112px, 196px" alt="" aria-hidden="true" width="690" height="1800" decoding="async" fetchpriority="low"></noscript>
+
+	<a class="tfx-bar__link" target="_blank" href="https://www.tokenomicon.com/">
+		<span class="tfx-bar__copy">
+							<span class="tfx-bar__title">Tokenomicon + FinOps X 2027</span>
+										<span class="tfx-bar__dates">San Diego · Jun 7-10 &amp; London · Feb 8-9</span>
+					</span>
+
+					<span class="tfx-bar__cta">Apply to attend</span>
+			</a>
+	</div>
+</div>
+<div >
+            
+        
+<div  class="ff-subnav  bg-blue-600 text-white">
+    <div  class="container relative mx-auto px-6 ">
+                <span class="ff-subnav__title block relative text-white">Framework            <svg class="absolute subnav-mobile-toggle top-[50%] right-[-16px] -translate-y-1/2" width="40" height="40" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path fill-rule="evenodd" clip-rule="evenodd" d="M11.2929 16.2929C11.6834 15.9024 12.3166 15.9024 12.7071 16.2929L20 23.5858L27.2929 16.2929C27.6834 15.9024 28.3166 15.9024 28.7071 16.2929C29.0976 16.6834 29.0976 17.3166 28.7071 17.7071L20.7071 25.7071C20.3166 26.0976 19.6834 26.0976 19.2929 25.7071L11.2929 17.7071C10.9024 17.3166 10.9024 16.6834 11.2929 16.2929Z" fill="white" fill-opacity="0.98"></path>
+            </svg>
+        </span>
+                        <div class="ff-subnav__content flex justify-between gap-4 items-end">
+                            <ul id="menu-framework-sub-nav-1" class="plain-list flex-wrap"><li class=' menu-item menu-item-type-post_type menu-item-object-page current-page-ancestor current-page-parent'><a href="https://www.finops.org/framework/">Overview</a></li>
+<li class=' menu-item menu-item-type-post_type menu-item-object-page'><a href="https://www.finops.org/framework/scopes/">Scopes</a></li>
+<li class=' menu-item menu-item-type-post_type menu-item-object-page'><a href="https://www.finops.org/framework/principles/">Principles</a></li>
+<li class=' menu-item menu-item-type-post_type menu-item-object-page'><a href="https://www.finops.org/framework/personas/">Personas</a></li>
+<li class=' menu-item menu-item-type-post_type menu-item-object-page current-menu-item page_item page-item-163 current_page_item'><a href="https://www.finops.org/framework/phases/">Phases</a></li>
+<li class=' menu-item menu-item-type-post_type menu-item-object-page'><a href="https://www.finops.org/framework/maturity-model/">Maturity</a></li>
+<li class=' menu-item menu-item-type-post_type menu-item-object-page'><a href="https://www.finops.org/framework/domains/">Domains</a></li>
+<li class=' menu-item menu-item-type-post_type menu-item-object-page'><a href="https://www.finops.org/framework/capabilities/">Capabilities</a></li>
+<li class=' menu-item menu-item-type-post_type menu-item-object-page'><a href="https://www.finops.org/framework/technology-categories/">Technology Categories</a></li>
+<li class=' menu-item menu-item-type-post_type menu-item-object-page'><a href="https://www.finops.org/assets/">Asset Library</a></li>
+</ul>                                        <div class="ff-subnav__modal-buttons mb-1">
+                                                                    <a class="ff-button ff-button--outline-light ff-button--md" href="" onclick="javascript:modalOpen('modal-contribute')">
+                                                                                        <svg xmlns="http://www.w3.org/2000/svg" class="h-[14px] opacity-[0.4] mr-1 w-5 inline" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z"></path></svg>
+                                                        Make Suggestion                        </a>
+                                    </div>
+                    </div>
+    </div>  
+</div>
+
+    <div  class="bg-green-500 sticky top-0 w-full z-[101]">
+        <a class="block px-4 py-1 text-white text-sm leading-relaxed font-light text-center" href="/introduction/how-to-use/">This work is licensed under <span class="font-semibold">CC BY 4.0</span> - Read how use or adaptation requires attribution</a>
+    </div>
+   
+            <!-- If no subnav or hero show h1 -->
+
+<div  class="container mx-auto px-6 pt-12">
+    <div  class="grid grid-cols-12 items-start gap-6">
+        <div class="sections-wrapper col-span-12" data-on-this-page-container>
+                            <div class="container mx-auto mb-4 remove-next-margin">
+                    <h1 class="flex-auto mb-[0px]">FinOps Phases</h1>
+                </div>
+                        			<div class="container align-center justify-center mx-auto xl:grid-cols-12 grid xl:gap-9 grid-cols-1   ">
+    <div class="col-span-12 xl:col-span-8 prose">
+        <div class="content-container">
+            <div class="breadcrumb mb-6"><p class="text-sm my-0 mb-6"><a class="no-underline hover:underline font-light" href="https://www.finops.org/framework/">Framework Overview</a> / FinOps Phases</p></div>
+<h2 class="text-lg mt-0">FinOps is performed by working iteratively on the <a href="/framework/capabilities/">Framework Capabilities</a> through three phases: Inform, Optimize and Operate.</h2>
+<p>FinOps practitioners cycle through the Inform, Optimize, and Operate phases rapidly as they look at the organization’s technology use. Different members of a FinOps team can work on different phases, or at a different cadence, as the team examines the current state of the IT environment (Inform), identifies and documents ways it could be improved (Optimize), and empowers<a href="/framework/personas/"> the individuals</a> to enact changes that will drive the most value (Operate).</p>
+<p>Quick action on a regular cadence can help teams avoid analysis paralysis, and can reinforce the good practice of starting small and growing the size and scope of the team’s actions as it matures through experience and momentum.</p>
+<p>The goal is to continuously develop strategies and refine workflows in the <a href="/framework/capabilities/">Framework Capabilities</a>, measuring the results, making incremental improvements, and building muscle memory in the process to reduce the time required to cycle through these phases.</p>
+<p style="margin: 40px 0 16px 0"><a href="https://www.finops.org/wp-content/uploads/2025/07/Inform.svg"><img decoding="async" class="alignnone wp-image-23612 size-full" role="img" src="https://www.finops.org/wp-content/uploads/2025/07/Inform.svg" alt="" width="64" height="64" /></a></p>
+<h2 id="inform" class="mt-0 mb-2">Inform</h2>
+<h3 class="mt-0 text-xl">Visibility &amp; Allocation</h3>
+<p>In the Inform phase, examine technology cost, usage and efficiency data. The <a href="/framework/capabilities/">FinOps activities</a> in Data Ingestion, Allocation, Reporting &amp; Analytics, Forecasting, and Unit Economics provides information to assess budgeting, forecasting trends, analyze KPIs, benchmark, and report on metrics that will reveal the business value of an organization’s current technology state.</p>
+<p>Accurate allocation of spend and usage across any <a href="/framework/technology-categories">technology category</a> enables accurate reporting. Business and financial teams must ensure they are driving ROI while staying within budget, accurately forecasting spend and carbon costs, and avoiding surprises. Benchmarking against others or between teams provides organizations with metrics to understand how effectively they are operating. By combining cost data with other data about sustainability, efficiency, utilization, and performance benchmarks for the organization, <a href="/framework/personas/">teams</a> should be able to see the key performance indicators and unit metrics related to the organization’s technology use.</p>
+<p>The on-demand and elastic nature of modern cloud, SaaS, and AI technology, coupled with complex pricing and discounting mechanisms, requires organizations to continuously revisit the Inform phase to validate the impact of optimization actions, and to ensure that data-driven decisions are using accurate information.</p>
+<p style="margin: 40px 0 16px 0"><img decoding="async" class="alignnone wp-image-23613 size-full" role="img" src="https://www.finops.org/wp-content/uploads/2025/07/Optimize.svg" alt="" width="64" height="64" /></p>
+<h2 id="optimize" class="mt-0 mb-2">Optimize</h2>
+<h3 class="mt-0 text-xl">Rates &amp; Usage</h3>
+<p>In the Optimize phase, <a href="/framework/capabilities/">FinOps activities</a> involve identifying opportunities to improve efficiency and value using the view of the technology landscape gathered in the Inform Phase.</p>
+<p>Each <a href="/framework/technology-categories">technology category</a> (Public Cloud, data center, data cloud platforms, AI services, SaaS, etc.) offers different options to optimize. FinOps for Cloud can involve rightsizing underutilized resources, take advantage of modern architectures, manage workloads and automate the elimination of waste from unused resources. SaaS and License optimization might involve making changes to vendor contracts, rationalizing to eliminate the use of multiple vendors in a category, or removing licenses from those not using them.</p>
+<p>Optimization options may include both usage optimization (using fewer resources to achieve an acceptable outcome) and rate optimization (paying an appropriate amount for the resources we must use).</p>
+<p>Usage optimization requires collaboration with engineering <a href="/framework/personas/">teams</a> primarily, while rate optimization options require collaboration with procurement and leadership. The goal in this phase is to identify and document a list of options for the organization to optimize its technology state in ways that create more value and help achieve the organization’s objectives.</p>
+<p>Optimization options may compete. Having a collaborative process, and a well-defined set of criteria based around the organization’s goals, allows the FinOps team to prioritize those options that are most valuable, while maintaining a backlog of other options for future cycles through the phases.</p>
+<p style="margin: 40px 0 16px 0"><img decoding="async" class="alignnone wp-image-23614 size-full" role="img" src="https://www.finops.org/wp-content/uploads/2025/07/Operate.svg" alt="" width="64" height="64" /></p>
+<h2 id="operate" class="mt-0 mb-2">Operate</h2>
+<h3 class="mt-0 text-xl">Continuous Improvement &amp; Usage</h3>
+<p>In the Operate phase, <a href="/framework/capabilities/">FinOps activities</a> involve implementing changes identified in the Optimize phase to improve the state of the technology estate. Taking action, even small, incremental actions, will have an impact on the unit metrics and value produced by the organization&#8217;s technology use.</p>
+<p>FinOps success requires a culture of accountability where <a href="/framework/personas/">engineering, finance, and business teams</a> collaborate on continuous, incremental action based on the data generated in the Inform phase, selecting the best opportunities identified in the Optimize phase, and enabling decision making at every level throughout the organization to take action.</p>
+<p>Some of the actions a FinOps team takes may be to mature the activities in one or more <a href="/framework/capabilities/">Framework Capabilities</a>, implementing or maturing Capabilities, or evolving FinOps operations for the organization, not just usage or rate adjustments.</p>
+<p>Working through this phase, keep in mind the goal to iteratively enact optimization strategies and refine workflows; this involves looping back to the Inform and Optimize phases continuously.</p>
+        </div>
+    </div>
+
+    <div class="xl:col-span-3 xl:col-start-10 page-sidebar">
+            <div class="table-of-contents mb-6 sticky top-6">
+        <div class="block-toc">
+            <h2 class="text-lg ff-underline">On this page</h2>
+            <div class="-ml-1">
+                </p>
+<ul>
+<li><a href="#inform">Inform</a></li>
+<li><a href="#optimize">Optimize</a></li>
+<li><a href="#operate">Operate</a></li>
+</ul>
+<p>            </div>
+        </div>
+    </div>
+
+    </div>
+</div>	        </div>
+
+
+            </div>
+</div>
+
+</div>
+<footer  class="border-t border-black/10 mt-0">
+<div  class="grid xl:grid-cols-2 container px-4 mx-auto pt-12">
+        <div >
+            <svg width="183" height="48" viewBox="0 0 183 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M57.0537 20.2699V1.15211H68.4484V3.17797H59.3547V9.58695H67.654V11.6142H59.3547V20.2699H57.0537Z" fill="#343D53"/>
+                <path d="M72.3374 2.82079C72.1521 2.83911 71.9649 2.81843 71.7881 2.76006C71.6112 2.7017 71.4486 2.60694 71.3106 2.4819C71.0941 2.23732 70.9812 1.91827 70.9954 1.59199V1.23278C70.9815 0.906349 71.0944 0.587198 71.3106 0.342189C71.6069 0.120064 71.9673 0 72.3377 0C72.7081 0 73.0685 0.120064 73.3649 0.342189C73.5807 0.587379 73.6936 0.906402 73.68 1.23278V1.58861C73.694 1.91483 73.5811 2.23379 73.3649 2.47852C73.227 2.6041 73.0643 2.69944 72.8874 2.75839C72.7104 2.81733 72.5231 2.83859 72.3374 2.82079ZM71.2414 6.13576H73.4333V20.2699H71.2414V6.13576Z" fill="#343D53"/>
+                <path d="M75.9533 20.27V6.13576H78.1445V8.41103H78.2543C78.5664 7.65999 79.072 7.00514 79.7197 6.51328C80.4654 6.00914 81.3549 5.76148 82.2539 5.80772C82.8993 5.77624 83.5438 5.88622 84.1423 6.12997C84.7408 6.37372 85.2788 6.74535 85.7186 7.21884C86.629 8.33993 87.0837 9.76283 86.9921 11.2041V20.27H84.8009V11.5681C84.8009 9.02373 83.7325 7.75179 81.5957 7.75224C81.1659 7.75123 80.7377 7.8066 80.3222 7.91694C79.9279 8.01931 79.5532 8.18627 79.2134 8.41103C78.8903 8.62401 78.6226 8.91096 78.4326 9.24808C78.2339 9.61415 78.1346 10.0259 78.1445 10.4423V20.27H75.9533Z" fill="#343D53"/>
+                <path d="M97.648 20.5993C96.4969 20.6167 95.3546 20.3975 94.2917 19.9555C93.3064 19.5335 92.4339 18.886 91.7446 18.0652C90.9994 17.1535 90.4461 16.1006 90.118 14.9698C89.7134 13.587 89.5195 12.1512 89.5425 10.7107C89.5187 9.27434 89.7127 7.84268 90.118 6.46447C90.45 5.33541 91.0029 4.28351 91.7446 3.36978C92.4306 2.54215 93.3037 1.88958 94.2917 1.46593C96.4417 0.607406 98.8393 0.607406 100.989 1.46593C101.983 1.8869 102.861 2.53973 103.551 3.36978C104.293 4.28373 104.847 5.33549 105.181 6.46447C105.586 7.84203 105.78 9.27294 105.757 10.7087C105.78 12.1491 105.587 13.5849 105.183 14.9678C104.853 16.0985 104.298 17.1512 103.553 18.0631C102.86 18.8864 101.982 19.5341 100.991 19.9534C99.9324 20.3938 98.7948 20.6135 97.648 20.5993ZM97.648 18.5715C98.4276 18.5796 99.2007 18.4302 99.9212 18.1323C100.604 17.8465 101.217 17.4149 101.715 16.8675C102.232 16.2926 102.628 15.6195 102.88 14.8885C103.164 14.0571 103.303 13.1832 103.29 12.3048V9.1159C103.303 8.23752 103.164 7.36358 102.88 6.53225C102.628 5.80118 102.232 5.12815 101.715 4.55316C101.217 4.00603 100.604 3.5746 99.9212 3.28913C98.4624 2.70173 96.8329 2.70173 95.3741 3.28913C94.6909 3.57443 94.0786 4.00588 93.58 4.55316C93.0629 5.12797 92.6669 5.80106 92.4156 6.53225C92.1317 7.36358 91.9928 8.23752 92.0049 9.1159V12.3048C91.9928 13.1832 92.1317 14.0571 92.4156 14.8885C92.6669 15.6197 93.0629 16.2927 93.58 16.8675C94.0785 17.415 94.6909 17.8467 95.3741 18.1323C96.0947 18.4301 96.8682 18.5793 97.648 18.5708V18.5715Z" fill="#343D53"/>
+                <path d="M107.892 6.13576H110.084V8.41103H110.193C110.498 7.5983 111.061 6.90793 111.796 6.4455C112.565 6.00359 113.442 5.78309 114.329 5.8084C115.153 5.7971 115.968 5.97519 116.712 6.32893C117.425 6.67636 118.048 7.18252 118.534 7.8085C119.064 8.50321 119.456 9.2937 119.686 10.1366C119.963 11.1353 120.096 12.1681 120.083 13.2042C120.096 14.2406 119.963 15.2735 119.686 16.2725C119.456 17.1154 119.064 17.9059 118.534 18.6006C118.048 19.2264 117.425 19.7323 116.712 20.0795C115.968 20.4338 115.153 20.6121 114.329 20.6007C113.457 20.6402 112.593 20.412 111.854 19.9465C111.115 19.4811 110.536 18.8007 110.195 17.9967H110.086V25.7484H107.894L107.892 6.13576ZM113.727 18.6542C114.271 18.6824 114.814 18.5925 115.32 18.3905C115.826 18.1886 116.282 17.8794 116.657 17.4843C117.394 16.6362 117.777 15.5371 117.726 14.4147V11.9917C117.777 10.8693 117.394 9.77012 116.657 8.92207C116.282 8.52698 115.826 8.21783 115.32 8.01589C114.814 7.81394 114.271 7.724 113.727 7.75224C113.249 7.74866 112.773 7.81721 112.316 7.95557C111.899 8.07772 111.506 8.26828 111.152 8.51947C110.832 8.74834 110.565 9.04415 110.371 9.38634C110.182 9.71753 110.083 10.0926 110.084 10.4742V15.7608C110.076 16.187 110.175 16.6085 110.371 16.9868C110.562 17.3431 110.828 17.6531 111.152 17.8951C111.502 18.1531 111.896 18.3442 112.316 18.459C112.774 18.59 113.249 18.6557 113.727 18.6542Z" fill="#343D53"/>
+                <path d="M127.247 20.5993C126.1 20.6391 124.962 20.3793 123.946 19.8457C123.054 19.338 122.275 18.6526 121.659 17.832L123.218 16.572C123.716 17.2234 124.34 17.7682 125.052 18.1743C125.776 18.5608 126.588 18.7543 127.408 18.7361C128.181 18.7825 128.947 18.5705 129.586 18.1336C129.808 17.9469 129.991 17.7179 130.124 17.4599C130.257 17.2019 130.337 16.9201 130.36 16.6308C130.383 16.3415 130.348 16.0505 130.257 15.7748C130.167 15.4991 130.022 15.2441 129.833 15.0247C129.295 14.5503 128.616 14.2663 127.901 14.2168L126.778 14.0521C126.163 13.9707 125.557 13.8286 124.97 13.6278C124.452 13.4517 123.967 13.1926 123.532 12.8606C123.124 12.544 122.795 12.1359 122.574 11.6691C122.334 11.1357 122.218 10.555 122.235 9.97057C122.22 9.34213 122.352 8.71888 122.618 8.1494C122.864 7.63995 123.225 7.19453 123.673 6.84809C124.152 6.48578 124.697 6.22075 125.277 6.06797C125.929 5.88984 126.601 5.80204 127.277 5.80703C128.274 5.77386 129.265 5.98073 130.167 6.41025C130.954 6.82139 131.649 7.3898 132.207 8.08027L130.756 9.39514C130.334 8.83331 129.782 8.38263 129.147 8.08209C128.512 7.78154 127.814 7.64018 127.112 7.67022C126.375 7.61683 125.643 7.82516 125.044 8.25852C124.813 8.45479 124.63 8.70126 124.509 8.97909C124.388 9.25691 124.332 9.55872 124.346 9.86144C124.322 10.1515 124.373 10.4429 124.495 10.707C124.618 10.9711 124.807 11.1987 125.044 11.3674C125.661 11.7319 126.347 11.9652 127.058 12.0527L128.153 12.2167C129.382 12.3072 130.551 12.7814 131.495 13.5722C131.827 13.9194 132.086 14.3301 132.255 14.7796C132.425 15.2292 132.502 15.7084 132.481 16.1884C132.51 16.798 132.399 17.4062 132.157 17.9664C131.915 18.5266 131.548 19.024 131.084 19.4207C129.988 20.2604 128.626 20.6786 127.247 20.5993Z" fill="#343D53"/>
+                <path d="M57.0537 47.662V28.5428H68.4484V30.5673H59.3547V36.979H67.654V39.0062H59.3547V47.662H57.0537Z" fill="#343D53"/>
+                <path d="M76.5673 47.9907C75.6728 48.002 74.786 47.8246 73.9647 47.4702C73.19 47.131 72.5019 46.6213 71.9517 45.9791C71.3726 45.2925 70.9304 44.5012 70.649 43.6482C70.0282 41.6642 70.0282 39.5378 70.649 37.5537C70.928 36.6964 71.3698 35.9011 71.9504 35.2114C72.5004 34.569 73.1886 34.0593 73.9633 33.7203C74.7848 33.3661 75.6715 33.1888 76.566 33.1997C77.4559 33.1881 78.3381 33.3655 79.1544 33.7203C79.9265 34.0638 80.6137 34.5729 81.1673 35.2114C81.7553 35.8981 82.2022 36.6941 82.4822 37.5537C83.104 39.5377 83.104 41.6643 82.4822 43.6482C82.1998 44.5025 81.7531 45.2934 81.1673 45.9764C80.6136 46.6147 79.9264 47.1237 79.1544 47.4675C78.3389 47.8233 77.457 48.0017 76.5673 47.9907ZM76.5673 46.0462C77.1 46.0671 77.6315 45.9809 78.1303 45.7927C78.629 45.6044 79.0849 45.3179 79.4709 44.9502C79.8744 44.4981 80.182 43.9688 80.3751 43.3943C80.5681 42.8199 80.6426 42.2122 80.5939 41.6081V39.5816C80.6424 38.9776 80.5679 38.3699 80.3749 37.7955C80.1819 37.2211 79.8743 36.6917 79.4709 36.2395C78.6686 35.5332 77.6363 35.1435 76.5673 35.1435C75.4984 35.1435 74.4661 35.5332 73.6638 36.2395C73.2602 36.6916 72.9526 37.221 72.7595 37.7954C72.5665 38.3699 72.492 38.9775 72.5407 39.5816V41.6081C72.4919 42.2122 72.5663 42.8199 72.7594 43.3944C72.9524 43.9689 73.2601 44.4982 73.6638 44.9502C74.0497 45.318 74.5056 45.6046 75.0043 45.7928C75.5031 45.9811 76.0346 46.0672 76.5673 46.0462Z" fill="#343D53"/>
+                <path d="M93.9602 45.3874H93.8511C93.699 45.7222 93.5202 46.0443 93.3164 46.3505C93.1028 46.6707 92.8392 46.9544 92.5356 47.1909C92.1978 47.4488 91.8178 47.646 91.4125 47.7738C90.9163 47.9271 90.3987 48.0004 89.8794 47.9907C89.2319 48.0217 88.5855 47.9116 87.9848 47.6681C87.3841 47.4245 86.8435 47.0534 86.4004 46.5803C85.4809 45.4632 85.0205 44.0382 85.1127 42.5943V33.5278H87.3039V42.2297C87.3039 44.774 88.3813 46.0462 90.5362 46.0462C90.966 46.047 91.3942 45.9916 91.8097 45.8815C92.2006 45.7806 92.5713 45.6135 92.9056 45.3874C93.2223 45.1708 93.4849 44.8841 93.6729 44.5497C93.8733 44.175 93.9723 43.7544 93.9602 43.3297V33.5278H96.1522V47.662H93.9602V45.3874Z" fill="#343D53"/>
+                <path d="M99.2197 47.662V33.5278H101.412V35.803H101.521C101.833 35.0521 102.339 34.3973 102.986 33.9053C103.732 33.4009 104.621 33.1532 105.52 33.1997C106.166 33.1684 106.81 33.2784 107.409 33.5221C108.007 33.7657 108.545 34.137 108.985 34.6102C109.896 35.7313 110.35 37.1546 110.259 38.5961V47.662H108.067V38.9601C108.067 36.4167 106.999 35.1445 104.863 35.1436C104.433 35.1427 104.004 35.1983 103.589 35.309C103.194 35.411 102.819 35.578 102.48 35.803C102.157 36.0162 101.889 36.3031 101.699 36.6401C101.501 37.006 101.402 37.4175 101.412 37.8336V47.6613L99.2197 47.662Z" fill="#343D53"/>
+                <path d="M122.503 45.3874H122.393C122.048 46.1883 121.468 46.8659 120.73 47.3306C119.992 47.7953 119.13 48.0255 118.259 47.9907C117.435 48.0023 116.62 47.8242 115.876 47.4702C115.163 47.1231 114.54 46.6169 114.055 45.9906C113.524 45.2963 113.132 44.5057 112.903 43.6625C112.373 41.6517 112.373 39.5381 112.903 37.5273C113.133 36.6842 113.524 35.8936 114.055 35.1992C114.541 34.5731 115.164 34.0669 115.876 33.7196C116.62 33.3659 117.435 33.1878 118.259 33.1991C119.146 33.1738 120.023 33.3946 120.793 33.8368C121.528 34.2993 122.09 34.9897 122.395 35.8024H122.505V27.3919H124.696V47.662H122.505L122.503 45.3874ZM118.86 46.0462C119.337 46.0482 119.812 45.9834 120.271 45.8537C120.69 45.7387 121.084 45.5473 121.434 45.2891C121.758 45.0471 122.025 44.7368 122.215 44.3802C122.412 44.0025 122.511 43.5814 122.503 43.1555V37.8689C122.504 37.4873 122.405 37.112 122.215 36.7811C122.021 36.439 121.754 36.1432 121.434 35.9142C121.08 35.6633 120.687 35.4727 120.271 35.3503C119.814 35.2107 119.338 35.1407 118.86 35.1429C118.316 35.1147 117.772 35.2048 117.266 35.407C116.76 35.6092 116.304 35.9187 115.929 36.3141C115.192 37.162 114.809 38.2608 114.861 39.383V41.8054C114.809 42.928 115.192 44.0273 115.929 44.8757C116.304 45.2709 116.76 45.5802 117.266 45.7822C117.772 45.9843 118.316 46.0743 118.86 46.0462Z" fill="#343D53"/>
+                <path d="M138.773 47.662C138.448 47.6938 138.12 47.6511 137.814 47.5372C137.508 47.4233 137.232 47.2411 137.007 47.0045C136.635 46.5296 136.403 45.9609 136.335 45.3616H136.199C135.935 46.1786 135.392 46.8768 134.666 47.3339C133.895 47.7874 133.012 48.0149 132.118 47.9907C130.849 48.0685 129.599 47.656 128.625 46.8385C128.206 46.438 127.877 45.9518 127.662 45.413C127.447 44.8743 127.35 44.2955 127.378 43.716C127.348 43.123 127.466 42.5318 127.722 41.996C127.978 41.4603 128.363 40.9968 128.844 40.6477C129.821 39.9352 131.341 39.5791 133.405 39.5796H136.199V38.1841C136.227 37.7647 136.169 37.3439 136.027 36.9481C135.886 36.5523 135.664 36.1899 135.376 35.8837C134.671 35.3005 133.767 35.0155 132.855 35.0894C132.097 35.062 131.348 35.2625 130.705 35.6648C130.117 36.0617 129.626 36.5856 129.267 37.1979L127.952 35.9657C128.374 35.1579 129.009 34.4806 129.788 34.007C130.747 33.4366 131.85 33.156 132.965 33.1991C134.408 33.109 135.833 33.5569 136.964 34.4563C137.445 34.8983 137.822 35.4412 138.068 36.0461C138.314 36.651 138.423 37.3029 138.387 37.955V45.7168H140.004V47.662H138.773ZM132.473 46.1282C132.981 46.1331 133.488 46.0685 133.979 45.9364C134.401 45.8251 134.8 45.6394 135.157 45.3881C135.468 45.171 135.729 44.8912 135.924 44.5666C136.105 44.2596 136.198 43.9094 136.195 43.5533V41.2252H133.292C132.342 41.1571 131.391 41.346 130.539 41.7722C130.266 41.9349 130.041 42.1685 129.889 42.4482C129.737 42.7279 129.664 43.0434 129.676 43.3615V43.9363C129.661 44.2467 129.722 44.5561 129.853 44.8377C129.984 45.1194 130.182 45.3648 130.43 45.5528C131.028 45.9658 131.747 46.1682 132.473 46.1282Z" fill="#343D53"/>
+                <path d="M145.678 47.662C145.359 47.6851 145.039 47.6397 144.739 47.5291C144.439 47.4184 144.166 47.2448 143.938 47.0201C143.533 46.5566 143.322 45.9545 143.349 45.3393V35.473H141.021V33.5278H142.336C142.509 33.548 142.685 33.5329 142.852 33.4835C143.019 33.4341 143.174 33.3514 143.309 33.2404C143.512 32.9488 143.604 32.5943 143.569 32.2407V29.611H145.54V33.5278H148.636V35.473H145.54V45.7168H148.417V47.662H145.678Z" fill="#343D53"/>
+                <path d="M153.171 30.2135C152.986 30.2312 152.799 30.2099 152.622 30.151C152.445 30.092 152.282 29.9967 152.145 29.8712C151.928 29.6263 151.816 29.3071 151.83 28.9806V28.6248C151.816 28.2984 151.929 27.9792 152.145 27.7342C152.441 27.5121 152.801 27.392 153.172 27.392C153.542 27.392 153.903 27.5121 154.199 27.7342C154.415 27.9794 154.528 28.2984 154.514 28.6248V28.9806C154.528 29.307 154.415 29.6261 154.199 29.8712C154.061 29.9967 153.898 30.0919 153.721 30.1509C153.544 30.2098 153.357 30.2311 153.171 30.2135ZM152.076 33.5278H154.267V47.662H152.076V33.5278Z" fill="#343D53"/>
+                <path d="M162.961 47.9907C162.067 48.0019 161.18 47.8245 160.359 47.4702C159.584 47.1313 158.896 46.6216 158.346 45.9791C157.768 45.2933 157.326 44.503 157.045 43.6509C156.424 41.6669 156.424 39.5405 157.045 37.5564C157.324 36.699 157.765 35.9036 158.346 35.2141C158.896 34.5714 159.584 34.0616 160.359 33.723C161.18 33.3689 162.067 33.1916 162.961 33.2025C163.851 33.1907 164.733 33.3681 165.55 33.723C166.322 34.0663 167.01 34.5753 167.563 35.2141C168.151 35.901 168.598 36.6969 168.878 37.5564C169.499 39.5405 169.499 41.6669 168.878 43.6509C168.595 44.5051 168.149 45.2959 167.563 45.9791C167.009 46.6176 166.322 47.1266 165.55 47.4702C164.733 47.8254 163.851 48.0028 162.961 47.9907ZM162.961 46.0462C163.494 46.0671 164.025 45.9809 164.524 45.7927C165.023 45.6044 165.479 45.3179 165.865 44.9502C166.268 44.4982 166.576 43.9689 166.769 43.3944C166.962 42.8199 167.037 42.2122 166.988 41.6081V39.5816C167.036 38.9775 166.962 38.3699 166.769 37.7954C166.576 37.221 166.268 36.6916 165.865 36.2395C165.063 35.5332 164.03 35.1436 162.962 35.1436C161.893 35.1436 160.86 35.5332 160.058 36.2395C159.655 36.6916 159.347 37.221 159.154 37.7954C158.961 38.3699 158.887 38.9775 158.935 39.5816V41.6081C158.886 42.2122 158.961 42.8199 159.154 43.3944C159.347 43.9689 159.655 44.4982 160.058 44.9502C160.444 45.318 160.9 45.6045 161.399 45.7928C161.897 45.9811 162.429 46.0672 162.961 46.0462Z" fill="#343D53"/>
+                <path d="M171.067 47.662V33.5278H173.259V35.803H173.368C173.681 35.0523 174.186 34.3975 174.834 33.9053C175.579 33.4009 176.469 33.1532 177.368 33.1997C178.013 33.1684 178.658 33.2784 179.256 33.5221C179.855 33.7657 180.393 34.137 180.833 34.6102C181.744 35.7312 182.199 37.1545 182.107 38.5961V47.662H179.916V38.9601C179.916 36.4167 178.847 35.1445 176.71 35.1436C176.28 35.1427 175.852 35.1983 175.436 35.309C175.042 35.4112 174.667 35.5781 174.327 35.803C174.004 36.0162 173.737 36.3031 173.547 36.6401C173.348 37.006 173.249 37.4175 173.259 37.8336V47.6613L171.067 47.662Z" fill="#343D53"/>
+                <path d="M18.4629 47.662L0.5 37.6208V16.9753L18.4629 27.0158V47.662Z" fill="#1EA482"/>
+                <path d="M24.6049 47.662L42.5678 37.6208V16.9753L24.6049 27.0158V47.662Z" fill="#1EA482"/>
+                <path d="M21.5311 1.15077L3.58179 11.806L21.5311 21.839L39.4805 11.806L21.5311 1.15077Z" fill="#1EA482"/>
+            </svg>
+        </div>
+
+        <div  class="flex items-center space-x-6 mt-6 xl:mt-0 xl:justify-end">
+            <p class="text-black/[0.92] font-normal mt-0 mb-0">Follow Us:</p>
+
+            <a href="https://www.linkedin.com/company/finops-foundation" class="h-[24px] social-link text-black/[0.84] hover:text-black/[0.92] no-underline">
+                <span class="sr-only">Linkedin</span>
+                <svg class="h-6 w-6" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                    <path class="hover" fill="#979FA6" class="st0" d="M21.8,0H2.2C1,0,0,1,0,2.2v19.7C0,23,1,24,2.2,24h19.7c1.2,0,2.2-1,2.2-2.2V2.2C24,1,23,0,21.8,0z M7.4,20.7
+          c0,0.3-0.3,0.6-0.6,0.6H4.1c-0.3,0-0.6-0.3-0.6-0.6V9.4c0-0.3,0.3-0.6,0.6-0.6h2.7c0.3,0,0.6,0.3,0.6,0.6V20.7z M5.5,7.8
+          C4,7.8,2.9,6.6,2.9,5.2S4,2.6,5.5,2.6S8,3.8,8,5.2S6.9,7.8,5.5,7.8z M21.5,20.8c0,0.3-0.3,0.6-0.6,0.6H18c-0.3,0-0.6-0.3-0.6-0.6
+          v-5.3c0-0.8,0.2-3.5-2.1-3.5c-1.8,0-2.1,1.8-2.2,2.6v6.1c0,0.3-0.3,0.6-0.6,0.6H9.8c-0.3,0-0.6-0.3-0.6-0.6V9.4
+          c0-0.3,0.3-0.6,0.6-0.6h2.8c0.3,0,0.6,0.3,0.6,0.6v1c0.7-1,1.6-1.8,3.7-1.8c4.6,0,4.6,4.3,4.6,6.7L21.5,20.8L21.5,20.8z"></path>
+                </svg>
+            </a>
+
+            <a href="https://github.com/finopsfoundation" class="h-[24px] social-link text-black/[0.84] hover:text-black/[0.92] no-underline">
+                <span class="sr-only">GitHub</span>
+                <svg class="h-6 w-6" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                    <path class="hover" fill="#979FA6" fill-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z" clip-rule="evenodd"></path>
+                </svg>
+            </a>
+
+            <a href="https://www.youtube.com/channel/UCyl26lvnoySlGWlF5oNHvYA" class="h-[24px] social-link top-[-4px] relative text-black/[0.84] hover:text-black/[0.92] -mt-2 no-underline">
+                <span class="sr-only">YouTube</span>
+                <svg class="h-10 w-10 mt-px" fill="currentColor" viewBox="0 0 512 512" aria-hidden="true">
+                    <path class="hover" fill="#979FA6" fill-rule="evenodd" clip-rule="evenodd" d="m427 169c-4-15-17-27-32-31-34-9-239-10-278 0-15 4-28 16-32 31-9 38-10 135 0 174 4 15 17 27 32 31 36 10 241 10 278 0 15-4 28-16 32-31 9-36 9-137 0-174"></path>
+                    <path d="m220 203v106l93-53" fill="#FFF"></path>
+                </svg>
+            </a>
+
+        </div>
+
+    </div>
+
+    <div  class="container px-4 mx-auto !mt-0">
+        <div  class="pt-12 md:w-full lg:w-12/12 xl:w-7/12">
+            <div class="grid md:grid-cols-3">
+                <div class="mb-4 md:m-0">
+                    <h3 class="text-xs text-black/[0.84] font-normal m-0 mb-5">FinOps Foundation</h3>
+                    <ul class="m-0 plain-list">
+                        <li class="m-0 mb-2 leading-[150%] text-base">
+                            <a href="https://www.finops.org/about/" class="font-medium text-black/[0.84] hover:text-black/[0.92] text-base no-underline">
+                                About
+                            </a>
+                        </li>
+
+                        <li class="m-0 mb-2 leading-[150%] text-base">
+                            <a href="https://www.finops.org/about/media/" class="font-medium text-black/[0.84] hover:text-black/[0.92] text-base no-underline">
+                                Media Resources
+                            </a>
+                        </li>
+
+                        <li class="m-0 mb-2 leading-[150%] text-base">
+                            <a target="_blank" href="https://learn.finops.org/page/finops-foundation-scholarship-program" class="font-medium text-black/[0.84] hover:text-black/[0.92] text-base no-underline">
+                                Training Scholarship
+                            </a>
+                        </li>
+
+                        <li class="m-0 mb-2 leading-[150%] text-base">
+                            <a href="https://github.com/finopsfoundation/tac/blob/master/charter.md" class="font-medium text-black/[0.84] hover:text-black/[0.92] text-base no-underline">
+                                Technical Charter
+                            </a>
+                        </li>
+
+                        <li class="m-0 mb-2 leading-[150%] text-base">
+                            <a href="https://www.finops.org/about/access-criteria/" class="font-medium text-black/[0.84] hover:text-black/[0.92] text-base no-underline">
+                               Access Criteria
+                            </a>
+                        </li>
+
+                        <li class="m-0 mb-2 leading-[150%] text-base">
+                            <a href="https://www.finops.org/introduction/how-to-use/" class="font-medium text-black/[0.84] hover:text-black/[0.92] text-base no-underline">
+                                Content Attribution
+                            </a>
+                        </li>
+
+                        <li class="m-0 mb-2 leading-[150%] text-base">
+                            <a target="_blank"  href="https://github.com/finopsfoundation/foundation/blob/main/03-code_of_conduct.md" class="font-medium text-black/[0.84] hover:text-black/[0.92] text-base no-underline">
+                                Code of Conduct
+                            </a>
+                        </li>
+
+                        <li class="m-0 mb-2 leading-[150%] text-base">
+                            <a href="https://www.finops.org/about/code-of-conduct-committee/" class="font-medium text-black/[0.84] hover:text-black/[0.92] text-base no-underline">
+                                Code of Conduct Committee
+                            </a>
+                        </li>
+
+                        
+                    </ul>
+                </div>
+
+                <div class="mb-4 md:m-0">
+                    <h3 class="text-xs text-black/[0.84] font-normal  m-0 mb-5">Resources</h3>
+                    <ul class="m-0 plain-list">
+                        <li class="m-0 mb-2 leading-[150%] text-base">
+                            <a href="https://www.finops.org/resources/" class="font-medium text-black/[0.84] hover:text-black/[0.92] text-base no-underline">
+                                FinOps Assets
+                            </a>
+                        </li>
+
+                        <li class="m-0 mb-2 leading-[150%] text-base">
+                            <a href="https://www.finops.org/landscape/" class="font-medium text-black/[0.84] hover:text-black/[0.92] text-base no-underline">
+                                FinOps Landscape
+                            </a>
+                        </li>
+
+                        <li class="m-0 mb-2 leading-[150%] text-base">
+                            <a href="https://www.finops.org/community/events/" class="font-medium text-black/[0.84] hover:text-black/[0.92] text-base no-underline">
+                                Events
+                            </a>
+                        </li>
+
+                        <li class="m-0 mb-2 leading-[150%] text-base">
+                            <a href="https://www.finops.org/community/finops-book" class="font-medium text-black/[0.84] hover:text-black/[0.92] text-base no-underline">
+                                O’Reilly FinOps Book
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h3 class="text-xs text-black/[0.84] font-normal  m-0 mb-5">Training and Certification</h3>
+                    <ul class="m-0 plain-list">
+                        <li class="m-0 mb-2 leading-[150%] text-base">
+                            <a href="https://www.finops.org/training-certification/" class="font-medium text-black/[0.84] hover:text-black/[0.92] text-base no-underline">
+                                Full Course Catalog
+                            </a>
+                        </li>
+
+                        <li class="m-0 mb-2 leading-[150%] text-base">
+                            <a target="_blank"  href="https://learn.finops.org/path/finops-certified-practitioner-self-paced" class="font-medium text-black/[0.84] hover:text-black/[0.92] text-base no-underline">
+                                FinOps Certified Practitioner
+                            </a>
+                        </li>
+
+                        <li class="m-0 mb-2 leading-[150%] text-base">
+                            <a target="_blank"  href="https://learn.finops.org/path/finops-certified-professional" class="font-medium text-black/[0.84] hover:text-black/[0.92] text-base no-underline">
+                                FinOps Certified Professional
+                            </a>
+                        </li>
+
+                        <li class="m-0 mb-2 leading-[150%] text-base">
+                            <a href="https://www.finops.org/partner-certifications/" class="font-medium text-black/[0.84] hover:text-black/[0.92] text-base no-underline">
+                                Member Certification
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <hr class="h-[1px] bg-black/[0.08] border-0">
+
+    </div>
+
+    <div  class="mt-12 pb-8 container mx-auto px-4">
+        <p class="text-sm text-black/[0.84] mb-2">
+            <a class="text-black/[0.84] no-underline font-normal" href="https://www.finops.org/introduction/how-to-use/" target="_blank" rel="license noopener noreferrer">This work is licensed under Attribution 4.0 International</a>
+        </p>
+        <p class="text-sm text-black/[0.84] mb-2 mt-0 font-normal">
+            <span>© <script type="text/rocketlazyloadscript">document.write(new Date().getFullYear())</script> FinOps Foundation Project a Series of LF Projects, LLC.</span>
+        </p>
+        <p class="text-sm text-black/[0.84] mb-2 mt-0 font-normal">
+            For web site terms of use, trademark policy and other project policies please see <a class="text-black/[0.84] no-underline font-normal" href="https://lfprojects.org">https://lfprojects.org</a>.
+        </p>
+
+        <p class="text-sm text-black/[0.84] mt-0 font-normal">For the technical charter of FinOps Project a Series of LF Projects, LLC, please see the <a class="text-black/[0.84] no-underline font-normal" href="https://github.com/finopsfoundation/tac/blob/master/charter.md">Technical Charter</a>.</p>
+    </div>
+</footer>
+    <div  class="c-modal js--modal" id="modal-contribute">
+        <div  class="c-modal_close"><button onclick="javascript:modalClose('modal-contribute');">×</button></div>
+
+        <!--content-->
+        <div  class="flex flex-col">
+            <!--header-->
+            <div  class="flex mb-5 border-b border-solid border-blueGray-200 rounded-t">
+                <h3 class="text-xl font-semibold mt-2">
+                    Make Suggestions
+                </h3>
+                <button aria-label="Close modal" class="p-1 ml-auto bg-transparent border-0 text-black opacity-5 float-right text-3xl leading-none font-semibold outline-none focus:outline-none" onclick="modalClose('modal-contribute')">
+            <span class="bg-transparent text-black opacity-5 h-6 w-6 text-2xl block outline-none focus:outline-none">
+              ×
+            </span>
+                </button>
+            </div>
+            <!--body-->
+            <div  class="relative flex-auto">
+                <div>
+                    <!-- form -->
+                    <script type="text/rocketlazyloadscript">
+                        hbspt.forms.create({
+                            region: "na1",
+                            portalId: "5432286",
+                            formId: "7dd666e4-9c47-4a01-be30-ed5badc67fac"
+                        });
+                    </script>
+                    <!-- end form -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+<div  class="c-modal js--modal" id="modal-contribute-resources">
+    <div  class="c-modal_close"><button onclick="javascript:modalClose('modal-contribute-resources');">×</button></div>
+
+    <!--content-->
+    <div  class="flex flex-col">
+        <!--header-->
+        <div  class="flex border-b border-solid border-blueGray-200 rounded-t">
+            <h3 class="text-xl font-semibold mt-2">
+                Suggest a Resource
+            </h3>
+            <button aria-label="Close modal" class="p-1 ml-auto bg-transparent border-0 text-black opacity-5 float-right text-3xl leading-none font-semibold outline-none focus:outline-none" onclick="modalClose('modal-contribute-resources')">
+        <span class="bg-transparent text-black opacity-5 h-6 w-6 text-2xl block outline-none focus:outline-none">
+          ×
+        </span>
+            </button>
+        </div>
+        <!--body-->
+        <div  class="relative flex-auto">
+            <div>
+                <script type="text/rocketlazyloadscript">
+                    hbspt.forms.create({
+                        region: "na1",
+                        portalId: "5432286",
+                        formId: "8fb5ed81-2b8c-474d-8a25-b46b6abcdad1"
+                    });
+                </script>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+<div  id="overlay" class="gl-overlay hidden"></div>
+<div  id="filters-overlay" class="gl-overlay hidden"></div>
+
+
+<script type="text/rocketlazyloadscript" data-rocket-type="text/javascript"> _linkedin_partner_id = "8804004"; window._linkedin_data_partner_ids = window._linkedin_data_partner_ids || []; window._linkedin_data_partner_ids.push(_linkedin_partner_id); </script><script type="text/rocketlazyloadscript" data-rocket-type="text/javascript"> (function(l) { if (!l){window.lintrk = function(a,b){window.lintrk.q.push([a,b])}; window.lintrk.q=[]} var s = document.getElementsByTagName("script")[0]; var b = document.createElement("script"); b.type = "text/javascript";b.async = true; b.src = "https://snap.licdn.com/li.lms-analytics/insight.min.js"; s.parentNode.insertBefore(b, s);})(window.lintrk); </script> <noscript> <img height="1" width="1" style="display:none;" alt="" src="https://px.ads.linkedin.com/collect/?pid=8804004&fmt=gif" /> </noscript>
+
+<script type="speculationrules">
+{"prefetch":[{"source":"document","where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":["/wp-*.php","/wp-admin/*","/wp-content/uploads/*","/wp-content/*","/wp-content/plugins/*","/wp-content/themes/finops-foundation/*","/*\\?(.+)"]}},{"not":{"selector_matches":"a[rel~=\"nofollow\"]"}},{"not":{"selector_matches":".no-prefetch, .no-prefetch a"}}]},"eagerness":"conservative"}]}
+</script>
+<script type="text/rocketlazyloadscript" id="rocket-browser-checker-js-after">
+"use strict";var _createClass=function(){function defineProperties(target,props){for(var i=0;i<props.length;i++){var descriptor=props[i];descriptor.enumerable=descriptor.enumerable||!1,descriptor.configurable=!0,"value"in descriptor&&(descriptor.writable=!0),Object.defineProperty(target,descriptor.key,descriptor)}}return function(Constructor,protoProps,staticProps){return protoProps&&defineProperties(Constructor.prototype,protoProps),staticProps&&defineProperties(Constructor,staticProps),Constructor}}();function _classCallCheck(instance,Constructor){if(!(instance instanceof Constructor))throw new TypeError("Cannot call a class as a function")}var RocketBrowserCompatibilityChecker=function(){function RocketBrowserCompatibilityChecker(options){_classCallCheck(this,RocketBrowserCompatibilityChecker),this.passiveSupported=!1,this._checkPassiveOption(this),this.options=!!this.passiveSupported&&options}return _createClass(RocketBrowserCompatibilityChecker,[{key:"_checkPassiveOption",value:function(self){try{var options={get passive(){return!(self.passiveSupported=!0)}};window.addEventListener("test",null,options),window.removeEventListener("test",null,options)}catch(err){self.passiveSupported=!1}}},{key:"initRequestIdleCallback",value:function(){!1 in window&&(window.requestIdleCallback=function(cb){var start=Date.now();return setTimeout(function(){cb({didTimeout:!1,timeRemaining:function(){return Math.max(0,50-(Date.now()-start))}})},1)}),!1 in window&&(window.cancelIdleCallback=function(id){return clearTimeout(id)})}},{key:"isDataSaverModeOn",value:function(){return"connection"in navigator&&!0===navigator.connection.saveData}},{key:"supportsLinkPrefetch",value:function(){var elem=document.createElement("link");return elem.relList&&elem.relList.supports&&elem.relList.supports("prefetch")&&window.IntersectionObserver&&"isIntersecting"in IntersectionObserverEntry.prototype}},{key:"isSlowConnection",value:function(){return"connection"in navigator&&"effectiveType"in navigator.connection&&("2g"===navigator.connection.effectiveType||"slow-2g"===navigator.connection.effectiveType)}}]),RocketBrowserCompatibilityChecker}();
+//# sourceURL=rocket-browser-checker-js-after
+</script>
+<script id="rocket-preload-links-js-extra">
+var RocketPreloadLinksConfig = {"excludeUris":"/(?:.+/)?feed(?:/(?:.+/?)?)?$|/(?:.+/)?embed/|/(index.php/)?(.*)wp-json(/.*|$)|/refer/|/go/|/recommend/|/recommends/","usesTrailingSlash":"1","imageExt":"jpg|jpeg|gif|png|tiff|bmp|webp|avif|pdf|doc|docx|xls|xlsx|php","fileExt":"jpg|jpeg|gif|png|tiff|bmp|webp|avif|pdf|doc|docx|xls|xlsx|php|html|htm","siteUrl":"https://www.finops.org","onHoverDelay":"100","rateThrottle":"3"};
+//# sourceURL=rocket-preload-links-js-extra
+</script>
+<script type="text/rocketlazyloadscript" id="rocket-preload-links-js-after">
+(function() {
+"use strict";var r="function"==typeof Symbol&&"symbol"==typeof Symbol.iterator?function(e){return typeof e}:function(e){return e&&"function"==typeof Symbol&&e.constructor===Symbol&&e!==Symbol.prototype?"symbol":typeof e},e=function(){function i(e,t){for(var n=0;n<t.length;n++){var i=t[n];i.enumerable=i.enumerable||!1,i.configurable=!0,"value"in i&&(i.writable=!0),Object.defineProperty(e,i.key,i)}}return function(e,t,n){return t&&i(e.prototype,t),n&&i(e,n),e}}();function i(e,t){if(!(e instanceof t))throw new TypeError("Cannot call a class as a function")}var t=function(){function n(e,t){i(this,n),this.browser=e,this.config=t,this.options=this.browser.options,this.prefetched=new Set,this.eventTime=null,this.threshold=1111,this.numOnHover=0}return e(n,[{key:"init",value:function(){!this.browser.supportsLinkPrefetch()||this.browser.isDataSaverModeOn()||this.browser.isSlowConnection()||(this.regex={excludeUris:RegExp(this.config.excludeUris,"i"),images:RegExp(".("+this.config.imageExt+")$","i"),fileExt:RegExp(".("+this.config.fileExt+")$","i")},this._initListeners(this))}},{key:"_initListeners",value:function(e){-1<this.config.onHoverDelay&&document.addEventListener("mouseover",e.listener.bind(e),e.listenerOptions),document.addEventListener("mousedown",e.listener.bind(e),e.listenerOptions),document.addEventListener("touchstart",e.listener.bind(e),e.listenerOptions)}},{key:"listener",value:function(e){var t=e.target.closest("a"),n=this._prepareUrl(t);if(null!==n)switch(e.type){case"mousedown":case"touchstart":this._addPrefetchLink(n);break;case"mouseover":this._earlyPrefetch(t,n,"mouseout")}}},{key:"_earlyPrefetch",value:function(t,e,n){var i=this,r=setTimeout(function(){if(r=null,0===i.numOnHover)setTimeout(function(){return i.numOnHover=0},1e3);else if(i.numOnHover>i.config.rateThrottle)return;i.numOnHover++,i._addPrefetchLink(e)},this.config.onHoverDelay);t.addEventListener(n,function e(){t.removeEventListener(n,e,{passive:!0}),null!==r&&(clearTimeout(r),r=null)},{passive:!0})}},{key:"_addPrefetchLink",value:function(i){return this.prefetched.add(i.href),new Promise(function(e,t){var n=document.createElement("link");n.rel="prefetch",n.href=i.href,n.onload=e,n.onerror=t,document.head.appendChild(n)}).catch(function(){})}},{key:"_prepareUrl",value:function(e){if(null===e||"object"!==(void 0===e?"undefined":r(e))||!1 in e||-1===["http:","https:"].indexOf(e.protocol))return null;var t=e.href.substring(0,this.config.siteUrl.length),n=this._getPathname(e.href,t),i={original:e.href,protocol:e.protocol,origin:t,pathname:n,href:t+n};return this._isLinkOk(i)?i:null}},{key:"_getPathname",value:function(e,t){var n=t?e.substring(this.config.siteUrl.length):e;return n.startsWith("/")||(n="/"+n),this._shouldAddTrailingSlash(n)?n+"/":n}},{key:"_shouldAddTrailingSlash",value:function(e){return this.config.usesTrailingSlash&&!e.endsWith("/")&&!this.regex.fileExt.test(e)}},{key:"_isLinkOk",value:function(e){return null!==e&&"object"===(void 0===e?"undefined":r(e))&&(!this.prefetched.has(e.href)&&e.origin===this.config.siteUrl&&-1===e.href.indexOf("?")&&-1===e.href.indexOf("#")&&!this.regex.excludeUris.test(e.href)&&!this.regex.images.test(e.href))}}],[{key:"run",value:function(){"undefined"!=typeof RocketPreloadLinksConfig&&new n(new RocketBrowserCompatibilityChecker({capture:!0,passive:!0}),RocketPreloadLinksConfig).init()}}]),n}();t.run();
+}());
+
+//# sourceURL=rocket-preload-links-js-after
+</script>
+<script type="text/rocketlazyloadscript" id="global-nav-js" data-rocket-src="https://www.finops.org/wp-content/themes/finops-foundation/assets/js/global-nav.js?ver=1.1.8061794940621" data-rocket-defer defer></script>
+<script type="text/rocketlazyloadscript" id="scroll-spy-js" data-rocket-src="https://cdnjs.cloudflare.com/ajax/libs/simple-scrollspy/2.4.0/simple-scrollspy.min.js?ver=1.1.8061794940621" data-rocket-defer defer></script>
+<script type="text/rocketlazyloadscript" id="bathe-bundle-js" data-rocket-src="https://www.finops.org/wp-content/themes/finops-foundation/assets/js/main.js?ver=1.1.8061794940621" data-rocket-defer defer></script>
+<script type="text/rocketlazyloadscript" id="ff-sc-tabs-js" data-rocket-src="https://www.finops.org/wp-content/themes/finops-foundation/assets/js/sc-tabs.js?ver=1794935959" data-rocket-defer defer></script>
+<script>window.lazyLoadOptions=[{elements_selector:"img[data-lazy-src],.rocket-lazyload",data_src:"lazy-src",data_srcset:"lazy-srcset",data_sizes:"lazy-sizes",class_loading:"lazyloading",class_loaded:"lazyloaded",threshold:300,callback_loaded:function(element){if(element.tagName==="IFRAME"&&element.dataset.rocketLazyload=="fitvidscompatible"){if(element.classList.contains("lazyloaded")){if(typeof window.jQuery!="undefined"){if(jQuery.fn.fitVids){jQuery(element).parent().fitVids()}}}}}},{elements_selector:".rocket-lazyload",data_src:"lazy-src",data_srcset:"lazy-srcset",data_sizes:"lazy-sizes",class_loading:"lazyloading",class_loaded:"lazyloaded",threshold:300,}];window.addEventListener('LazyLoad::Initialized',function(e){var lazyLoadInstance=e.detail.instance;if(window.MutationObserver){var observer=new MutationObserver(function(mutations){var image_count=0;var iframe_count=0;var rocketlazy_count=0;mutations.forEach(function(mutation){for(var i=0;i<mutation.addedNodes.length;i++){if(typeof mutation.addedNodes[i].getElementsByTagName!=='function'){continue}
+if(typeof mutation.addedNodes[i].getElementsByClassName!=='function'){continue}
+images=mutation.addedNodes[i].getElementsByTagName('img');is_image=mutation.addedNodes[i].tagName=="IMG";iframes=mutation.addedNodes[i].getElementsByTagName('iframe');is_iframe=mutation.addedNodes[i].tagName=="IFRAME";rocket_lazy=mutation.addedNodes[i].getElementsByClassName('rocket-lazyload');image_count+=images.length;iframe_count+=iframes.length;rocketlazy_count+=rocket_lazy.length;if(is_image){image_count+=1}
+if(is_iframe){iframe_count+=1}}});if(image_count>0||iframe_count>0||rocketlazy_count>0){lazyLoadInstance.update()}});var b=document.getElementsByTagName("body")[0];var config={childList:!0,subtree:!0};observer.observe(b,config)}},!1)</script><script data-no-minify="1" async src="https://www.finops.org/wp-content/plugins/wp-rocket/assets/js/lazyload/17.8.3/lazyload.min.js"></script></body>
+</html>
+
+<!-- This website is like a Rocket, isn't it? Performance optimized by WP Rocket. Learn more: https://wp-rocket.me -->

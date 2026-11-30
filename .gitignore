@@ -16,14 +16,9 @@ venv/
 *.bin
 models/
 
-# --- Material del curso: se indexa localmente pero no se publica ---
-corpus/curso/
-
-# --- Fuentes públicas: se descargan con scripts/download_corpus.py ---
-corpus/publico/
-
-# --- Base vectorial (se regenera con el script de ingesta) ---
-chroma_data/
+# --- Corpus (corpus/curso/, corpus/publico/) e índice (chroma_data/) SÍ se versionan:
+# la evaluadora debe poder desplegar sin reconstruir nada. Excepción a la regla *.bin de arriba:
+!chroma_data/**/*.bin
 
 # --- Trazas de pruebas locales (las trazas del entregable van en trazas/trazas.jsonl) ---
 trazas/desarrollo.jsonl
@@ -36,3 +31,9 @@ trazas/desarrollo.jsonl
 Thumbs.db
 .vscode/
 .idea/
+
+# --- Artículos con derechos de editorial (IEEE/ACM): no se redistribuyen en el repo público.
+# Se descargan con scripts/download_corpus.py. Sus fragmentos sí están en el índice.
+corpus/publico/P13_*
+corpus/publico/P14_*
+corpus/publico/P15_*

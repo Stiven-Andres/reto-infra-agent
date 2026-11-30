@@ -4,8 +4,8 @@
 #   docker compose logs -f bot       # ver el log del bot
 #   docker compose down              # detener (los volúmenes se conservan)
 #
-# Antes de levantarlo deben existir en el host: .env, chroma_data/ (índice) y, para
-# reconstruir el índice, corpus/curso/ y corpus/publico/ (ver README).
+# Antes de levantarlo solo debe existir el .env (copia de .env.example con TELEGRAM_BOT_TOKEN).
+# El índice (chroma_data/) y el corpus vienen en el repositorio; el GGUF lo descarga el servicio "preparar".
 
 services:
   ollama:
@@ -34,6 +34,20 @@ services:
         condition: service_healthy
     restart: "no"
 
+  # Servicio de un solo uso: descarga y verifica el GGUF del modelo ajustado (Hugging Face) si falta,
+  # y da las carpetas montadas al usuario sin privilegios del bot (uid 1000). Ver scripts/preparar.py.
+  preparar:
+    image: python:3.13-slim
+    environment:
+      - HF_TOKEN=${HF_TOKEN:-}              # opcional: solo si el repositorio de Hugging Face fuera privado
+    volumes:
+      - ./scripts/preparar.py:/preparar.py:ro
+      - ./models:/app/models
+      - ./trazas:/app/trazas
+      - ./chroma_data:/app/chroma_data
+    command: ["python", "/preparar.py"]
+    restart: "no"
+
   # Servicio de un solo uso: registra en Ollama los dos modelos con la plantilla explícita
   # (training/plantilla.py), para que en la comparación solo cambien los pesos:
   #   reto-infra-base      -> qwen3:1.7b (modelo base) + plantilla
@@ -48,6 +62,8 @@ services:
     entrypoint: ["sh", "-c", "ollama create reto-infra-base -f /modelfiles/Modelfile.base && ollama create reto-infra-ajustado -f /modelfiles/Modelfile.ajustado"]
     depends_on:
       descargar-modelo:
+        condition: service_completed_successfully
+      preparar:
         condition: service_completed_successfully
     restart: "no"
 

@@ -1,10 +1,10 @@
 # Fuentes del corpus
 
-Las fuentes públicas se descargan con `python scripts/download_corpus.py` a partir de `corpus/manifest.json`. Los archivos van a `corpus/publico/`, que Git ignora, y el registro de fecha, tamaño y SHA-256 de cada uno queda en `corpus/publico/_registro.json`.
+Las fuentes públicas se descargan con `python scripts/download_corpus.py` a partir de `corpus/manifest.json`. Los archivos van a `corpus/publico/` (incluidos en el repositorio, para que el corpus usado quede exactamente igual) y el registro de fecha, tamaño y SHA-256 de cada uno queda en `corpus/publico/_registro.json`.
 
-## Material del curso (indexado localmente, no incluido en el repositorio)
+## Material del curso
 
-Infraestructura de TI — CT07052 — 2026-2. Los archivos están en `corpus/curso/`, que Git ignora.
+Infraestructura de TI — CT07052 — 2026-2. Los archivos están en `corpus/curso/`.
 
 | ID | Documento | Archivo local | Extensión | Tema | Estado |
 |---|---|---|---|---|---|

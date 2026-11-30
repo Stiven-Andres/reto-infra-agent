@@ -32,11 +32,11 @@ flowchart TB
 
     subgraph OFF["Fuera de línea: equipo de desarrollo y Google Colab"]
         CORP["Corpus: curso + 27 fuentes públicas"] --> ING["ingesta/: extraer, fragmentar, indexar"]
-        DS["train.jsonl: 160 ejemplos"] --> COLAB["Colab T4: QLoRA con Unsloth"] --> HF["Hugging Face privado: GGUF"]
+        DS["train.jsonl: 160 ejemplos"] --> COLAB["Colab T4: QLoRA con Unsloth"] --> HF["Hugging Face: GGUF"]
     end
 
     ING -. "índice copiado al VPS" .-> CHROMA
-    HF -. "descargar_modelo.sh + crear-modelos" .-> GEN
+    HF -. "servicios preparar + crear-modelos" .-> GEN
 ```
 
 | Componente | Modelo / tecnología | Función |
@@ -48,6 +48,23 @@ flowchart TB
 | Modelo de comparación | `reto-infra-base`: Qwen3-1.7B sin ajustar, con la misma plantilla | Solo se usa en la comparación base vs ajustado |
 | Canal | Telegram Bot API con long polling | Recibe los mensajes y devuelve las respuestas; no necesita IP pública de entrada |
 
+## Despliegue rápido (evaluación)
+
+Requisitos del servidor: Linux con Docker Engine y el plugin Compose (o Docker Desktop), mínimo 4 vCPU y 8 GB de RAM, ~20 GB de disco libre y salida a internet. No hace falta GPU, ni abrir puertos de entrada, ni ningún token de Hugging Face.
+
+```bash
+git clone https://github.com/Stiven-Andres/reto-infra-agent.git
+cd reto-infra-agent
+cp .env.example .env        # poner en TELEGRAM_BOT_TOKEN el token de un bot propio (creado con @BotFather)
+docker compose up -d --build
+docker compose logs -f bot  # listo cuando aparece "Bot iniciado con long polling"
+```
+
+- El repositorio ya trae el corpus (`corpus/`) y el índice (`chroma_data/`). En el primer arranque, Docker Compose descarga la imagen de Ollama, el modelo base `qwen3:1.7b` y el GGUF del modelo ajustado (1,1 GB, servicio `preparar`, que verifica su SHA-256), registra los dos modelos en Ollama y luego arranca el bot. El bot descarga el modelo de embeddings la primera vez. En total son unos 10–15 min, según la conexión.
+- **Cada token de Telegram admite un solo bot escuchando a la vez.** Con el token del bot del autor, el VPS y el servidor de la evaluación se quitarían los mensajes (Telegram responde *Conflict*). Por eso hay que usar un bot propio.
+- Prueba sin Telegram: `docker compose exec bot python -m agente.cli "¿Qué es el teorema CAP?" "¿Cuántos minutos al mes permite un SLA de 99,95 %?"`. Imprime la decisión, los fragmentos o la herramienta usada, la latencia y la respuesta.
+- La primera respuesta tarda unos 10–20 s más mientras Ollama carga el modelo en memoria.
+
 ## Cómo reproducir
 
 Comandos en el orden en que se ejecutaron. Los pasos 1 a 5 se hacen en el equipo de desarrollo (Windows, Python 3.13) y el 7 en el VPS. Cada script explica su uso al inicio del archivo.
@@ -57,7 +74,7 @@ Comandos en el orden en que se ejecutaron. Los pasos 1 a 5 se hacen en el equipo
 ```powershell
 python -m venv .venv
 .\.venv\Scripts\python.exe -m pip install -r requirements-dev.txt
-Copy-Item .env.example .env   # llenar TELEGRAM_BOT_TOKEN; HF_TOKEN solo para el paso 7
+Copy-Item .env.example .env   # llenar TELEGRAM_BOT_TOKEN
 ```
 
 **2. Corpus** (lista completa de fuentes en `corpus/sources.md`)
@@ -67,7 +84,7 @@ Copy-Item .env.example .env   # llenar TELEGRAM_BOT_TOKEN; HF_TOKEN solo para el
 ```
 
 - Descarga las fuentes públicas a `corpus/publico/` y registra el SHA-256 de cada archivo. La fuente P2 (CISA) rechaza descargas automáticas: se descarga a mano desde la URL del manifiesto.
-- Las diapositivas del curso (C1–C4, C6) no están en el repositorio por ser material del curso; se copian a mano en `corpus/curso/` con los nombres de `corpus/manifest.json`.
+- Las diapositivas del curso (C1–C4, C6) y las fuentes públicas ya están en el repositorio (`corpus/curso/`, `corpus/publico/`). El script solo hace falta para los tres artículos de IEEE/ACM (P13–P15), que no se redistribuyen en el repositorio, o para verificar el SHA-256 de todo el corpus.
 
 **3. Índice y evaluación de la recuperación**
 
@@ -96,7 +113,7 @@ Las respuestas RAG están escritas a mano en `data/dataset/respuestas/`; el ensa
 .\.venv\Scripts\python.exe -m training.construir_notebook
 ```
 
-Subir `training/finetune_qwen3_colab.ipynb` a Colab, subir `data/dataset/train.jsonl` cuando el cuaderno lo pida, guardar `HF_TOKEN` (con permiso de escritura) en los Secrets de Colab y ejecutar todas las celdas. El cuaderno verifica el SHA-256 del dataset y el enmascaramiento, entrena, guarda la evidencia y sube el GGUF al repositorio privado de Hugging Face.
+Subir `training/finetune_qwen3_colab.ipynb` a Colab, subir `data/dataset/train.jsonl` cuando el cuaderno lo pida, guardar `HF_TOKEN` (con permiso de escritura) en los Secrets de Colab y ejecutar todas las celdas. El cuaderno verifica el SHA-256 del dataset y el enmascaramiento, entrena, guarda la evidencia y sube el GGUF al repositorio de Hugging Face (público desde la entrega, para que Docker Compose lo descargue sin token).
 
 **6. Tests**
 
@@ -106,22 +123,9 @@ Subir `training/finetune_qwen3_colab.ipynb` a Colab, subir `data/dataset/train.j
 
 **7. Despliegue en el VPS** (Ubuntu 24.04 con Docker Engine y el plugin Compose instalados)
 
-```bash
-# Desde el equipo de desarrollo: copiar el código, el índice y el .env (sin pasar por git)
-tar czf - Dockerfile .dockerignore docker-compose.yml requirements.txt .env agente bot herramientas \
-    ingesta rag scripts training corpus/manifest.json corpus/sources.md chroma_data --exclude='__pycache__' \
-  | ssh -i ~/.ssh/<llave>.pem ubuntu@<IP_DEL_VPS> 'mkdir -p ~/reto-infra-agent && cd ~/reto-infra-agent && tar xzf -'
+Igual que el [despliegue rápido](#despliegue-rápido-evaluación): `git clone`, `.env` con el token del bot y `docker compose up -d --build`. El servicio `preparar` descarga el GGUF y da las carpetas montadas al usuario sin privilegios del bot (uid 1000).
 
-# En el VPS
-cd ~/reto-infra-agent
-mkdir -p models trazas && chmod 600 .env
-sh scripts/descargar_modelo.sh          # GGUF a models/gguf/ (HF_TOKEN de solo lectura en .env; borrarlo después)
-sudo chown -R 1000:1000 chroma_data models trazas
-docker compose up -d --build
-docker compose logs -f bot
-```
-
-Evaluaciones en el VPS, con el stack levantado. La imagen del bot no incluye `eval/` ni `data/`, así que se copian al contenedor solo para medir (copiar antes esas carpetas al VPS con el mismo `tar`):
+Evaluaciones en el VPS, con el stack levantado. La imagen del bot no incluye `eval/` ni `data/`, así que se copian al contenedor solo para medir:
 
 ```bash
 docker compose cp eval bot:/app/ && docker compose cp data bot:/app/
@@ -141,14 +145,30 @@ scp -i ~/.ssh/<llave>.pem ubuntu@<IP_DEL_VPS>:~/reto-infra-agent/trazas/trazas.j
 .\.venv\Scripts\python.exe scripts/consolidar_trazas.py
 ```
 
+## Índice de evidencias
+
+| Entregable | Dónde está |
+|---|---|
+| Repositorio sin secretos | Solo se versiona `.env.example`; `.env` está en `.gitignore`. Captura: [`github_repo.png`](docs/evidencias/github_repo.png) |
+| Corpus y lista de fuentes | `corpus/sources.md`, `corpus/manifest.json` |
+| Evaluación de la recuperación (recall@k) | [Resultados de recuperación](#resultados-de-recuperación), `eval/results/` |
+| Trazas de ≥ 10 conversaciones, con una decisión incorrecta y su corrección | [`trazas/conversaciones.md`](trazas/conversaciones.md), [Trazas de conversaciones](#trazas-de-conversaciones), [Decisión incorrecta y su corrección](#decisión-incorrecta-y-su-corrección) |
+| Dataset de entrenamiento (≥ 100) | `data/dataset/train.jsonl` (160 ejemplos), [Dataset de entrenamiento](#dataset-de-entrenamiento-y-separación-de-datos) |
+| Evidencia del fine-tuning | `training/`, `training/evidencia_entrenamiento/`, [`hf_repo.png`](docs/evidencias/hf_repo.png) |
+| Criterio de comparación escrito antes de medir | `docs/criterio_comparacion.md` (commit `1216681`) |
+| Tabla de comparación base vs ajustado | [Comparación](#comparación-modelo-base-vs-modelo-ajustado), `eval/results/comparacion_modelos.md` |
+| Informe de latencia con specs del VPS | [Informe de latencia](#informe-de-latencia) |
+| Evidencia de RAG, herramienta y Telegram | Capturas `docs/evidencias/telegram_*.webp` |
+| Evidencia del VPS con Docker Compose | `docs/evidencias/aws_instancia.png`, `aws_grupo_seguridad.png`, `vps_compose.png` |
+
 ## Decisiones de diseño
 
 | Decisión | Elección | Justificación |
 |---|---|---|
 | Herramienta propia | Calculadora de disponibilidad y SLA | Fórmulas propias y verificables con tests exactos (serie, paralelo, downtime permitido, cumplimiento de SLA); casos límite claros; se relaciona con documentos del corpus sobre SLO/SLA. |
-| Núcleo del corpus | Presentaciones del curso (indexadas localmente, no publicadas en el repo) | Cubren exactamente los temas de la asignatura y permiten citar por diapositiva. Son material del curso, así que el repositorio solo las lista en `corpus/sources.md`. |
+| Núcleo del corpus | Presentaciones del curso, incluidas en `corpus/curso/` | Cubren exactamente los temas de la asignatura y permiten citar por diapositiva. Se incluyen en el repositorio porque la evaluación pide que queden los documentos usados. |
 | Complemento del corpus | Fuentes primarias públicas: las citadas en clase, RFC de seguridad, el libro de SRE de Google y artículos sobre CAP/PACELC | Son verificables y de acceso libre, y amplían los temas de las diapositivas con la fuente original. |
-| Almacenamiento de fuentes públicas | Script `scripts/download_corpus.py` + `corpus/manifest.json`; los archivos no se suben | Algunas fuentes (libro SRE, artículos de IEEE/ACM) no permiten redistribución. El script hace reproducible el corpus y registra el SHA-256 de cada archivo. |
+| Almacenamiento de fuentes públicas | Incluidas en `corpus/publico/`, salvo los tres artículos de IEEE/ACM (P13–P15); `scripts/download_corpus.py` + `corpus/manifest.json` los descargan y registran el SHA-256 de cada archivo | Los artículos tienen derechos de las editoriales y el repositorio es público, así que no se redistribuyen. Sus fragmentos sí están en el índice (`chroma_data/`), por lo que el agente funciona sin descargarlos. |
 | Versión de TLS 1.3 | RFC 9846 en lugar del RFC 8446 | El RFC 8446 quedó obsoleto en julio de 2026. |
 | Texto de diapositivas en imagen | Transcripción manual revisada por el autor, en lugar de OCR | Son 24 imágenes con diseño (columnas, diagramas) donde el OCR produce texto desordenado. La transcripción literal es fiel y verificable. |
 | Modelo de embeddings | **`google/embeddinggemma-300m`**, local vía fastembed (ONNX, sin PyTorch), con los prefijos de consulta y documento que documenta el modelo | Mejor recall@4 medido (18/18 frente a 10/18 de mpnet) y menos RAM (~545 MB frente a ~1.380 MB); ver [Resultados de recuperación](#resultados-de-recuperación). Licencia: *Gemma Terms of Use* de Google (no es Apache 2.0). Los candidatos tenían que ser multilingües (pregunta en español, corpus en español e inglés) y admitir fragmentos de ~800 caracteres. `paraphrase-multilingual-MiniLM-L12-v2` se descartó antes de medir porque trunca a 128 tokens y cortaría los fragmentos. |
@@ -172,7 +192,7 @@ scp -i ~/.ssh/<llave>.pem ubuntu@<IP_DEL_VPS>:~/reto-infra-agent/trazas/trazas.j
 | Canal | Telegram con python-telegram-bot y long polling; "escribiendo…" reenviado cada 4 s; el agente corre en un hilo aparte | Long polling no necesita dominio, IP pública ni HTTPS. Telegram muestra "escribiendo…" solo unos 5 s por envío, y en CPU la respuesta puede tardar decenas de segundos. |
 | Mensajes editados | El bot solo procesa mensajes nuevos; las ediciones se ignoran. Hay un manejador de errores que registra las excepciones sin detener el bot | Al editar un mensaje, Telegram envía una actualización sin `update.message` y el bot registraba un `AttributeError`. |
 | Privacidad en las trazas | El chat se registra como seudónimo (`tg-` + SHA-256 truncado), no con el ID de Telegram; no se registran las peticiones HTTP del cliente | Las trazas son un entregable. Además, la URL de la API de Telegram incluye el token del bot. |
-| Contenerización | Docker Compose con cuatro servicios (`ollama`, `descargar-modelo` y `crear-modelos`, que corren una sola vez, y `bot`), versión de Ollama fija, datos montados como volúmenes y usuario sin privilegios | Se prueba igual en el equipo de desarrollo y en el VPS. La versión fija es la misma con la que se midió la latencia. La imagen del bot pesa ~1 GB porque no incluye índices ni modelos, así que se pueden actualizar sin reconstruirla. |
+| Contenerización | Docker Compose con cinco servicios (`ollama`, `bot`, y `descargar-modelo`, `preparar` y `crear-modelos`, que corren una sola vez), versión de Ollama fija, datos montados como volúmenes y usuario sin privilegios | Se prueba igual en el equipo de desarrollo y en el VPS. La versión fija es la misma con la que se midió la latencia. La imagen del bot pesa ~1 GB porque no incluye índices ni modelos, así que se pueden actualizar sin reconstruirla. |
 | Tamaño del modelo generador | **`qwen3:1.7b`** (Qwen3-1.7B) para el fine-tuning y para producción | Medido en el VPS (`eval/results/latencia_vps_modelos_base.md`): 22,2 s de promedio frente a 54,4 s del 4B Instruct (RAG de 25–33 s frente a 73–94 s), y 1,9 GB de RAM frente a 3,6 GB. El 4B formatea mejor sin entrenar, pero el formato es justo lo que corrige el fine-tuning, y el enunciado indica que usar un modelo menor no penaliza. |
 | VPS | AWS EC2 `c7i.xlarge` (4 vCPU, 8 GiB, CPU no burstable), Ubuntu 24.04 LTS, 64 GB gp3, us-east-1. VPC propia con una sola subred pública, sin NAT gateway; el grupo de seguridad solo admite SSH desde la IP del autor | Cumple el mínimo del enunciado (4 vCPU, 8 GB). Se usó el crédito de cuenta nueva de AWS: el plan gratuito solo permite instancias de hasta 2 vCPU, por lo que fue necesario pasar al plan de pago (los créditos siguen aplicando). Sin NAT gateway para no pagar por hora un recurso innecesario. El bot no necesita puertos de entrada porque usa long polling. |
 | Familia del modelo generador | **Qwen3** | Es de solo texto, tiene soporte de fine-tuning en Unsloth y está en la biblioteca de Ollama. Se descartó **Qwen3.5** (2B/4B), aunque es más nuevo: es multimodal, la documentación de Unsloth advierte que sus GGUF no funcionan en Ollama por los archivos de visión separados y no recomienda QLoRA, y Hugging Face lista el 4B con "5B params", lo que podría salirse del rango 1B–4B del enunciado. |
@@ -215,10 +235,10 @@ Construcción: `python -m dataset.construir_entradas` → `python -m dataset.ens
 | Enmascaramiento | La pérdida solo se calcula sobre la respuesta del asistente, verificado en el notebook antes de entrenar |
 | Integridad | SHA-256 del dataset en Colab = el de `data/dataset/train.jsonl` (`8c46b0f3…a9ad6463`). GGUF `qwen3-1.7b-reto-infra.Q4_K_M.gguf`: 1.107.409.312 bytes, SHA-256 `64781ad0…407138d3` (idéntico en Colab, Hugging Face y el VPS) |
 | Evidencia | `training/finetune_qwen3_colab.ipynb` (generado por `training/construir_notebook.py`), `training/evidencia_entrenamiento/evidencia/` (curva de pérdida, historial, configuración, prueba rápida) y la configuración del adaptador en `training/evidencia_entrenamiento/adaptador_lora/` (los pesos del adaptador, de 70 MB, están en Hugging Face) |
-| Artefactos | Repositorio **privado** de Hugging Face `StivenPaloma/qwen3-1.7b-reto-infra-gguf` (GGUF, adaptador LoRA, evidencia). Captura: [`hf_repo.png`](docs/evidencias/hf_repo.png) |
+| Artefactos | Repositorio público de Hugging Face `StivenPaloma/qwen3-1.7b-reto-infra-gguf` (GGUF, adaptador LoRA, evidencia). Captura: [`hf_repo.png`](docs/evidencias/hf_repo.png) |
 
 **Despliegue en el VPS:**
-1. `sh scripts/descargar_modelo.sh` descarga el GGUF con un token de Hugging Face de **solo lectura** leído del `.env`. El token se eliminó del VPS después de la descarga.
+1. El servicio `preparar` de Docker Compose (`scripts/preparar.py`) descarga el GGUF de Hugging Face si falta y verifica su tamaño y su SHA-256. Durante el desarrollo, cuando el repositorio de Hugging Face era privado, la descarga usó un token de **solo lectura**, que se eliminó del VPS después.
 2. El servicio `crear-modelos` de Docker Compose registra dos modelos con **la misma plantilla explícita** (`training/plantilla.py`, Modelfiles en `training/`):
    - `reto-infra-base`: `qwen3:1.7b` + plantilla;
    - `reto-infra-ajustado`: el GGUF del fine-tuning + plantilla.
@@ -275,7 +295,7 @@ Medido en el VPS de producción: AWS EC2 `c7i.xlarge` (4 vCPU Intel Xeon Platinu
 
 ## Levantar con Docker Compose
 
-Requisitos en el host: Docker con Compose, el archivo `.env` (ver `.env.example`), el índice en `chroma_data/` y la caché del modelo de embeddings en `models/` (si falta, se descarga en el primer arranque).
+Requisitos en el host: Docker con Compose y el archivo `.env` (ver `.env.example`). El índice (`chroma_data/`) viene en el repositorio; el GGUF y el modelo de embeddings se descargan en el primer arranque. Pasos completos en [Despliegue rápido](#despliegue-rápido-evaluación).
 
 ```powershell
 docker compose up -d --build
@@ -286,11 +306,12 @@ docker compose logs -f bot
 |---|---|---|
 | `ollama` | `ollama/ollama:0.40.19` | Sirve el modelo generador. No publica puertos: solo es accesible dentro de la red de Docker. Mantiene el modelo cargado 24 h (`OLLAMA_KEEP_ALIVE`) |
 | `descargar-modelo` | `ollama/ollama:0.40.19` | Servicio de un solo uso: descarga `qwen3:1.7b` (modelo base) si aún no está en el volumen y termina |
-| `crear-modelos` | `ollama/ollama:0.40.19` | Servicio de un solo uso: registra `reto-infra-base` y `reto-infra-ajustado` con los Modelfiles de `training/`. Requiere el GGUF en `models/gguf/` (`sh scripts/descargar_modelo.sh`) |
+| `preparar` | `python:3.13-slim` | Servicio de un solo uso: descarga y verifica el GGUF del modelo ajustado en `models/gguf/` si falta, y da `models/`, `trazas/` y `chroma_data/` al uid 1000 |
+| `crear-modelos` | `ollama/ollama:0.40.19` | Servicio de un solo uso: registra `reto-infra-base` y `reto-infra-ajustado` con los Modelfiles de `training/` |
 | `bot` | `reto-infra-agent` (este Dockerfile, ~1,07 GB) | Agente, RAG, herramienta y bot de Telegram. Arranca cuando los dos modelos ya están registrados |
 
 - Los datos pesados no van en la imagen: `chroma_data/`, `models/` y `trazas/` se montan como volúmenes, y los modelos de Ollama viven en el volumen `ollama_modelos`.
-- El contenedor del bot corre con un usuario sin privilegios (uid 1000). En Linux, esas carpetas del host deben poder escribirse con ese uid (`sudo chown -R 1000:1000 chroma_data models trazas`).
+- El contenedor del bot corre con un usuario sin privilegios (uid 1000). El servicio `preparar` le da esas carpetas del host, así que no hace falta `chown` a mano.
 - Medido en el equipo de desarrollo con `qwen3:1.7b`: RAM del bot ~1,24 GB y de Ollama ~2,2 GB, unos 3,5 GB en total. La primera petición tarda unos 20 s más porque carga el modelo en memoria.
 
 ## Lógica de decisión
