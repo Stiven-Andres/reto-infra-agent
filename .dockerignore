@@ -1,0 +1,17 @@
+# Lo que no debe entrar en la imagen (secretos, entornos locales y datos montados como volumen)
+.env
+.git/
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+chroma_data/
+models/
+corpus/curso/
+corpus/publico/
+trazas/
+eval/
+tests/
+data/
+*.gguf

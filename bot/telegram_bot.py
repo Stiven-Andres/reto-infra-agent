@@ -78,6 +78,11 @@ async def _mantener_typing(contexto: ContextTypes.DEFAULT_TYPE, chat_id: int, li
             pass
 
 
+async def error(update: object, contexto: ContextTypes.DEFAULT_TYPE) -> None:
+    """Registra cualquier excepción no controlada sin detener el bot."""
+    log.error("Error procesando una actualización de Telegram", exc_info=contexto.error)
+
+
 async def inicio(update: Update, contexto: ContextTypes.DEFAULT_TYPE) -> None:
     await update.message.reply_text(BIENVENIDA)
 
@@ -118,7 +123,10 @@ def main() -> None:
     app.bot_data["agente"] = Agente(Recuperador(), GeneradorOllama())
     app.bot_data["permitidos"] = _chats_permitidos()
     app.add_handler(CommandHandler(["start", "ayuda"], inicio))
-    app.add_handler(MessageHandler(filters.TEXT & ~filters.COMMAND, mensaje))
+    # Solo mensajes nuevos: Telegram también envía las ediciones de mensajes, que no traen
+    # update.message (error observado al editar un mensaje). Las ediciones se ignoran.
+    app.add_handler(MessageHandler(filters.UpdateType.MESSAGE & filters.TEXT & ~filters.COMMAND, mensaje))
+    app.add_error_handler(error)
     log.info("Bot iniciado con long polling. Ctrl+C para detener.")
     app.run_polling(allowed_updates=Update.ALL_TYPES)
 
