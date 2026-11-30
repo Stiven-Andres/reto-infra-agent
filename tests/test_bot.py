@@ -1,6 +1,15 @@
 """Tests de las funciones auxiliares del bot (sin conectarse a Telegram)."""
 
-from bot.telegram_bot import MAX_MENSAJE, _id_conversacion, _partir, a_html
+from bot.telegram_bot import MAX_MENSAJE, _id_conversacion, _id_conversacion_actual, _partir, a_html
+
+
+def test_id_conversacion_actual_estable_y_reiniciable():
+    datos = {}
+    a = _id_conversacion_actual(123, datos)
+    assert a == _id_conversacion_actual(123, datos) and a.startswith(_id_conversacion(123) + "-")
+    datos.pop("inicio_conversacion")             # lo que hace /nueva
+    datos["inicio_conversacion"] = "otra-marca"
+    assert _id_conversacion_actual(123, datos) != a
 
 
 def test_negrita_a_html_y_escape():

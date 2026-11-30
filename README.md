@@ -165,6 +165,23 @@ pregunta ─► clasificar() ─┬─ tool ───► calculadora SLA ──�
 - Prueba desde la terminal: `python -m agente.cli "¿Qué es el teorema CAP?"`.
 - Bot de Telegram en local (requiere `TELEGRAM_BOT_TOKEN` en `.env` y Ollama corriendo): `python -m bot.telegram_bot`.
 
+## Trazas de conversaciones
+
+- Archivos: `trazas/trazas.jsonl` (pruebas en Telegram con el bot en el equipo de desarrollo) y `trazas/trazas_vps.jsonl` (copia de las trazas del VPS).
+- Documento entregable: [`trazas/conversaciones.md`](trazas/conversaciones.md), generado con `python scripts/consolidar_trazas.py`. Hay **26 mensajes agrupados en 21 conversaciones**: 9 del equipo de desarrollo y 12 del VPS, que incluyen 10 con el modelo ajustado.
+- Regla de agrupación (en el script, reproducible): cada pregunta inicia una conversación, salvo los seguimientos. Cuenta como seguimiento un mensaje con la regla `tool.seguimiento`, o un mensaje corto que empieza con "Y…", enviado a menos de 2 minutos de la respuesta anterior en el mismo chat. Desde la incorporación de `/nueva`, el identificador de conversación de la traza cambia con ese comando.
+- Modelo que respondió: desde 2026-11-30 21:55 UTC lo registra la traza (campo `modelo`). En las trazas anteriores se deduce de la hora del despliegue del modelo ajustado (2026-11-30 19:34 UTC).
+- Cobertura: las tres rutas (`rag`, `tool`, `direct`), la corrección por umbral a `fuera_de_alcance`, las cinco operaciones de la calculadora, el seguimiento con memoria y los dos pares de decisión incorrecta y su corrección (sección siguiente).
+
+**Seguimiento con memoria en el VPS (conversación 21):**
+
+| Mensaje | Decisión | Resultado de la herramienta | Respuesta del modelo ajustado |
+|---|---|---|---|
+| "Cuantos minutos al mes permite un SLA S 99,5?" (traza `78a157f88b56`) | `tool.downtime_permitido`, `sla = 99.5` | 219 min/mes, 2.628 min/año | "2628 minutos al año o 3,65 h al mes": cifras correctas, pero no dio los minutos al mes que se pidieron |
+| "Y uno de 99,9?" (traza `701b07bc4a2e`) | `tool.seguimiento`, `sla = 99.9` | 43,8 min/mes, 525,6 min/año | "0,73 h [al mes] y 8,76 h al año": cifras correctas, con una redacción confusa ("0,1 % en el mes") |
+
+La decisión del agente fue correcta en los dos mensajes. Los fallos son de redacción del modelo ajustado: no siempre responde en la unidad pedida. Esto coincide con los errores de formato que se vieron en la comparación.
+
 ## Decisión incorrecta y su corrección
 
 Observada en la primera prueba en Telegram (modelo base `qwen3:1.7b`). Trazas en `trazas/trazas.jsonl`.

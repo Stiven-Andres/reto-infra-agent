@@ -91,6 +91,7 @@ class Agente:
             "id": uuid.uuid4().hex[:12],
             "fecha_utc": datetime.now(timezone.utc).isoformat(timespec="seconds"),
             "conversacion": conversacion,
+            "modelo": getattr(self.generar, "modelo", "plantilla"),  # qué modelo generó la respuesta
             "pregunta": pregunta,
             "latencia_ms": {},
         }

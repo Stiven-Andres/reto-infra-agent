@@ -20,6 +20,7 @@ import html
 import logging
 import os
 import re
+from datetime import datetime, timezone
 
 from dotenv import load_dotenv
 from telegram import Update
@@ -45,7 +46,8 @@ BIENVENIDA = (
     "• Calculo disponibilidad y SLA: componentes en serie o en paralelo, caída permitida, MTTF/MTTR y cumplimiento.\n\n"
     "Ejemplos:\n"
     "– ¿Qué diferencia hay entre RBAC y ABAC?\n"
-    "– ¿Cuántos minutos al mes permite un SLA de 99,95 %?"
+    "– ¿Cuántos minutos al mes permite un SLA de 99,95 %?\n\n"
+    "Usa /nueva para empezar una conversación nueva."
 )
 
 
@@ -57,6 +59,13 @@ def _chats_permitidos() -> set[int] | None:
 def _id_conversacion(chat_id: int) -> str:
     """Seudónimo del chat para las trazas: no se guarda el identificador real de Telegram."""
     return "tg-" + hashlib.sha256(str(chat_id).encode()).hexdigest()[:10]
+
+
+def _id_conversacion_actual(chat_id: int, datos_chat: dict) -> str:
+    """Seudónimo del chat + marca de inicio de la conversación actual (cambia con /nueva)."""
+    if "inicio_conversacion" not in datos_chat:
+        datos_chat["inicio_conversacion"] = datetime.now(timezone.utc).strftime("%Y%m%d-%H%M%S")
+    return f"{_id_conversacion(chat_id)}-{datos_chat['inicio_conversacion']}"
 
 
 def a_html(texto: str) -> str:
@@ -87,6 +96,16 @@ async def inicio(update: Update, contexto: ContextTypes.DEFAULT_TYPE) -> None:
     await update.message.reply_text(BIENVENIDA)
 
 
+async def nueva(update: Update, contexto: ContextTypes.DEFAULT_TYPE) -> None:
+    """/nueva: empieza una conversación nueva (nuevo identificador en las trazas, sin memoria previa)."""
+    agente: Agente = contexto.bot_data["agente"]
+    anterior = _id_conversacion_actual(update.effective_chat.id, contexto.chat_data)
+    agente.ultima_operacion.pop(anterior, None)
+    contexto.chat_data.pop("inicio_conversacion", None)
+    _id_conversacion_actual(update.effective_chat.id, contexto.chat_data)
+    await update.message.reply_text("Listo, empezamos una conversación nueva.")
+
+
 async def mensaje(update: Update, contexto: ContextTypes.DEFAULT_TYPE) -> None:
     chat_id = update.effective_chat.id
     permitidos = contexto.bot_data["permitidos"]
@@ -100,7 +119,8 @@ async def mensaje(update: Update, contexto: ContextTypes.DEFAULT_TYPE) -> None:
     typing = asyncio.create_task(_mantener_typing(contexto, chat_id, listo))
     try:
         # El agente es bloqueante (modelo en CPU): se ejecuta en un hilo para no congelar el bot.
-        respuesta = await asyncio.to_thread(agente.responder, pregunta, _id_conversacion(chat_id))
+        conversacion = _id_conversacion_actual(chat_id, contexto.chat_data)
+        respuesta = await asyncio.to_thread(agente.responder, pregunta, conversacion)
         texto = respuesta.texto
     except Exception:
         log.exception("Error respondiendo")
@@ -123,6 +143,7 @@ def main() -> None:
     app.bot_data["agente"] = Agente(Recuperador(), GeneradorOllama())
     app.bot_data["permitidos"] = _chats_permitidos()
     app.add_handler(CommandHandler(["start", "ayuda"], inicio))
+    app.add_handler(CommandHandler("nueva", nueva))
     # Solo mensajes nuevos: Telegram también envía las ediciones de mensajes, que no traen
     # update.message (error observado al editar un mensaje). Las ediciones se ignoran.
     app.add_handler(MessageHandler(filters.UpdateType.MESSAGE & filters.TEXT & ~filters.COMMAND, mensaje))
