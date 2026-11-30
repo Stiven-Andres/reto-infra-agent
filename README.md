@@ -32,23 +32,20 @@ desplegado con Docker Compose en un VPS.
 | Fuera de alcance | Segundo filtro en el loop: si la similitud coseno del mejor fragmento es menor que 0,37, se responde que está fuera de la especialidad, sin citar | Las reglas no pueden enumerar todos los temas ajenos. Umbral calibrado con `eval/calibrar_umbral.py`: preguntas del dominio con similitud ≥ 0,442 y preguntas fuera de tema (lista propia, distinta del conjunto de comparación) ≤ 0,296; se usa el punto medio. La traza registra la corrección de `rag` a `fuera_de_alcance`. |
 | Generador inyectable | El loop recibe la función `generar(tipo, pregunta, contexto)` | En producción será el modelo servido por Ollama; en los tests es una plantilla determinista, así el loop se prueba sin cargar modelos. |
 | Varias llamadas a la herramienta | Una decisión puede traer una lista de cálculos: "¿cuántas horas permite 99,9 % y 99,8 %?" ejecuta la calculadora una vez por SLA | Corrección de una decisión incorrecta observada en Telegram (ver [Decisión incorrecta y su corrección](#decisión-incorrecta-y-su-corrección)). |
-| Porcentajes sin "%" | Un decimal sin signo ("99,8") cuenta como porcentaje solo si la pregunta ya trae uno con "%" | Corrige el mismo caso sin confundir enteros sueltos ("3 réplicas") con porcentajes. |
+| Porcentajes sin "%" | Un decimal sin signo ("99,8") cuenta como porcentaje si la pregunta ya trae uno con "%" o si habla de SLA o disponibilidad | Corrige los dos casos observados sin confundir enteros sueltos ("3 réplicas") con porcentajes. |
 | Memoria de conversación | Mínima: se recuerda solo la última operación de cálculo de cada chat, en RAM. Si llega un mensaje corto (≤ 8 palabras) con números y las reglas lo mandan a RAG, se repite esa operación (regla `tool.seguimiento`). Hoy aplica a la caída permitida | Las preguntas de seguimiento ("Y uno de 99,7?") se perdían porque cada mensaje se procesaba solo. Un alcance acotado es fácil de explicar y de probar. Se pierde al reiniciar el bot y no guarda el texto de los mensajes. **Limitación declarada:** no aplica a preguntas de contenido. "¿Y cuál es la diferencia entre ambos?" después de preguntar por RBAC y ABAC se trata sola, cae bajo el umbral de relevancia y se responde como fuera de alcance (traza `6b9cc671d4ec`). Las preguntas de contenido deben escribirse completas; la misma pregunta escrita completa recupera la fuente correcta (traza `8af0e2e4c58d`). Se evaluó reformular con la pregunta anterior y se decidió no hacerlo. |
 | Canal | Telegram con python-telegram-bot y long polling; "escribiendo…" reenviado cada 4 s; el agente corre en un hilo aparte | Long polling no necesita dominio, IP pública ni HTTPS. Telegram muestra "escribiendo…" solo unos 5 s por envío, y en CPU la respuesta puede tardar decenas de segundos. |
 | Mensajes editados | El bot solo procesa mensajes nuevos; las ediciones se ignoran. Hay un manejador de errores que registra las excepciones sin detener el bot | Al editar un mensaje, Telegram envía una actualización sin `update.message` y el bot registraba un `AttributeError`. |
 | Privacidad en las trazas | El chat se registra como seudónimo (`tg-` + SHA-256 truncado), no con el ID de Telegram; no se registran las peticiones HTTP del cliente | Las trazas son un entregable. Además, la URL de la API de Telegram incluye el token del bot. |
 | Contenerización | Docker Compose con tres servicios (`ollama`, `descargar-modelo`, `bot`), versión de Ollama fija, datos montados como volúmenes y usuario sin privilegios | Se prueba igual en el equipo de desarrollo y en el VPS. La versión fija es la misma con la que se midió la latencia. La imagen del bot pesa ~1 GB porque no incluye índices ni modelos, así que se pueden actualizar sin reconstruirla. |
-| Familia del modelo generador | **Qwen3** (1.7B o 4B; el tamaño final se decide con la latencia medida en el VPS) | Es de solo texto, tiene soporte de fine-tuning en Unsloth y está en la biblioteca de Ollama. Se descartó **Qwen3.5** (2B/4B), aunque es más nuevo: es multimodal, la documentación de Unsloth advierte que sus GGUF no funcionan en Ollama por los archivos de visión separados y no recomienda QLoRA, y Hugging Face lista el 4B con "5B params", lo que podría salirse del rango 1B–4B del enunciado. |
+| Tamaño del modelo generador | **`qwen3:1.7b`** (Qwen3-1.7B) para el fine-tuning y para producción | Medido en el VPS (`eval/results/latencia_vps_modelos_base.md`): 22,2 s de promedio frente a 54,4 s del 4B Instruct (RAG de 25–33 s frente a 73–94 s), y 1,9 GB de RAM frente a 3,6 GB. El 4B formatea mejor sin entrenar, pero el formato es justo lo que corrige el fine-tuning, y el enunciado indica que usar un modelo menor no penaliza. |
+| VPS | AWS EC2 `c7i.xlarge` (4 vCPU, 8 GiB, CPU no burstable), Ubuntu 24.04 LTS, 64 GB gp3, us-east-1. VPC propia con una sola subred pública, sin NAT gateway; el grupo de seguridad solo admite SSH desde la IP del autor | Cumple el mínimo del enunciado (4 vCPU, 8 GB). Se usó el crédito de cuenta nueva de AWS: el plan gratuito solo permite instancias de hasta 2 vCPU, por lo que fue necesario pasar al plan de pago (los créditos siguen aplicando). Sin NAT gateway para no pagar por hora un recurso innecesario. El bot no necesita puertos de entrada porque usa long polling. |
+| Familia del modelo generador | **Qwen3** | Es de solo texto, tiene soporte de fine-tuning en Unsloth y está en la biblioteca de Ollama. Se descartó **Qwen3.5** (2B/4B), aunque es más nuevo: es multimodal, la documentación de Unsloth advierte que sus GGUF no funcionan en Ollama por los archivos de visión separados y no recomienda QLoRA, y Hugging Face lista el 4B con "5B params", lo que podría salirse del rango 1B–4B del enunciado. |
 | Variante sin razonamiento | `qwen3:1.7b` con `think: false`, o `qwen3:4b-instruct` (Instruct-2507) | La etiqueta `qwen3:4b` apunta a la variante **Thinking-2507**, que razona siempre: escribió su razonamiento en inglés, agotó el límite de tokens y dejó respuestas cortadas. El 1.7B (Qwen3 original) sí permite desactivar el razonamiento. Para el 4B hay que usar la variante Instruct. |
 | Prompt de sistema | Congelado en `agente/prompt.py`; una regla de formato por tipo de consulta (rag, herramienta, directo, fuera_de_alcance) | Debe ser idéntico en producción, en el dataset de entrenamiento y en las dos versiones de la comparación. |
 | Parámetros de generación | Temperatura 0,2 · máximo 400 tokens de salida · contexto de 4096 | Importa el formato, no la creatividad; el tope de salida limita la latencia en CPU; el contexto alcanza para el prompt, 4 fragmentos y la pregunta. |
 | Servidor de inferencia | Ollama en Docker (imagen oficial `ollama/ollama`, 8,55 GB porque incluye librerías de GPU) | Es igual a como correrá en producción con Docker Compose. Hay que tener en cuenta el tamaño de la imagen en el disco del VPS. |
 | Fuente para IaC | Documentación oficial de Terraform en lugar de la presentación externa de IaC | La presentación contiene datos desactualizados (licencia MPL 2.0, archivo `terraform.state`). El RAG respondería con ellos como si fueran ciertos. |
-
-## Configuración de secretos
-
-1. Copia `.env.example` como `.env`.
-2. Llena los valores. El archivo `.env` está excluido del control de versiones.
 
 ## Levantar con Docker Compose
 
@@ -68,17 +65,6 @@ docker compose logs -f bot
 - Los datos pesados no van en la imagen: `chroma_data/`, `models/` y `trazas/` se montan como volúmenes, y los modelos de Ollama viven en el volumen `ollama_modelos`.
 - El contenedor del bot corre con un usuario sin privilegios (uid 1000). En Linux, esas carpetas del host deben poder escribirse con ese uid (`sudo chown -R 1000:1000 chroma_data models trazas`).
 - Medido en el equipo de desarrollo con `qwen3:1.7b`: RAM del bot ~1,24 GB y de Ollama ~2,2 GB, unos 3,5 GB en total. La primera petición tarda unos 20 s más porque carga el modelo en memoria.
-
-## Construir el corpus y el índice
-
-```powershell
-python -m venv .venv
-.\.venv\Scripts\python.exe -m pip install -r requirements.txt
-.\.venv\Scripts\python.exe scripts/download_corpus.py   # fuentes públicas -> corpus/publico/
-.\.venv\Scripts\python.exe -m ingesta.indexar           # extrae, fragmenta e indexa en chroma_data/
-```
-
-El material del curso (`corpus/curso/`) no se publica en el repositorio. Las diapositivas que son imagen (C3 y C6) se indexan desde sus transcripciones en `corpus/curso/transcripciones/`.
 
 ## Lógica de decisión
 
@@ -111,6 +97,16 @@ Observada en la primera prueba en Telegram (modelo base `qwen3:1.7b`). Trazas en
 
 **Corrección:** decimales sin "%" cuentan como porcentaje si la pregunta ya trae uno explícito, y la caída permitida hace una llamada por SLA. Quedó protegida por el test `test_regresion_dos_sla_uno_sin_signo_de_porcentaje`, escrito primero para reproducir el fallo.
 
+**Segundo caso, en el VPS:**
+
+| | Antes (traza `64e44fb05189`) | Después (traza `8d60428687f0`) |
+|---|---|---|
+| Pregunta | "Cuantos minutos al mes permite un SLA de 99,2?" | La misma |
+| Decisión | `rag`: el número no llevaba "%" y no había otro porcentaje explícito | `tool.downtime_permitido` con `sla = 99.2` |
+| Respuesta | El modelo inventó un cálculo y dio "~9,65 h/mes" | 350,4 min/mes (5,84 h), el valor correcto; el modelo base todavía copia el JSON de la herramienta en vez de redactar (problema de formato que debe corregir el fine-tuning) |
+
+**Corrección:** un decimal sin "%" también cuenta como porcentaje si la pregunta habla de SLA o disponibilidad. Test: `test_regresion_sla_sin_signo_de_porcentaje`.
+
 **Hallazgo relacionado:** "Y uno de 99,7?" después de un cálculo iba a fuera de alcance porque el agente no recordaba el mensaje anterior. Se agregó la memoria mínima descrita en las decisiones de diseño.
 
 ## Primera prueba con los modelos base (equipo de desarrollo)
@@ -137,7 +133,7 @@ Ollama en Docker con 16 CPU y ~7,6 GB de RAM asignados; cuantización Q4_K_M; mi
 .\.venv\Scripts\python.exe -m pytest tests/
 ```
 
-85 tests: 46 de la calculadora, 24 del clasificador, 11 del loop de decisión y 4 del bot. Los del clasificador usan preguntas propias, distintas de los conjuntos congelados. Los de la calculadora verifican los valores de las diapositivas del curso (tabla de "nueves" y SLA compuesto de C2), las tres preguntas de herramienta del conjunto de comparación, propiedades como "la serie nunca supera al componente más débil" y los casos límite de validación.
+86 tests: 46 de la calculadora, 25 del clasificador, 11 del loop de decisión y 4 del bot. Los del clasificador usan preguntas propias, distintas de los conjuntos congelados. Los de la calculadora verifican los valores de las diapositivas del curso (tabla de "nueves" y SLA compuesto de C2), las tres preguntas de herramienta del conjunto de comparación, propiedades como "la serie nunca supera al componente más débil" y los casos límite de validación.
 
 ## Resultados de recuperación
 
@@ -155,12 +151,3 @@ Ollama en Docker con 16 CPU y ~7,6 GB de RAM asignados; cuantización Q4_K_M; mi
 - Detalle por pregunta: `eval/results/recall_<perfil>_<modo>.md`. Reproducir con `python -m eval.recall_at_k --matriz`.
 - RAM y latencia medidas en el equipo de desarrollo con `python -m eval.recursos_recuperacion --perfil <perfil> --modo <modo>`. La RAM es el aumento de memoria del proceso al cargar el recuperador. En el VPS se volverán a medir.
 - **Limitación declarada:** la configuración de recuperación se eligió mirando estas mismas 18 preguntas, así que el recall reportado puede ser algo optimista respecto de preguntas nuevas.
-
-## Secciones pendientes
-
-- Requisitos y pasos para levantar el proyecto
-- Diagrama de arquitectura
-- Corpus y fuentes
-- Declaración de separación entre datos de entrenamiento y de evaluación
-- Función de cada modelo y justificación
-- Resultados: recall@k, comparación base vs ajustado, latencia

@@ -39,18 +39,20 @@ _DECIMAL_SUELTO = re.compile(r"(?<![\d.,])(\d+[.,]\d+)(?![\d.,])(?!\s*(?:%|por\s
 _HORAS = re.compile(_NUM + r"\s*(?:h\b|hrs?\b|horas?\b)")
 _MINUTOS = re.compile(_NUM + r"\s*(?:min\b|minutos?\b)")
 MAX_LLAMADAS = 5
+_KW_SLA = re.compile(r"\b(sla|slo|disponib\w*)\b")
 
 
 def _porcentajes(t: str) -> list[float]:
     """Porcentajes en el orden en que aparecen.
 
-    Además de los que llevan "%", acepta números decimales sin signo ("99,8") SOLO si la
-    pregunta ya trae al menos un porcentaje explícito: en "99,9 % y uno de 99,8" el segundo
-    también es un SLA, pero un entero suelto ("3 réplicas") nunca se toma como porcentaje.
-    (Corrección de una decisión incorrecta observada en Telegram el 2026-11-30.)
+    Además de los que llevan "%", acepta números decimales sin signo ("99,8") si:
+    - la pregunta ya trae al menos un porcentaje explícito ("99,9 % y uno de 99,8"), o
+    - la pregunta habla de SLA o disponibilidad ("un SLA de 99,2").
+    Un entero suelto ("3 réplicas") nunca se toma como porcentaje.
+    (Correcciones de decisiones incorrectas observadas el 2026-11-30 en Telegram y en el VPS.)
     """
     explicitos = [(m.start(), _numero(m.group(1))) for m in _PORCENTAJES.finditer(t)]
-    if not explicitos:
+    if not explicitos and not _KW_SLA.search(t):
         return []
     sueltos = [(m.start(), _numero(m.group(1))) for m in _DECIMAL_SUELTO.finditer(t)
                if 0 < _numero(m.group(1)) <= 100]

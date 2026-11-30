@@ -64,9 +64,18 @@ def test_regresion_dos_sla_uno_sin_signo_de_porcentaje():
     assert d.llamadas == [("downtime_permitido", {"sla": 99.9}), ("downtime_permitido", {"sla": 99.8})]
 
 
+def test_regresion_sla_sin_signo_de_porcentaje():
+    """Decisión incorrecta observada en el VPS (2026-11-30): "SLA de 99,2" sin "%" iba a RAG
+    y el modelo inventó el cálculo. Si la pregunta habla de SLA o disponibilidad, el decimal es un porcentaje."""
+    d = clasificar("Cuantos minutos al mes permite un SLA de 99,2?")
+    assert d.tipo == "tool" and d.llamadas == [("downtime_permitido", {"sla": 99.2})]
+
+
 def test_numero_sin_porcentaje_no_se_toma_si_no_hay_ninguno_con_signo():
-    # "99,8" solo se interpreta como porcentaje si la pregunta ya trae uno con "%"
+    # "99,8" se reconoce como porcentaje (habla de disponibilidad), pero no se pide la caída permitida -> rag
     assert clasificar("¿Qué significa tener 99,8 de disponibilidad?").tipo == "rag"
+    # sin "%" y sin hablar de SLA ni disponibilidad, un decimal no es porcentaje
+    assert clasificar("¿Cuántas horas de caída tiene un sistema con 2,5 servidores?").tipo == "rag"
 
 
 def test_numero_entero_suelto_no_es_porcentaje():
