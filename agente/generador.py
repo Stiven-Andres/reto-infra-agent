@@ -12,7 +12,15 @@ import urllib.request
 from agente.prompt import mensajes
 
 OLLAMA_URL = os.getenv("OLLAMA_BASE_URL", "http://localhost:11434")
-MODELO_GENERADOR = os.getenv("GENERATOR_MODEL", "qwen3:1.7b")
+MODELO_GENERADOR = os.getenv("GENERATOR_MODEL", "reto-infra-ajustado")
+
+# Modo de razonamiento de Qwen3: SIEMPRE desactivado (think=false).
+# Verificado con eval/verificar_plantilla.py: Ollama reconoce a Qwen3 como modelo con razonamiento
+# y, si no se envía think=false, ignora el bloque <think></think> vacío de la plantilla
+# (449 tokens de entrada en vez de 453) y el modelo se pone a razonar. Con think=false el texto
+# que arma Ollama es idéntico al del entrenamiento y la salida coincide con la versión raw.
+_THINK = os.getenv("OLLAMA_THINK", "false").strip().lower()
+THINK = {"true": True, "false": False}.get(_THINK)
 
 OPCIONES = {
     "temperature": 0.2,   # respuestas estables: importa el formato, no la creatividad
@@ -23,8 +31,9 @@ TIMEOUT_S = 300
 
 
 class GeneradorOllama:
-    def __init__(self, modelo: str = MODELO_GENERADOR, url: str = OLLAMA_URL, opciones: dict | None = None):
-        self.modelo, self.url = modelo, url.rstrip("/")
+    def __init__(self, modelo: str = MODELO_GENERADOR, url: str = OLLAMA_URL, opciones: dict | None = None,
+                 think: bool | None = THINK):
+        self.modelo, self.url, self.think = modelo, url.rstrip("/"), think
         self.opciones = {**OPCIONES, **(opciones or {})}
 
     def __call__(self, tipo: str, pregunta: str, contexto: str) -> str:
@@ -32,9 +41,10 @@ class GeneradorOllama:
             "model": self.modelo,
             "messages": mensajes(tipo, pregunta, contexto),
             "stream": False,
-            "think": False,  # sin modo de razonamiento: en CPU agrega muchos segundos
             "options": self.opciones,
         }
+        if self.think is not None:
+            cuerpo["think"] = self.think
         peticion = urllib.request.Request(
             f"{self.url}/api/chat",
             data=json.dumps(cuerpo).encode("utf-8"),

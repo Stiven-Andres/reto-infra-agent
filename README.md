@@ -69,6 +69,29 @@ Construcción: `python -m dataset.construir_entradas` → `python -m dataset.ens
 4. **Preguntas reemplazadas** durante la revisión: una superaba el umbral (Zero Trust según NIST, 0,863, frente a E17). Además, por reformular o responderse con el mismo contenido que una pregunta congelada, se reemplazaron 5 de RAG (frente a E02, E13, Q03 y Q05), las preguntas sobre capacidades del agente (frente a Q09), una de fuera de alcance (frente a Q10) y 2 de herramienta que repetían los números de Q06 y Q07.
 5. **Resultado final:** similitud máxima de 0,810, entre una pregunta de herramienta y Q07. Comparten la operación (caída permitida) pero no los valores, y el conjunto de comparación mide el formato de la respuesta, no el resultado numérico.
 
+## Fine-tuning y despliegue del modelo ajustado
+
+| | |
+|---|---|
+| Modelo base | Qwen3-1.7B (Apache 2.0), cargado como `unsloth/Qwen3-1.7B` |
+| Método | QLoRA: modelo base en 4 bits, LoRA con r = 16 y alpha = 16 sobre q/k/v/o/gate/up/down; 17,4 M de 1.738 M parámetros entrenables (1,0 %) |
+| Entrenamiento | Google Colab, GPU Tesla T4. 144 ejemplos de entrenamiento y 16 de validación (90/10 estratificado por tipo). 3 épocas, 54 pasos, lr 2e-4, lote efectivo 8, adamw_8bit, sin packing. **4,7 min** |
+| Pérdida | Entrenamiento 1,571 → **0,456**; validación 1,192 → **0,597**, siempre decreciente (sin sobreajuste) |
+| Enmascaramiento | La pérdida solo se calcula sobre la respuesta del asistente, verificado en el notebook antes de entrenar |
+| Integridad | SHA-256 del dataset en Colab = el de `data/dataset/train.jsonl` (`8c46b0f3…a9ad6463`). GGUF `qwen3-1.7b-reto-infra.Q4_K_M.gguf`: 1.107.409.312 bytes, SHA-256 `64781ad0…407138d3` (idéntico en Colab, Hugging Face y el VPS) |
+| Evidencia | `training/finetune_qwen3_colab.ipynb` (generado por `training/construir_notebook.py`), `training/evidencia/` (curva de pérdida, historial, configuración, prueba rápida) |
+| Artefactos | Repositorio **privado** de Hugging Face `StivenPaloma/qwen3-1.7b-reto-infra-gguf` (GGUF, adaptador LoRA, evidencia) |
+
+**Despliegue en el VPS:**
+1. `sh scripts/descargar_modelo.sh` descarga el GGUF con un token de Hugging Face de **solo lectura** leído del `.env`. El token se eliminó del VPS después de la descarga.
+2. El servicio `crear-modelos` de Docker Compose registra dos modelos con **la misma plantilla explícita** (`training/plantilla.py`, Modelfiles en `training/`):
+   - `reto-infra-base`: `qwen3:1.7b` + plantilla;
+   - `reto-infra-ajustado`: el GGUF del fine-tuning + plantilla.
+   Así, en la comparación solo cambian los pesos. Los dos son Q4_K_M.
+3. `GENERATOR_MODEL=reto-infra-ajustado` en el `.env` del VPS.
+
+**Verificación de la plantilla** (`python -m eval.verificar_plantilla reto-infra-base reto-infra-ajustado`): se compara la salida de `/api/chat` (plantilla del Modelfile) con la de `/api/generate` en modo raw con el texto armado exactamente como en el entrenamiento, con temperatura 0. Las salidas coinciden en los dos modelos y el texto mide lo mismo (453 tokens). **Hallazgo:** si no se envía `think: false`, Ollama reconoce a Qwen3 como modelo con razonamiento e ignora el bloque `<think></think>` vacío de la plantilla (449 tokens en lugar de 453), y el modelo se pone a razonar en inglés. Por eso el generador envía siempre `think: false`.
+
 ## Levantar con Docker Compose
 
 Requisitos en el host: Docker con Compose, el archivo `.env` (ver `.env.example`), el índice en `chroma_data/` y la caché del modelo de embeddings en `models/` (si falta, se descarga en el primer arranque).

@@ -1,0 +1,46 @@
+{
+  "modelo_base": "unsloth/Qwen3-1.7B",
+  "metodo": "QLoRA (modelo base en 4 bits)",
+  "max_seq_length": 3072,
+  "lora": {
+    "r": 16,
+    "lora_alpha": 16,
+    "lora_dropout": 0.0,
+    "target_modules": [
+      "q_proj",
+      "k_proj",
+      "v_proj",
+      "o_proj",
+      "gate_proj",
+      "up_proj",
+      "down_proj"
+    ]
+  },
+  "entrenamiento": {
+    "per_device_train_batch_size": 2,
+    "gradient_accumulation_steps": 4,
+    "num_train_epochs": 3,
+    "learning_rate": 0.0002,
+    "warmup_steps": 5,
+    "lr_scheduler_type": "linear",
+    "weight_decay": 0.01
+  },
+  "optimizador": "adamw_8bit",
+  "semilla": 3407,
+  "ejemplos_entrenamiento": 144,
+  "ejemplos_validacion": 16,
+  "sha256_dataset": "8c46b0f3841fdccb99a161ed4510a8ecde497e2b7f93462590a27090a9ad6463",
+  "gpu": "Tesla T4",
+  "duracion_min": 4.7,
+  "versiones": {
+    "unsloth": "2026.11.13",
+    "torch": "2.14.1+cu130",
+    "transformers": "5.17.0",
+    "trl": "1.15.0",
+    "peft": "0.21.2",
+    "datasets": "4.8.5"
+  },
+  "loss_final_entrenamiento": 0.4564858078956604,
+  "loss_final_validacion": 0.5965406894683838,
+  "plantilla": "training/plantilla.py (Qwen3 sin razonamiento, <think></think> vacío)"
+}

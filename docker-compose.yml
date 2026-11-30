@@ -23,15 +23,32 @@ services:
       timeout: 5s
       retries: 12
 
-  # Servicio de un solo uso: descarga el modelo generador si aún no está en el volumen.
+  # Servicio de un solo uso: descarga el modelo base de la biblioteca de Ollama si aún no está.
   descargar-modelo:
     image: ollama/ollama:0.40.19
     environment:
       - OLLAMA_HOST=http://ollama:11434
-    entrypoint: ["ollama", "pull", "${GENERATOR_MODEL:-qwen3:1.7b}"]
+    entrypoint: ["ollama", "pull", "qwen3:1.7b"]
     depends_on:
       ollama:
         condition: service_healthy
+    restart: "no"
+
+  # Servicio de un solo uso: registra en Ollama los dos modelos con la plantilla explícita
+  # (training/plantilla.py), para que en la comparación solo cambien los pesos:
+  #   reto-infra-base      -> qwen3:1.7b (modelo base) + plantilla
+  #   reto-infra-ajustado  -> GGUF del fine-tuning (models/gguf/) + la misma plantilla
+  crear-modelos:
+    image: ollama/ollama:0.40.19
+    environment:
+      - OLLAMA_HOST=http://ollama:11434
+    volumes:
+      - ./training:/modelfiles:ro
+      - ./models/gguf:/gguf:ro
+    entrypoint: ["sh", "-c", "ollama create reto-infra-base -f /modelfiles/Modelfile.base && ollama create reto-infra-ajustado -f /modelfiles/Modelfile.ajustado"]
+    depends_on:
+      descargar-modelo:
+        condition: service_completed_successfully
     restart: "no"
 
   bot:
@@ -49,7 +66,7 @@ services:
       - ./models:/app/models                  # caché del modelo de embeddings
       - ./trazas:/app/trazas                  # trazas JSONL del entregable
     depends_on:
-      descargar-modelo:
+      crear-modelos:
         condition: service_completed_successfully
 
 volumes:

@@ -1,0 +1,20 @@
+[
+  {
+    "id": "rag-024",
+    "tipo": "rag",
+    "respuesta_modelo": "La escalabilidad describe el comportamiento cuando la carga crece, no lo rápido que responde hoy [1]. Un sistema puede ser rápido con poca carga y no ser escalable [1].\n\nEscalar automáticamente según la demanda real es elasticidad: el sistema MISMO decide cuándo agregar o quitar recursos, sin intervención humana [3].\n\nFuentes:\n[1] Disponibilidad, balanceo de carga, observabilidad, FinOps, diapositiva 3\n[3] Disponibilidad, balanceo de carga, observabilidad, FinOps, diapositiva 5",
+    "respuesta_ideal": "La escalabilidad es la capacidad estructural de un sistema para mantener su nivel de rendimiento cuando la carga de trabajo crece [1]. El rendimiento, en cambio, describe lo rápido que responde hoy [1].\n\nNo son lo mismo: un sistema puede ser rápido con poca carga y aun así no ser escalable, porque la escalabilidad se refiere al comportamiento cuando la carga crece [1].\n\nFuentes:\n[1] Disponibilidad, balanceo de carga, observabilidad, FinOps, diapositiva 3"
+  },
+  {
+    "id": "herramienta-009",
+    "tipo": "tool",
+    "respuesta_modelo": "Con dos componentes en paralelo, cada uno con una disponibilidad de 99,9 %, la disponibilidad combinada es de **99,9999 %**.\n\nSe calcula como A = 1 − (1 − 0,999) × (1 − 0,999) = 0,999999.",
+    "respuesta_ideal": "Con redundancia en paralelo, la disponibilidad es de **99,9999 %**.\n\nComo basta con que un componente funcione, A = 1 − (1 − 0,999) × (1 − 0,999) = 0,999999, suponiendo fallos independientes.\n\nEso equivale a una caída esperada de 0,53 min al año."
+  },
+  {
+    "id": "sin_respuesta-015",
+    "tipo": "sin_respuesta",
+    "respuesta_modelo": "No encontré esa información en el material disponible.",
+    "respuesta_ideal": "No encontré esa información en el material disponible."
+  }
+]
