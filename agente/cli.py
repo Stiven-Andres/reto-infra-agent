@@ -31,7 +31,7 @@ def main() -> None:
         print(f"\n### {pregunta}")
         print(f"clasificación: {t['clasificacion']['tipo']} ({t['clasificacion']['regla']}) -> final: {t['tipo_final']}")
         if "herramienta" in t:
-            print("herramienta:", json.dumps({k: t["herramienta"][k] for k in ("operacion", "argumentos")}, ensure_ascii=False))
+            print("herramienta:", json.dumps([{k: c[k] for k in ("operacion", "argumentos")} for c in t["herramienta"]], ensure_ascii=False))
         if "recuperacion" in t:
             print("recuperados:", ", ".join(f"{x['doc_id']} {x['ubicacion']} ({x['similitud']})" for x in t["recuperacion"]))
         if "correccion" in t:

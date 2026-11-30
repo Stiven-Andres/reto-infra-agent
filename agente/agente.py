@@ -29,7 +29,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 from typing import Callable, Protocol
 
-from agente.clasificador import clasificar
+from agente.clasificador import clasificar, clasificar_seguimiento
 from herramientas.sla import ejecutar
 from ingesta.config import K_RECUPERACION, RAIZ, UMBRAL_RELEVANCIA
 
@@ -61,13 +61,17 @@ def contexto_rag(resultados: list) -> str:
     return "\n\n".join(bloques)
 
 
-def contexto_herramienta(operacion: str, argumentos: dict, resultado: dict) -> str:
-    return (
-        f"Herramienta: calculadora de disponibilidad y SLA\n"
-        f"Operación: {operacion}\n"
-        f"Argumentos: {json.dumps(argumentos, ensure_ascii=False)}\n"
-        f"Resultado: {json.dumps(resultado, ensure_ascii=False)}"
-    )
+def contexto_herramienta(llamadas: list[dict]) -> str:
+    """Una o varias ejecuciones de la calculadora, cada una con su operación, argumentos y resultado."""
+    bloques = ["Herramienta: calculadora de disponibilidad y SLA"]
+    for i, c in enumerate(llamadas, start=1):
+        encabezado = f"Cálculo {i} de {len(llamadas)}\n" if len(llamadas) > 1 else ""
+        bloques.append(
+            f"{encabezado}Operación: {c['operacion']}\n"
+            f"Argumentos: {json.dumps(c['argumentos'], ensure_ascii=False)}\n"
+            f"Resultado: {json.dumps(c['resultado'], ensure_ascii=False)}"
+        )
+    return "\n\n".join(bloques)
 
 
 # ---------------------------------------------------------------- loop
@@ -77,6 +81,9 @@ class Agente:
         self.recuperador = recuperador
         self.generar = generar
         self.archivo_trazas = archivo_trazas
+        # Memoria mínima: la última operación de herramienta de cada conversación, solo en RAM
+        # (se pierde al reiniciar). Sirve para preguntas de seguimiento como "Y uno de 99,7?".
+        self.ultima_operacion: dict[str, str] = {}
 
     def responder(self, pregunta: str, conversacion: str = "local") -> Respuesta:
         inicio = time.perf_counter()
@@ -88,18 +95,25 @@ class Agente:
             "latencia_ms": {},
         }
 
-        # 1. Clasificar
+        # 1. Clasificar (si las reglas mandan a RAG, se revisa si es un seguimiento del último cálculo)
         decision = clasificar(pregunta)
+        if decision.tipo == "rag":
+            decision = clasificar_seguimiento(pregunta, self.ultima_operacion.get(conversacion)) or decision
+        if decision.tipo == "tool":
+            self.ultima_operacion[conversacion] = decision.operacion
+        else:
+            self.ultima_operacion.pop(conversacion, None)
         traza["clasificacion"] = {"tipo": decision.tipo, "regla": decision.regla,
-                                  "operacion": decision.operacion, "argumentos": decision.argumentos}
+                                  "llamadas": [{"operacion": o, "argumentos": a} for o, a in decision.llamadas]}
         tipo, contexto = decision.tipo, ""
 
         # 2. Actuar según el tipo
         t = time.perf_counter()
         if tipo == "tool":
-            resultado = ejecutar(decision.operacion, decision.argumentos)
-            traza["herramienta"] = {"operacion": decision.operacion, "argumentos": decision.argumentos, "resultado": resultado}
-            contexto = contexto_herramienta(decision.operacion, decision.argumentos, resultado)
+            # Una ejecución de la calculadora por cada llamada que extrajo el clasificador
+            llamadas = [{"operacion": o, "argumentos": a, "resultado": ejecutar(o, a)} for o, a in decision.llamadas]
+            traza["herramienta"] = llamadas
+            contexto = contexto_herramienta(llamadas)
             traza["latencia_ms"]["herramienta"] = _ms(t)
 
         elif tipo == "rag":

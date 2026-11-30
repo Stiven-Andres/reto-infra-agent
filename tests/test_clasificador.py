@@ -56,6 +56,25 @@ def test_rag(pregunta):
     assert clasificar(pregunta).tipo == "rag"
 
 
+def test_regresion_dos_sla_uno_sin_signo_de_porcentaje():
+    """Decisión incorrecta observada en Telegram (2026-11-30): solo se extraía 99,9 y el
+    modelo inventó el resultado de 99,8. Ahora se extraen ambos y se hace una llamada por SLA."""
+    d = clasificar("Cuantas horas al año permite un SLA de 99,9% y uno de 99,8?")
+    assert d.tipo == "tool" and d.regla == "tool.downtime_permitido"
+    assert d.llamadas == [("downtime_permitido", {"sla": 99.9}), ("downtime_permitido", {"sla": 99.8})]
+
+
+def test_numero_sin_porcentaje_no_se_toma_si_no_hay_ninguno_con_signo():
+    # "99,8" solo se interpreta como porcentaje si la pregunta ya trae uno con "%"
+    assert clasificar("¿Qué significa tener 99,8 de disponibilidad?").tipo == "rag"
+
+
+def test_numero_entero_suelto_no_es_porcentaje():
+    # "3 réplicas" no debe convertirse en un componente de 3 %
+    d = clasificar("Tengo 3 réplicas de 99 % cada una, ¿qué disponibilidad tengo?")
+    assert d.argumentos == {"componentes": [99.0, 99.0, 99.0]}
+
+
 def test_registra_la_regla():
     assert clasificar("¿Cuánto downtime permite 99,9 %?").regla == "tool.downtime_permitido"
     assert clasificar("¿Qué es Zero Trust?").regla == "rag.por_defecto"

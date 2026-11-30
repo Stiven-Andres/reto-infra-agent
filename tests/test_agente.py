@@ -36,8 +36,16 @@ def test_tool_no_consulta_el_corpus():
     a, rec = agente()
     r = a.responder("¿Cuántos minutos al mes permite un SLA de 99,9 %?")
     assert r.traza["tipo_final"] == "tool"
-    assert r.traza["herramienta"]["resultado"]["downtime_permitido"]["mes"]["minutos"] == 43.8
+    assert r.traza["herramienta"][0]["resultado"]["downtime_permitido"]["mes"]["minutos"] == 43.8
     assert rec.llamadas == 0
+
+
+def test_varias_llamadas_a_la_herramienta():
+    a, _ = agente()
+    r = a.responder("Cuantas horas al año permite un SLA de 99,9% y uno de 99,8?")
+    resultados = [c["resultado"]["downtime_permitido"]["anio"]["horas"] for c in r.traza["herramienta"]]
+    assert resultados == [8.76, 17.52]
+    assert "Cálculo 2 de 2" in r.texto  # ambos resultados llegan al generador
 
 
 def test_rag_incluye_la_cita_en_el_contexto():
@@ -65,7 +73,37 @@ def test_direct_no_usa_corpus_ni_herramienta():
 def test_error_de_herramienta_llega_al_generador():
     a, _ = agente()
     r = a.responder("¿Cuánta caída permite un SLA de 120 %?")
-    assert "error" in r.traza["herramienta"]["resultado"]
+    assert "error" in r.traza["herramienta"][0]["resultado"]
+
+
+def test_seguimiento_reutiliza_el_ultimo_calculo():
+    """Observado en Telegram: "Y uno de 99,7?" después de un cálculo de caída permitida."""
+    a, _ = agente()
+    a.responder("¿Cuántas horas al año permite un SLA de 99,9 %?", conversacion="c1")
+    for seguimiento in ("Y uno de 99,7?", "Y un SLA de 99,7?"):
+        r = a.responder(seguimiento, conversacion="c1")
+        assert r.traza["tipo_final"] == "tool"
+        assert r.traza["clasificacion"]["regla"] == "tool.seguimiento"
+        assert r.traza["herramienta"][0]["resultado"]["downtime_permitido"]["anio"]["horas"] == 26.28
+
+
+def test_seguimiento_no_cruza_conversaciones():
+    a, _ = agente()
+    a.responder("¿Cuántas horas al año permite un SLA de 99,9 %?", conversacion="c1")
+    assert a.responder("Y uno de 99,7?", conversacion="c2").traza["tipo_final"] != "tool"
+
+
+def test_seguimiento_requiere_un_calculo_previo():
+    a, _ = agente()
+    a.responder("¿Qué es el teorema CAP?", conversacion="c1")
+    assert a.responder("Y uno de 99,7?", conversacion="c1").traza["tipo_final"] != "tool"
+
+
+def test_seguimiento_no_aplica_a_mensajes_largos():
+    a, _ = agente()
+    a.responder("¿Cuántas horas al año permite un SLA de 99,9 %?", conversacion="c1")
+    r = a.responder("¿Por qué un sistema con 99,7 de disponibilidad necesita redundancia en varias zonas?", conversacion="c1")
+    assert r.traza["tipo_final"] != "tool"
 
 
 def test_traza_se_guarda_en_jsonl(tmp_path):

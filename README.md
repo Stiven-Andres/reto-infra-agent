@@ -31,6 +31,11 @@ desplegado con Docker Compose en un VPS.
 | Orden de las reglas | 1) TOOL, 2) DIRECT, 3) RAG por defecto | TOOL va primero para que "Hola, ¿cuánto downtime permite 99,9 %?" no se trate como saludo. Un saludo solo es DIRECT si no trae otra pregunta ("Hola, ¿qué es CAP?" va a RAG). La herramienta solo se usa si la pregunta trae números: "¿Qué es el SLA compuesto?" va a RAG. |
 | Fuera de alcance | Segundo filtro en el loop: si la similitud coseno del mejor fragmento es menor que 0,37, se responde que está fuera de la especialidad, sin citar | Las reglas no pueden enumerar todos los temas ajenos. Umbral calibrado con `eval/calibrar_umbral.py`: preguntas del dominio con similitud ≥ 0,442 y preguntas fuera de tema (lista propia, distinta del conjunto de comparación) ≤ 0,296; se usa el punto medio. La traza registra la corrección de `rag` a `fuera_de_alcance`. |
 | Generador inyectable | El loop recibe la función `generar(tipo, pregunta, contexto)` | En producción será el modelo servido por Ollama; en los tests es una plantilla determinista, así el loop se prueba sin cargar modelos. |
+| Varias llamadas a la herramienta | Una decisión puede traer una lista de cálculos: "¿cuántas horas permite 99,9 % y 99,8 %?" ejecuta la calculadora una vez por SLA | Corrección de una decisión incorrecta observada en Telegram (ver [Decisión incorrecta y su corrección](#decisión-incorrecta-y-su-corrección)). |
+| Porcentajes sin "%" | Un decimal sin signo ("99,8") cuenta como porcentaje solo si la pregunta ya trae uno con "%" | Corrige el mismo caso sin confundir enteros sueltos ("3 réplicas") con porcentajes. |
+| Memoria de conversación | Mínima: se recuerda solo la última operación de cálculo de cada chat, en RAM. Si llega un mensaje corto (≤ 8 palabras) con números y las reglas lo mandan a RAG, se repite esa operación (regla `tool.seguimiento`). Hoy aplica a la caída permitida | Las preguntas de seguimiento ("Y uno de 99,7?") se perdían porque cada mensaje se procesaba solo. Un alcance acotado es fácil de explicar y de probar. Se pierde al reiniciar el bot y no guarda el texto de los mensajes. |
+| Canal | Telegram con python-telegram-bot y long polling; "escribiendo…" reenviado cada 4 s; el agente corre en un hilo aparte | Long polling no necesita dominio, IP pública ni HTTPS. Telegram muestra "escribiendo…" solo unos 5 s por envío, y en CPU la respuesta puede tardar decenas de segundos. |
+| Privacidad en las trazas | El chat se registra como seudónimo (`tg-` + SHA-256 truncado), no con el ID de Telegram; no se registran las peticiones HTTP del cliente | Las trazas son un entregable. Además, la URL de la API de Telegram incluye el token del bot. |
 | Familia del modelo generador | **Qwen3** (1.7B o 4B; el tamaño final se decide con la latencia medida en el VPS) | Es de solo texto, tiene soporte de fine-tuning en Unsloth y está en la biblioteca de Ollama. Se descartó **Qwen3.5** (2B/4B), aunque es más nuevo: es multimodal, la documentación de Unsloth advierte que sus GGUF no funcionan en Ollama por los archivos de visión separados y no recomienda QLoRA, y Hugging Face lista el 4B con "5B params", lo que podría salirse del rango 1B–4B del enunciado. |
 | Variante sin razonamiento | `qwen3:1.7b` con `think: false`, o `qwen3:4b-instruct` (Instruct-2507) | La etiqueta `qwen3:4b` apunta a la variante **Thinking-2507**, que razona siempre: escribió su razonamiento en inglés, agotó el límite de tokens y dejó respuestas cortadas. El 1.7B (Qwen3 original) sí permite desactivar el razonamiento. Para el 4B hay que usar la variante Instruct. |
 | Prompt de sistema | Congelado en `agente/prompt.py`; una regla de formato por tipo de consulta (rag, herramienta, directo, fuera_de_alcance) | Debe ser idéntico en producción, en el dataset de entrenamiento y en las dos versiones de la comparación. |
@@ -68,6 +73,24 @@ pregunta ─► clasificar() ─┬─ tool ───► calculadora SLA ──�
 - Código: `agente/clasificador.py` (reglas) y `agente/agente.py` (loop).
 - Cada traza registra la pregunta, la clasificación y la regla que se disparó, la operación y los argumentos de la herramienta, los fragmentos recuperados con su similitud, la corrección por umbral si la hubo, la latencia por etapa y la respuesta.
 - Prueba desde la terminal: `python -m agente.cli "¿Qué es el teorema CAP?"`.
+- Bot de Telegram en local (requiere `TELEGRAM_BOT_TOKEN` en `.env` y Ollama corriendo): `python -m bot.telegram_bot`.
+
+## Decisión incorrecta y su corrección
+
+Observada en la primera prueba en Telegram (modelo base `qwen3:1.7b`). Trazas en `trazas/trazas.jsonl`.
+
+| | Antes (traza `4808110b6dc9`) | Después (traza `aad4405b4a72`) |
+|---|---|---|
+| Pregunta | "Cuantas horas al año permite un SLA de 99,9% y uno de 99,8?" | La misma |
+| Decisión | `tool.downtime_permitido` con **un** argumento: `sla = 99.9` | `tool.downtime_permitido` con **dos** llamadas: `99.9` y `99.8` |
+| Resultado de la herramienta | 8,76 h/año | 8,76 h/año y 17,52 h/año |
+| Respuesta | Inventó "8,76 horas también" para 99,8 % (lo correcto es 17,52 h) | Ambas cifras correctas |
+
+**Causa:** la regla solo reconocía porcentajes con "%" y la de caída permitida admitía un único SLA. Con "99,9 % y 99,8 %" (los dos con "%") la pregunta ni siquiera llegaba a la herramienta: iba a RAG y el modelo inventó "~8,9 h/año" (traza `29b07cfa1172`).
+
+**Corrección:** decimales sin "%" cuentan como porcentaje si la pregunta ya trae uno explícito, y la caída permitida hace una llamada por SLA. Quedó protegida por el test `test_regresion_dos_sla_uno_sin_signo_de_porcentaje`, escrito primero para reproducir el fallo.
+
+**Hallazgo relacionado:** "Y uno de 99,7?" después de un cálculo iba a fuera de alcance porque el agente no recordaba el mensaje anterior. Se agregó la memoria mínima descrita en las decisiones de diseño.
 
 ## Primera prueba con los modelos base (equipo de desarrollo)
 
@@ -93,7 +116,7 @@ Ollama en Docker con 16 CPU y ~7,6 GB de RAM asignados; cuantización Q4_K_M; mi
 .\.venv\Scripts\python.exe -m pytest tests/
 ```
 
-73 tests: 46 de la calculadora, 21 del clasificador y 6 del loop de decisión. Los del clasificador usan preguntas propias, distintas de los conjuntos congelados. Los de la calculadora verifican los valores de las diapositivas del curso (tabla de "nueves" y SLA compuesto de C2), las tres preguntas de herramienta del conjunto de comparación, propiedades como "la serie nunca supera al componente más débil" y los casos límite de validación.
+85 tests: 46 de la calculadora, 24 del clasificador, 11 del loop de decisión y 4 del bot. Los del clasificador usan preguntas propias, distintas de los conjuntos congelados. Los de la calculadora verifican los valores de las diapositivas del curso (tabla de "nueves" y SLA compuesto de C2), las tres preguntas de herramienta del conjunto de comparación, propiedades como "la serie nunca supera al componente más débil" y los casos límite de validación.
 
 ## Resultados de recuperación
 
