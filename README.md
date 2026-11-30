@@ -31,6 +31,11 @@ desplegado con Docker Compose en un VPS.
 | Orden de las reglas | 1) TOOL, 2) DIRECT, 3) RAG por defecto | TOOL va primero para que "Hola, ¿cuánto downtime permite 99,9 %?" no se trate como saludo. Un saludo solo es DIRECT si no trae otra pregunta ("Hola, ¿qué es CAP?" va a RAG). La herramienta solo se usa si la pregunta trae números: "¿Qué es el SLA compuesto?" va a RAG. |
 | Fuera de alcance | Segundo filtro en el loop: si la similitud coseno del mejor fragmento es menor que 0,37, se responde que está fuera de la especialidad, sin citar | Las reglas no pueden enumerar todos los temas ajenos. Umbral calibrado con `eval/calibrar_umbral.py`: preguntas del dominio con similitud ≥ 0,442 y preguntas fuera de tema (lista propia, distinta del conjunto de comparación) ≤ 0,296; se usa el punto medio. La traza registra la corrección de `rag` a `fuera_de_alcance`. |
 | Generador inyectable | El loop recibe la función `generar(tipo, pregunta, contexto)` | En producción será el modelo servido por Ollama; en los tests es una plantilla determinista, así el loop se prueba sin cargar modelos. |
+| Familia del modelo generador | **Qwen3** (1.7B o 4B; el tamaño final se decide con la latencia medida en el VPS) | Es de solo texto, tiene soporte de fine-tuning en Unsloth y está en la biblioteca de Ollama. Se descartó **Qwen3.5** (2B/4B), aunque es más nuevo: es multimodal, la documentación de Unsloth advierte que sus GGUF no funcionan en Ollama por los archivos de visión separados y no recomienda QLoRA, y Hugging Face lista el 4B con "5B params", lo que podría salirse del rango 1B–4B del enunciado. |
+| Variante sin razonamiento | `qwen3:1.7b` con `think: false`, o `qwen3:4b-instruct` (Instruct-2507) | La etiqueta `qwen3:4b` apunta a la variante **Thinking-2507**, que razona siempre: escribió su razonamiento en inglés, agotó el límite de tokens y dejó respuestas cortadas. El 1.7B (Qwen3 original) sí permite desactivar el razonamiento. Para el 4B hay que usar la variante Instruct. |
+| Prompt de sistema | Congelado en `agente/prompt.py`; una regla de formato por tipo de consulta (rag, herramienta, directo, fuera_de_alcance) | Debe ser idéntico en producción, en el dataset de entrenamiento y en las dos versiones de la comparación. |
+| Parámetros de generación | Temperatura 0,2 · máximo 400 tokens de salida · contexto de 4096 | Importa el formato, no la creatividad; el tope de salida limita la latencia en CPU; el contexto alcanza para el prompt, 4 fragmentos y la pregunta. |
+| Servidor de inferencia | Ollama en Docker (imagen oficial `ollama/ollama`, 8,55 GB porque incluye librerías de GPU) | Es igual a como correrá en producción con Docker Compose. Hay que tener en cuenta el tamaño de la imagen en el disco del VPS. |
 | Fuente para IaC | Documentación oficial de Terraform en lugar de la presentación externa de IaC | La presentación contiene datos desactualizados (licencia MPL 2.0, archivo `terraform.state`). El RAG respondería con ellos como si fueran ciertos. |
 
 ## Configuración de secretos
@@ -63,6 +68,23 @@ pregunta ─► clasificar() ─┬─ tool ───► calculadora SLA ──�
 - Código: `agente/clasificador.py` (reglas) y `agente/agente.py` (loop).
 - Cada traza registra la pregunta, la clasificación y la regla que se disparó, la operación y los argumentos de la herramienta, los fragmentos recuperados con su similitud, la corrección por umbral si la hubo, la latencia por etapa y la respuesta.
 - Prueba desde la terminal: `python -m agente.cli "¿Qué es el teorema CAP?"`.
+
+## Primera prueba con los modelos base (equipo de desarrollo)
+
+Ollama en Docker con 16 CPU y ~7,6 GB de RAM asignados; cuantización Q4_K_M; mismas 4 preguntas de prueba (no son del conjunto de comparación).
+
+| | qwen3:1.7b | qwen3:4b-instruct |
+|---|---|---|
+| Velocidad de escritura (decodificación) | 15,9 tokens/s | 7,7 tokens/s |
+| Pregunta RAG (primera ejecución, ~1.530 tokens de entrada) | 45 s | 104 s |
+| Pregunta de herramienta | 13 s | 31 s |
+| Saludo / fuera de alcance | 5–6 s | 6–10 s |
+| Cita en el texto ([1]) y "Fuentes" con título y ubicación | ✗ ("Fuentes: [1], [2]" sin título) | ✓ |
+| Respeta el formato de herramienta | ✗ (agrega "Fuentes", fórmula en LaTeX) | Parcial (agrega "Fuentes") |
+
+- Después de la primera petición, Ollama reutiliza en caché el prompt de sistema, que es común a todas las peticiones; lo que domina la latencia en CPU es la escritura de la respuesta.
+- Los fallos de formato del modelo base son justo lo que mide la comparación y lo que el fine-tuning debe corregir.
+- Estas cifras son del equipo de desarrollo. El informe de latencia oficial se hará en el VPS con las diez preguntas de comparación.
 
 ## Tests
 

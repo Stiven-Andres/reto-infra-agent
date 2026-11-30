@@ -1,8 +1,8 @@
 """Prueba el agente desde la terminal.
 
 Uso:
-    python -m agente.cli "¿Qué es el teorema CAP?" ["otra pregunta" ...] [--trazas ruta.jsonl]
-Mientras no esté el modelo generador (paso 9) usa la plantilla determinista.
+    python -m agente.cli "¿Qué es el teorema CAP?" ["otra pregunta" ...]
+        [--generador ollama|plantilla] [--modelo qwen3:1.7b] [--trazas ruta.jsonl]
 """
 
 import argparse
@@ -10,6 +10,7 @@ import json
 from pathlib import Path
 
 from agente.agente import Agente, generador_plantilla
+from agente.generador import MODELO_GENERADOR, GeneradorOllama
 from ingesta.config import RAIZ
 from rag.recuperador import Recuperador
 
@@ -17,10 +18,13 @@ from rag.recuperador import Recuperador
 def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("preguntas", nargs="+")
+    parser.add_argument("--generador", choices=["ollama", "plantilla"], default="ollama")
+    parser.add_argument("--modelo", default=MODELO_GENERADOR)
     parser.add_argument("--trazas", type=Path, default=RAIZ / "trazas" / "desarrollo.jsonl")
     args = parser.parse_args()
 
-    agente = Agente(Recuperador(), generador_plantilla, args.trazas)
+    generar = GeneradorOllama(args.modelo) if args.generador == "ollama" else generador_plantilla
+    agente = Agente(Recuperador(), generar, args.trazas)
     for pregunta in args.preguntas:
         r = agente.responder(pregunta, conversacion="cli")
         t = r.traza
@@ -33,6 +37,10 @@ def main() -> None:
         if "correccion" in t:
             print("corrección:", t["correccion"]["motivo"])
         print("latencia (ms):", t["latencia_ms"])
+        if getattr(generar, "ultima_metrica", None):
+            print("métricas del modelo:", generar.ultima_metrica)
+        print("--- respuesta ---")
+        print(r.texto)
 
 
 if __name__ == "__main__":
