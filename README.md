@@ -24,6 +24,9 @@ desplegado con Docker Compose en un VPS.
 | Unidad de cita y fragmentación | Diapositiva, página, sección de RFC o sección web; fragmentos de ~800 caracteres con 150 de solapamiento que no cruzan secciones | Cada fragmento conserva una única cita exacta. El solapamiento evita partir una idea entre dos fragmentos. |
 | Conjunto de evaluación | 18 preguntas (~70 % del material del curso, ~30 % de fuentes públicas), k = 4; 10 preguntas de comparación (5 RAG, 3 herramienta, 2 directas) distintas de las anteriores | Cada respuesta esperada se verifica automáticamente contra el texto del corpus (`eval/verificar_eval.py`). Ambos archivos se congelan con un commit antes de crear el dataset de entrenamiento, para evitar la fuga de datos. |
 | Convención de la herramienta | Año = 8760 h, mes = 730 h | Es la convención de las diapositivas del curso (99,9 % → ~8,7 h/año, ~43,8 min/mes). |
+| Operaciones de la herramienta | Serie, paralelo, downtime permitido, disponibilidad desde MTTF/MTTR y cumplimiento de SLA (`herramientas/sla.py`) | Cubren las fórmulas de la diapositiva C2 y las tres preguntas de herramienta del conjunto de comparación. Cada resultado incluye la fórmula aplicada, para que el modelo pueda explicar el cálculo. |
+| Formato de entrada de la herramienta | Disponibilidades siempre en porcentaje (0 < x ≤ 100) | Evita la ambigüedad entre "1" como 1 % o como 100 %. El clasificador extrae el número tal como lo escribe el usuario. |
+| Validación y errores | Se rechazan valores no numéricos, booleanos, NaN o infinitos, fuera de rango, listas vacías, más de 50 componentes, MTTF ≤ 0, MTTR < 0, caída negativa o mayor que el periodo y periodos desconocidos. `ejecutar()` nunca lanza una excepción: devuelve `{"error": ...}` con un mensaje en español | El agente puede mostrarle al usuario qué dato corregir en lugar de fallar. El cumplimiento se compara en minutos con una tolerancia mínima, porque en punto flotante 99,9/100 ≠ 0,999 y una caída justo en el límite daba "no cumple" (lo detectó un test). |
 | Fuente para IaC | Documentación oficial de Terraform en lugar de la presentación externa de IaC | La presentación contiene datos desactualizados (licencia MPL 2.0, archivo `terraform.state`). El RAG respondería con ellos como si fueran ciertos. |
 
 ## Configuración de secretos
@@ -41,6 +44,15 @@ python -m venv .venv
 ```
 
 El material del curso (`corpus/curso/`) no se publica en el repositorio. Las diapositivas que son imagen (C3 y C6) se indexan desde sus transcripciones en `corpus/curso/transcripciones/`.
+
+## Tests de la herramienta
+
+```powershell
+.\.venv\Scripts\python.exe -m pip install -r requirements-dev.txt
+.\.venv\Scripts\python.exe -m pytest tests/
+```
+
+46 tests. Verifican los valores de las diapositivas del curso (tabla de "nueves" y SLA compuesto de C2), las tres preguntas de herramienta del conjunto de comparación, propiedades como "la serie nunca supera al componente más débil" y los casos límite de validación.
 
 ## Resultados de recuperación
 
