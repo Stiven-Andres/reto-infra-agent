@@ -1,6 +1,6 @@
 # Trazas del agente: conversaciones
 
-26 mensajes agrupados en **21 conversaciones**. Generado con `python scripts/consolidar_trazas.py`.
+30 mensajes agrupados en **24 conversaciones**. Generado con `python scripts/consolidar_trazas.py`.
 
 Regla de agrupación: cada pregunta inicia una conversación, salvo los seguimientos (regla `tool.seguimiento`, o mensajes cortos que empiezan con "Y…" enviados a menos de 120 s de la respuesta anterior en el mismo chat).
 
@@ -29,6 +29,9 @@ Regla de agrupación: cada pregunta inicia una conversación, salvo los seguimie
 | 19 | VPS (AWS) | `reto-infra-ajustado` | 1 | rag.por_defecto → fuera_de_alcance |
 | 20 | VPS (AWS) | `reto-infra-ajustado` | 1 | rag.por_defecto → rag |
 | 21 | VPS (AWS) | `reto-infra-ajustado` | 2 | tool.downtime_permitido → tool; tool.seguimiento → tool |
+| 22 | VPS (AWS) | `reto-infra-ajustado` | 1 | tool.serie → tool |
+| 23 | VPS (AWS) | `reto-infra-ajustado` | 2 | tool.downtime_permitido → tool; tool.seguimiento → tool |
+| 24 | VPS (AWS) | `reto-infra-ajustado` | 1 | rag.por_defecto → fuera_de_alcance |
 
 ## Decisión incorrecta y su corrección
 
@@ -526,5 +529,78 @@ Se calcula como (1 − 0,995) × horas del periodo (mes = 730 h, año = 8760 h).
 Con SLA de 99,9 %, el caída permitida es de 0,1 % en el mes, 0,73 h y 8,76 h al año.
 
 Se calcula como (1 − 0,999) × horas del periodo (mes = 730 h, año = 8760 h).
+```
+
+### Conversación 22
+
+**Usuario:** Cuál es la disponibilidad de 3 componentes en serie de 99,9%, 99,5% y 99,99%?
+
+- Traza `b90b5d74cb88` · 2026-11-30T22:36:40+00:00 · VPS (AWS) · modelo: `reto-infra-ajustado`
+- Clasificación: `tool` (regla `tool.serie`) → decisión final: **`tool`**
+- Herramienta: `serie({"componentes": [99.9, 99.5, 99.99]})`
+- Latencia: herramienta 0 ms, generacion 12398 ms, total 12398 ms
+
+**Agente:**
+
+```text
+La disponibilidad de 3 componentes en serie de 99,9%, 99,5% y 99,99% es de **99,3906%**.
+
+Se calcula como A = 0,999 × 0,995 × 0,9999 = 0,993906.
+
+Fuentes:
+[1] Calculadora de disponibilidad y SLA
+```
+
+### Conversación 23
+
+**Usuario:** Cuantas horas al año permite un SLA de 99,9% y uno de 99,8?
+
+- Traza `e5a0760d57a0` · 2026-11-30T22:38:13+00:00 · VPS (AWS) · modelo: `reto-infra-ajustado`
+- Clasificación: `tool` (regla `tool.downtime_permitido`) → decisión final: **`tool`**
+- Herramienta: `downtime_permitido({"sla": 99.9})`
+- Herramienta: `downtime_permitido({"sla": 99.8})`
+- Latencia: herramienta 0 ms, generacion 14320 ms, total 14320 ms
+
+**Agente:**
+
+```text
+Un SLA de 99,9% permite 8,76 h al año, mientras que uno de 99,8% permite 17,52 h al año.
+
+Se calcula como caída = (1 − SLA_pct) × horas del periodo (mes = 730 h, año = 8760 h).
+
+Fuentes:
+[1] Cálculo 1 de 2
+[2] Cálculo 2 de 2
+```
+
+**Usuario:** Y uno de 99,7?
+
+- Traza `63daf0170978` · 2026-11-30T22:38:43+00:00 · VPS (AWS) · modelo: `reto-infra-ajustado`
+- Clasificación: `tool` (regla `tool.seguimiento`) → decisión final: **`tool`**
+- Herramienta: `downtime_permitido({"sla": 99.7})`
+- Latencia: herramienta 0 ms, generacion 10436 ms, total 10436 ms
+
+**Agente:**
+
+```text
+Un SLA de 99,7 % permite una caída de 0,3 % al día, 0,5 h a la semana, 2,2 h al mes y 26,3 h al año.
+
+Se calcula como caída = (1 − 0,997) × horas del periodo (mes = 730 h, año = 8760 h).
+```
+
+### Conversación 24
+
+**Usuario:** Puedes decirme cómo conduzco un carro?
+
+- Traza `ec7cb817b8b2` · 2026-11-30T22:39:20+00:00 · VPS (AWS) · modelo: `reto-infra-ajustado`
+- Clasificación: `rag` (regla `rag.por_defecto`) → decisión final: **`fuera_de_alcance`**
+- Fragmentos recuperados: C2 diapositiva 6 (0.1876); P7-1 sección «Maps of your code» (0.1683); P7-1 sección «Maps of your code» (0.1679); P7-1 sección «introducción» (0.1623)
+- Corrección en el loop: similitud máxima 0.188 < umbral 0.37 → `fuera_de_alcance`
+- Latencia: recuperacion 57 ms, generacion 6513 ms, total 6571 ms
+
+**Agente:**
+
+```text
+No puedo ayudarte con eso. Mi especialidad es la infraestructura de TI, como sistemas distribuidos, disponibilidad y SLA, balanceo de carga, observabilidad, FinOps, seguridad en la nube, Zero Trust, documentación de arquitectura, CAP e infraestructura como código.
 ```
 

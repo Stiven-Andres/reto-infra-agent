@@ -4,7 +4,142 @@ Agente especializado en Infraestructura de TI con RAG, herramienta de cálculo p
 lógica de decisión escrita a mano, modelo ajustado con LoRA/QLoRA y canal de Telegram,
 desplegado con Docker Compose en un VPS.
 
-> Estado: en construcción.
+## Arquitectura
+
+```mermaid
+flowchart TB
+    U["Usuario (app de Telegram)"] <--> TG["Telegram Bot API"]
+    TG <-- "HTTPS saliente, long polling<br/>(sin puertos de entrada)" --> CL
+
+    subgraph VPS["VPS: AWS EC2 c7i.xlarge · 4 vCPU · 8 GiB · Ubuntu 24.04 · Docker Compose"]
+        subgraph BOT["Contenedor bot"]
+            CL{"Clasificador de reglas<br/>agente/clasificador.py"}
+            CL -- tool --> TOOL["Calculadora SLA<br/>herramientas/sla.py"]
+            CL -- rag --> RAG["Recuperador embeddinggemma-300m<br/>coseno exacto, k = 4"]
+            RAG --- CHROMA[("chroma_data/<br/>índice Chroma")]
+            RAG -- "similitud < 0,37" --> FUERA["fuera de alcance"]
+            TOOL --> LOOP["Loop de decisión<br/>agente/agente.py"]
+            RAG -- "fragmentos con cita" --> LOOP
+            CL -- direct --> LOOP
+            FUERA --> LOOP
+            LOOP --> TRZ[("trazas/trazas.jsonl")]
+        end
+        subgraph OLL["Contenedor ollama 0.40.19 (sin puertos publicados)"]
+            GEN["reto-infra-ajustado<br/>Qwen3-1.7B + LoRA · GGUF Q4_K_M"]
+        end
+        LOOP <-- "prompt + contexto / respuesta final<br/>think=false" --> GEN
+    end
+
+    subgraph OFF["Fuera de línea: equipo de desarrollo y Google Colab"]
+        CORP["Corpus: curso + 27 fuentes públicas"] --> ING["ingesta/: extraer, fragmentar, indexar"]
+        DS["train.jsonl: 160 ejemplos"] --> COLAB["Colab T4: QLoRA con Unsloth"] --> HF["Hugging Face privado: GGUF"]
+    end
+
+    ING -. "índice copiado al VPS" .-> CHROMA
+    HF -. "descargar_modelo.sh + crear-modelos" .-> GEN
+```
+
+| Componente | Modelo / tecnología | Función |
+|---|---|---|
+| Clasificador | Reglas escritas a mano (sin modelo) | Decide la ruta: `tool`, `rag` o `direct` |
+| Recuperador | `google/embeddinggemma-300m` vía fastembed (ONNX, CPU) + Chroma | Convierte la pregunta en vector y trae los 4 fragmentos más parecidos, con su cita |
+| Herramienta | Calculadora propia en Python | Serie, paralelo, caída permitida, MTTF/MTTR y cumplimiento de SLA |
+| Generador | `reto-infra-ajustado`: Qwen3-1.7B con LoRA (QLoRA), GGUF Q4_K_M, servido por Ollama | Redacta la respuesta final a partir del contexto (fragmentos o resultado de la herramienta) |
+| Modelo de comparación | `reto-infra-base`: Qwen3-1.7B sin ajustar, con la misma plantilla | Solo se usa en la comparación base vs ajustado |
+| Canal | Telegram Bot API con long polling | Recibe los mensajes y devuelve las respuestas; no necesita IP pública de entrada |
+
+## Cómo reproducir
+
+Comandos en el orden en que se ejecutaron. Los pasos 1 a 5 se hacen en el equipo de desarrollo (Windows, Python 3.13) y el 7 en el VPS. Cada script explica su uso al inicio del archivo.
+
+**1. Entorno y secretos**
+
+```powershell
+python -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r requirements-dev.txt
+Copy-Item .env.example .env   # llenar TELEGRAM_BOT_TOKEN; HF_TOKEN solo para el paso 7
+```
+
+**2. Corpus** (lista completa de fuentes en `corpus/sources.md`)
+
+```powershell
+.\.venv\Scripts\python.exe scripts/download_corpus.py
+```
+
+- Descarga las fuentes públicas a `corpus/publico/` y registra el SHA-256 de cada archivo. La fuente P2 (CISA) rechaza descargas automáticas: se descarga a mano desde la URL del manifiesto.
+- Las diapositivas del curso (C1–C4, C6) no están en el repositorio por ser material del curso; se copian a mano en `corpus/curso/` con los nombres de `corpus/manifest.json`.
+
+**3. Índice y evaluación de la recuperación**
+
+```powershell
+.\.venv\Scripts\python.exe -m ingesta.indexar
+.\.venv\Scripts\python.exe -m eval.verificar_eval
+.\.venv\Scripts\python.exe -m eval.recall_at_k
+.\.venv\Scripts\python.exe -m eval.calibrar_umbral
+```
+
+El índice queda en `chroma_data/` (~13 min en CPU). El primer uso descarga el modelo de embeddings a `models/`.
+
+**4. Dataset de entrenamiento**
+
+```powershell
+.\.venv\Scripts\python.exe -m dataset.construir_entradas
+.\.venv\Scripts\python.exe -m dataset.ensamblar
+.\.venv\Scripts\python.exe -m dataset.verificar_separacion
+```
+
+Las respuestas RAG están escritas a mano en `data/dataset/respuestas/`; el ensamblador las une con las entradas, las valida y escribe `data/dataset/train.jsonl`.
+
+**5. Fine-tuning** (Google Colab con GPU T4)
+
+```powershell
+.\.venv\Scripts\python.exe -m training.construir_notebook
+```
+
+Subir `training/finetune_qwen3_colab.ipynb` a Colab, subir `data/dataset/train.jsonl` cuando el cuaderno lo pida, guardar `HF_TOKEN` (con permiso de escritura) en los Secrets de Colab y ejecutar todas las celdas. El cuaderno verifica el SHA-256 del dataset y el enmascaramiento, entrena, guarda la evidencia y sube el GGUF al repositorio privado de Hugging Face.
+
+**6. Tests**
+
+```powershell
+.\.venv\Scripts\python.exe -m pytest tests/
+```
+
+**7. Despliegue en el VPS** (Ubuntu 24.04 con Docker Engine y el plugin Compose instalados)
+
+```bash
+# Desde el equipo de desarrollo: copiar el código, el índice y el .env (sin pasar por git)
+tar czf - Dockerfile .dockerignore docker-compose.yml requirements.txt .env agente bot herramientas \
+    ingesta rag scripts training corpus/manifest.json corpus/sources.md chroma_data --exclude='__pycache__' \
+  | ssh -i ~/.ssh/<llave>.pem ubuntu@<IP_DEL_VPS> 'mkdir -p ~/reto-infra-agent && cd ~/reto-infra-agent && tar xzf -'
+
+# En el VPS
+cd ~/reto-infra-agent
+mkdir -p models trazas && chmod 600 .env
+sh scripts/descargar_modelo.sh          # GGUF a models/gguf/ (HF_TOKEN de solo lectura en .env; borrarlo después)
+sudo chown -R 1000:1000 chroma_data models trazas
+docker compose up -d --build
+docker compose logs -f bot
+```
+
+Evaluaciones en el VPS, con el stack levantado. La imagen del bot no incluye `eval/` ni `data/`, así que se copian al contenedor solo para medir (copiar antes esas carpetas al VPS con el mismo `tar`):
+
+```bash
+docker compose cp eval bot:/app/ && docker compose cp data bot:/app/
+docker compose exec bot python -m eval.verificar_plantilla reto-infra-base reto-infra-ajustado
+docker compose exec bot python -m eval.comparacion preparar --dir /tmp/comparacion
+docker compose exec bot python -m eval.comparacion ejecutar --modelo reto-infra-base --dir /tmp/comparacion
+docker compose exec bot python -m eval.comparacion ejecutar --modelo reto-infra-ajustado --dir /tmp/comparacion
+docker compose cp bot:/tmp/comparacion ./comparacion   # luego se copia a data/comparacion/ del repositorio
+```
+
+La puntuación se calcula en el equipo de desarrollo: `python -m eval.comparacion puntuar`.
+
+**8. Trazas**
+
+```powershell
+scp -i ~/.ssh/<llave>.pem ubuntu@<IP_DEL_VPS>:~/reto-infra-agent/trazas/trazas.jsonl trazas/trazas_vps.jsonl
+.\.venv\Scripts\python.exe scripts/consolidar_trazas.py
+```
 
 ## Decisiones de diseño
 
@@ -37,7 +172,7 @@ desplegado con Docker Compose en un VPS.
 | Canal | Telegram con python-telegram-bot y long polling; "escribiendo…" reenviado cada 4 s; el agente corre en un hilo aparte | Long polling no necesita dominio, IP pública ni HTTPS. Telegram muestra "escribiendo…" solo unos 5 s por envío, y en CPU la respuesta puede tardar decenas de segundos. |
 | Mensajes editados | El bot solo procesa mensajes nuevos; las ediciones se ignoran. Hay un manejador de errores que registra las excepciones sin detener el bot | Al editar un mensaje, Telegram envía una actualización sin `update.message` y el bot registraba un `AttributeError`. |
 | Privacidad en las trazas | El chat se registra como seudónimo (`tg-` + SHA-256 truncado), no con el ID de Telegram; no se registran las peticiones HTTP del cliente | Las trazas son un entregable. Además, la URL de la API de Telegram incluye el token del bot. |
-| Contenerización | Docker Compose con tres servicios (`ollama`, `descargar-modelo`, `bot`), versión de Ollama fija, datos montados como volúmenes y usuario sin privilegios | Se prueba igual en el equipo de desarrollo y en el VPS. La versión fija es la misma con la que se midió la latencia. La imagen del bot pesa ~1 GB porque no incluye índices ni modelos, así que se pueden actualizar sin reconstruirla. |
+| Contenerización | Docker Compose con cuatro servicios (`ollama`, `descargar-modelo` y `crear-modelos`, que corren una sola vez, y `bot`), versión de Ollama fija, datos montados como volúmenes y usuario sin privilegios | Se prueba igual en el equipo de desarrollo y en el VPS. La versión fija es la misma con la que se midió la latencia. La imagen del bot pesa ~1 GB porque no incluye índices ni modelos, así que se pueden actualizar sin reconstruirla. |
 | Tamaño del modelo generador | **`qwen3:1.7b`** (Qwen3-1.7B) para el fine-tuning y para producción | Medido en el VPS (`eval/results/latencia_vps_modelos_base.md`): 22,2 s de promedio frente a 54,4 s del 4B Instruct (RAG de 25–33 s frente a 73–94 s), y 1,9 GB de RAM frente a 3,6 GB. El 4B formatea mejor sin entrenar, pero el formato es justo lo que corrige el fine-tuning, y el enunciado indica que usar un modelo menor no penaliza. |
 | VPS | AWS EC2 `c7i.xlarge` (4 vCPU, 8 GiB, CPU no burstable), Ubuntu 24.04 LTS, 64 GB gp3, us-east-1. VPC propia con una sola subred pública, sin NAT gateway; el grupo de seguridad solo admite SSH desde la IP del autor | Cumple el mínimo del enunciado (4 vCPU, 8 GB). Se usó el crédito de cuenta nueva de AWS: el plan gratuito solo permite instancias de hasta 2 vCPU, por lo que fue necesario pasar al plan de pago (los créditos siguen aplicando). Sin NAT gateway para no pagar por hora un recurso innecesario. El bot no necesita puertos de entrada porque usa long polling. |
 | Familia del modelo generador | **Qwen3** | Es de solo texto, tiene soporte de fine-tuning en Unsloth y está en la biblioteca de Ollama. Se descartó **Qwen3.5** (2B/4B), aunque es más nuevo: es multimodal, la documentación de Unsloth advierte que sus GGUF no funcionan en Ollama por los archivos de visión separados y no recomienda QLoRA, y Hugging Face lista el 4B con "5B params", lo que podría salirse del rango 1B–4B del enunciado. |
@@ -79,8 +214,8 @@ Construcción: `python -m dataset.construir_entradas` → `python -m dataset.ens
 | Pérdida | Entrenamiento 1,571 → **0,456**; validación 1,192 → **0,597**, siempre decreciente (sin sobreajuste) |
 | Enmascaramiento | La pérdida solo se calcula sobre la respuesta del asistente, verificado en el notebook antes de entrenar |
 | Integridad | SHA-256 del dataset en Colab = el de `data/dataset/train.jsonl` (`8c46b0f3…a9ad6463`). GGUF `qwen3-1.7b-reto-infra.Q4_K_M.gguf`: 1.107.409.312 bytes, SHA-256 `64781ad0…407138d3` (idéntico en Colab, Hugging Face y el VPS) |
-| Evidencia | `training/finetune_qwen3_colab.ipynb` (generado por `training/construir_notebook.py`), `training/evidencia/` (curva de pérdida, historial, configuración, prueba rápida) |
-| Artefactos | Repositorio **privado** de Hugging Face `StivenPaloma/qwen3-1.7b-reto-infra-gguf` (GGUF, adaptador LoRA, evidencia) |
+| Evidencia | `training/finetune_qwen3_colab.ipynb` (generado por `training/construir_notebook.py`), `training/evidencia_entrenamiento/evidencia/` (curva de pérdida, historial, configuración, prueba rápida) y la configuración del adaptador en `training/evidencia_entrenamiento/adaptador_lora/` (los pesos del adaptador, de 70 MB, están en Hugging Face) |
+| Artefactos | Repositorio **privado** de Hugging Face `StivenPaloma/qwen3-1.7b-reto-infra-gguf` (GGUF, adaptador LoRA, evidencia). Captura: [`hf_repo.png`](docs/evidencias/hf_repo.png) |
 
 **Despliegue en el VPS:**
 1. `sh scripts/descargar_modelo.sh` descarga el GGUF con un token de Hugging Face de **solo lectura** leído del `.env`. El token se eliminó del VPS después de la descarga.
@@ -130,6 +265,14 @@ Medido en el VPS de producción: AWS EC2 `c7i.xlarge` (4 vCPU Intel Xeon Platinu
 - La carga del modelo en memoria ocurre solo en la primera petición, porque Ollama lo mantiene cargado 24 h (`OLLAMA_KEEP_ALIVE`). No se usa un endpoint con escalado a cero, así que no hay arranque en frío de ese tipo.
 - El ajustado es algo más rápido porque escribe respuestas más cortas y directas: 103 tokens de promedio frente a 115.
 
+**Evidencia del VPS:**
+
+| Captura | Qué muestra |
+|---|---|
+| [`aws_instancia.png`](docs/evidencias/aws_instancia.png) | Instancia `vm-reto-infra`: tipo `c7i.xlarge`, en ejecución, 3/3 comprobaciones de estado, zona us-east-1a, IP privada 10.0.0.197 dentro de la VPC propia |
+| [`aws_grupo_seguridad.png`](docs/evidencias/aws_grupo_seguridad.png) | Grupo de seguridad `reto-infra-sg`: una sola regla de entrada (SSH, TCP 22, solo desde la IP del autor) y una de salida. No hay puertos de entrada para el bot porque usa long polling. El ID de la cuenta de AWS está tapado |
+| [`vps_compose.png`](docs/evidencias/vps_compose.png) | `docker compose ps`: contenedores `bot` y `ollama` (0.40.19, *healthy*) en ejecución; `11434/tcp` solo está expuesto dentro de la red de Docker, no publicado en el host. `ollama list`: `reto-infra-ajustado` (1,1 GB, el GGUF del fine-tuning), `reto-infra-base` y `qwen3:1.7b`. `docker stats`: bot 1,26 GiB y Ollama 3,41 GiB de 7,59 GiB |
+
 ## Levantar con Docker Compose
 
 Requisitos en el host: Docker con Compose, el archivo `.env` (ver `.env.example`), el índice en `chroma_data/` y la caché del modelo de embeddings en `models/` (si falta, se descarga en el primer arranque).
@@ -142,8 +285,9 @@ docker compose logs -f bot
 | Servicio | Imagen | Función |
 |---|---|---|
 | `ollama` | `ollama/ollama:0.40.19` | Sirve el modelo generador. No publica puertos: solo es accesible dentro de la red de Docker. Mantiene el modelo cargado 24 h (`OLLAMA_KEEP_ALIVE`) |
-| `descargar-modelo` | `ollama/ollama:0.40.19` | Servicio de un solo uso: descarga `GENERATOR_MODEL` si aún no está en el volumen y termina |
-| `bot` | `reto-infra-agent` (este Dockerfile, ~1,07 GB) | Agente, RAG, herramienta y bot de Telegram. Arranca cuando el modelo ya está descargado |
+| `descargar-modelo` | `ollama/ollama:0.40.19` | Servicio de un solo uso: descarga `qwen3:1.7b` (modelo base) si aún no está en el volumen y termina |
+| `crear-modelos` | `ollama/ollama:0.40.19` | Servicio de un solo uso: registra `reto-infra-base` y `reto-infra-ajustado` con los Modelfiles de `training/`. Requiere el GGUF en `models/gguf/` (`sh scripts/descargar_modelo.sh`) |
+| `bot` | `reto-infra-agent` (este Dockerfile, ~1,07 GB) | Agente, RAG, herramienta y bot de Telegram. Arranca cuando los dos modelos ya están registrados |
 
 - Los datos pesados no van en la imagen: `chroma_data/`, `models/` y `trazas/` se montan como volúmenes, y los modelos de Ollama viven en el volumen `ollama_modelos`.
 - El contenedor del bot corre con un usuario sin privilegios (uid 1000). En Linux, esas carpetas del host deben poder escribirse con ese uid (`sudo chown -R 1000:1000 chroma_data models trazas`).
@@ -168,7 +312,7 @@ pregunta ─► clasificar() ─┬─ tool ───► calculadora SLA ──�
 ## Trazas de conversaciones
 
 - Archivos: `trazas/trazas.jsonl` (pruebas en Telegram con el bot en el equipo de desarrollo) y `trazas/trazas_vps.jsonl` (copia de las trazas del VPS).
-- Documento entregable: [`trazas/conversaciones.md`](trazas/conversaciones.md), generado con `python scripts/consolidar_trazas.py`. Hay **26 mensajes agrupados en 21 conversaciones**: 9 del equipo de desarrollo y 12 del VPS, que incluyen 10 con el modelo ajustado.
+- Documento entregable: [`trazas/conversaciones.md`](trazas/conversaciones.md), generado con `python scripts/consolidar_trazas.py`. Hay **30 mensajes agrupados en 24 conversaciones**: 9 del equipo de desarrollo y 15 del VPS, de las cuales 13 son con el modelo ajustado.
 - Regla de agrupación (en el script, reproducible): cada pregunta inicia una conversación, salvo los seguimientos. Cuenta como seguimiento un mensaje con la regla `tool.seguimiento`, o un mensaje corto que empieza con "Y…", enviado a menos de 2 minutos de la respuesta anterior en el mismo chat. Desde la incorporación de `/nueva`, el identificador de conversación de la traza cambia con ese comando.
 - Modelo que respondió: desde 2026-11-30 21:55 UTC lo registra la traza (campo `modelo`). En las trazas anteriores se deduce de la hora del despliegue del modelo ajustado (2026-11-30 19:34 UTC).
 - Cobertura: las tres rutas (`rag`, `tool`, `direct`), la corrección por umbral a `fuera_de_alcance`, las cinco operaciones de la calculadora, el seguimiento con memoria y los dos pares de decisión incorrecta y su corrección (sección siguiente).
@@ -181,6 +325,22 @@ pregunta ─► clasificar() ─┬─ tool ───► calculadora SLA ──�
 | "Y uno de 99,9?" (traza `701b07bc4a2e`) | `tool.seguimiento`, `sla = 99.9` | 43,8 min/mes, 525,6 min/año | "0,73 h [al mes] y 8,76 h al año": cifras correctas, con una redacción confusa ("0,1 % en el mes") |
 
 La decisión del agente fue correcta en los dos mensajes. Los fallos son de redacción del modelo ajustado: no siempre responde en la unidad pedida. Esto coincide con los errores de formato que se vieron en la comparación.
+
+**Evidencia del canal (capturas de Telegram con el bot del VPS y el modelo ajustado):**
+
+| Captura | Qué muestra | Trazas |
+|---|---|---|
+| [`telegram_1_rag.webp`](docs/evidencias/telegram_1_rag.webp) | RAG con cita [1] en el texto y "Fuentes" con título y diapositiva | `99e4b3da1a98` |
+| [`telegram_2_seguimiento_y_serie.webp`](docs/evidencias/telegram_2_seguimiento_y_serie.webp) | Seguimiento con memoria (99,5 % → "Y uno de 99,9?"), `/nueva` y herramienta en serie (99,3906 %, correcto) | `78a157f88b56`, `701b07bc4a2e`, `b90b5d74cb88` |
+| [`telegram_3_dos_sla_y_seguimiento.webp`](docs/evidencias/telegram_3_dos_sla_y_seguimiento.webp) | La pregunta del primer par de corrección, ya en producción: dos llamadas a la herramienta (8,76 h y 17,52 h, correctas), y luego el seguimiento "Y uno de 99,7?" | `e5a0760d57a0`, `63daf0170978` |
+| [`telegram_4_fuera_de_alcance_y_start.webp`](docs/evidencias/telegram_4_fuera_de_alcance_y_start.webp) | Corrección por umbral a fuera de alcance (similitud máxima 0,188 < 0,37) y el mensaje de `/start` | `ec7cb817b8b2` |
+
+**Errores del modelo ajustado observados en estas capturas** (las decisiones del agente y los resultados de la herramienta fueron correctos en todos los casos):
+- **Contenido (RAG, traza `99e4b3da1a98`):** la fuente correcta (C3, diapositiva 9, similitud 0,676) se recuperó y se citó, pero el modelo la parafraseó mal. Escribió que RBAC evalúa "cómo se pasa de un rol a otro" (la diapositiva dice "Eres 'Cajero', luego pasas"). Presentó "un horario de 8 AM" como contexto anómalo, cuando en la diapositiva es el ejemplo de contexto permitido. Agregó "RBAC es más sencillo", que no está en la fuente, y omitió el riesgo de RBAC ("funciona en cualquier lugar si la clave es robada").
+- **Formato (herramienta):** agrega "Fuentes: [1] Calculadora…" o "[1] Cálculo 1 de 2" a las respuestas de herramienta, lo mismo que se vio en la comparación.
+- **Redacción (traza `63daf0170978`):** "0,3 % al día" en lugar de la caída diaria en minutos (4,32 min). Las demás cifras (0,5 h/semana, 2,2 h/mes, 26,3 h/año) son correctas.
+
+Un modelo de 1.7B entrenado con 160 ejemplos aprendió el formato, pero no siempre es fiel al contenido del fragmento. Por eso la respuesta siempre lleva la cita, que permite verificarla contra la fuente.
 
 ## Decisión incorrecta y su corrección
 
@@ -233,7 +393,7 @@ Ollama en Docker con 16 CPU y ~7,6 GB de RAM asignados; cuantización Q4_K_M; mi
 .\.venv\Scripts\python.exe -m pytest tests/
 ```
 
-86 tests: 46 de la calculadora, 25 del clasificador, 11 del loop de decisión y 4 del bot. Los del clasificador usan preguntas propias, distintas de los conjuntos congelados. Los de la calculadora verifican los valores de las diapositivas del curso (tabla de "nueves" y SLA compuesto de C2), las tres preguntas de herramienta del conjunto de comparación, propiedades como "la serie nunca supera al componente más débil" y los casos límite de validación.
+97 tests: 46 de la calculadora, 25 del clasificador, 11 del loop de decisión, 5 del bot y 10 de la puntuación de la comparación. Los del clasificador usan preguntas propias, distintas de los conjuntos congelados. Los de la calculadora verifican los valores de las diapositivas del curso (tabla de "nueves" y SLA compuesto de C2), las tres preguntas de herramienta del conjunto de comparación, propiedades como "la serie nunca supera al componente más débil" y los casos límite de validación.
 
 ## Resultados de recuperación
 
