@@ -1,9 +1,8 @@
 ---
 id: C6
 titulo: Serie de infografías — Arquitecturas de sistemas distribuidos y teorema CAP
-fuente: corpus/curso/C6_*.webp (1/3 pendiente de guardar)
+fuente: corpus/curso/C6_*.webp (1/3 transcrita de una imagen que no está en el repositorio)
 metodo: transcripción manual de infografías (texto literal; los diagramas se describen solo con sus etiquetas)
-revisado_por_usuario: no
 ---
 
 <!-- Convenciones: el texto va literal. Los comentarios HTML como este son notas de revisión y NO se indexan. -->

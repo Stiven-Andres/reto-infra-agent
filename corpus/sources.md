@@ -10,10 +10,10 @@ Infraestructura de TI — CT07052 — 2026-2. Los archivos están en `corpus/cur
 |---|---|---|---|---|---|
 | C1 | Módulo 1 — Fundamentos de los sistemas distribuidos | `C1_fundamentos_sistemas_distribuidos.pdf` | 31 diapositivas | Conceptos, falacias, modelos de fallo | Incluido |
 | C2 | Disponibilidad, balanceo de carga, observabilidad, FinOps | `C2_disponibilidad_balanceo_observabilidad_finops.pdf` | 29 diapositivas | Escalabilidad, SLA, balanceo, zonas/regiones, observabilidad, FinOps | Incluido |
-| C3 | Seguridad en la nube y gestión de identidades | `C3_seguridad_nube_identidades.pdf` | 21 diapositivas | IAM, MFA, OAuth, JWT, Zero Trust, cifrado | Incluido (solo imagen: transcrito en `transcripciones/C3_seguridad_nube_identidades.md`, pendiente de revisión) |
+| C3 | Seguridad en la nube y gestión de identidades | `C3_seguridad_nube_identidades.pdf` | 21 diapositivas | IAM, MFA, OAuth, JWT, Zero Trust, cifrado | Incluido (solo imagen: transcrito en `transcripciones/C3_seguridad_nube_identidades.md`) |
 | C4 | Unidad 04 — Documentación de arquitectura de infraestructura | `C4_documentacion_arquitectura.pdf` | 25 de 28 diapositivas | Capas, diagramas, ADR, docs as code | Incluido (el PDF termina en 25/28) |
 | C5 | Infraestructura como código con Terraform (autor externo: G. Alvarado, Sentinella) | — | 15 diapositivas | IaC, Terraform | **Excluido** (ver notas) |
-| C6 | Serie de infografías: Arquitecturas de sistemas distribuidos (1/3), Teorema CAP (2/3), Decisiones CAP durante una partición (3/3) | `C6_1de3_…` (pendiente de guardar), `C6_2de3_teorema_cap.webp`, `C6_3de3_decisiones_cap.webp` | 3 imágenes | Arquitecturas centralizada, descentralizada, P2P e híbrida; CAP; CP vs AP; PACELC | Incluido (imagen: transcrito en `transcripciones/C6_infografias_arquitecturas_cap.md`, pendiente de revisión) |
+| C6 | Serie de infografías: Arquitecturas de sistemas distribuidos (1/3), Teorema CAP (2/3), Decisiones CAP durante una partición (3/3) | 1/3 transcrita de una imagen compartida por el autor (el archivo de imagen no está en el repositorio), `C6_2de3_teorema_cap.webp`, `C6_3de3_decisiones_cap.webp` | 3 imágenes | Arquitecturas centralizada, descentralizada, P2P e híbrida; CAP; CP vs AP; PACELC | Incluido (imagen: transcrito en `transcripciones/C6_infografias_arquitecturas_cap.md`) |
 
 ### Notas sobre el material del curso
 

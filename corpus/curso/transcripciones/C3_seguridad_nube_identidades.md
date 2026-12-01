@@ -3,7 +3,6 @@ id: C3
 titulo: Seguridad en la Nube y Gestión de Identidades
 fuente: corpus/curso/C3_seguridad_nube_identidades.pdf
 metodo: transcripción manual de diapositivas en imagen (texto literal; los diagramas se describen solo con sus etiquetas)
-revisado_por_usuario: no
 ---
 
 <!-- Convenciones: el texto va literal. Los comentarios HTML como este son notas de revisión y NO se indexan. -->
@@ -62,7 +61,7 @@ Cómo se desplaza la línea divisoria en BancaMiaColombia.
 - PaaS (AWS RDS) — Cliente gestiona: Permisos de tabla, Cifrado, Datos.
 - SaaS (Microsoft 365) — Cliente gestiona: Identidades, DLP, Datos.
 
-<!-- revisar: la diapositiva repite "Hypervisor" en dos filas de cada columna; se transcribe tal cual. En la imagen, las capas en azul claro (gestionadas por el cliente) son: IaaS = Datos, App, OS; PaaS = Datos, App; SaaS = Datos e Identidad. -->
+<!-- nota de transcripción: la diapositiva repite "Hypervisor" en dos filas de cada columna; se transcribe tal cual. En la imagen, las capas en azul claro (gestionadas por el cliente) son: IaaS = Datos, App, OS; PaaS = Datos, App; SaaS = Datos e Identidad. -->
 
 ## Diapositiva 6 — Las 4 Responsabilidades que NUNCA se delegan
 
@@ -92,7 +91,7 @@ Filtrado Granular: Límite máximo de $5.000.000.
 Filtrado Granular: Permiso exclusivo de lectura/escritura.
 Resultado: Acceso de Cajero (Seguro).
 
-<!-- revisar: en la imagen el último filtro se lee "lecturalescritura"; se transcribe como "lectura/escritura". -->
+<!-- nota de transcripción: en la imagen el último filtro se lee "lecturalescritura"; se transcribe como "lectura/escritura". -->
 
 ## Diapositiva 9 — Modelos de Control de Acceso: RBAC vs ABAC
 
@@ -218,7 +217,7 @@ Modelo VPN Clásico: El usuario remoto se conecta a la VPN. Recibe una IP intern
 
 Modelo ZTA: El usuario remoto no entra a la red entera. El Gateway ZTNA valida su MFA y estado del equipo, otorgando acceso exclusivo a una sola aplicación. Etapas del Gateway ZTNA: Validación MFA; Estado del equipo; Verificación continua. Resultado: Aplicación exclusiva; Acceso denegado al resto; Segmentos aislados.
 
-<!-- revisar: el subtítulo dice literalmente "a a verificar" (palabra repetida en la diapositiva). -->
+<!-- nota de transcripción: el subtítulo dice literalmente "a a verificar" (palabra repetida en la diapositiva). -->
 
 ## Diapositiva 21 — Cifrado en Tránsito y en Reposo
 
