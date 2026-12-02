@@ -115,3 +115,75 @@ def test_traza_se_guarda_en_jsonl(tmp_path):
     traza = json.loads(lineas[1])
     for clave in ("id", "fecha_utc", "pregunta", "clasificacion", "tipo_final", "recuperacion", "latencia_ms", "respuesta"):
         assert clave in traza
+
+
+# ---------------------------------------------------------------- periodo pedido (corrección del 2026-12-01)
+
+from agente.agente import periodos_pedidos, resultado_para_contexto, unidades_pedidas  # noqa: E402
+
+
+def test_periodos_pedidos():
+    assert periodos_pedidos("¿Cuántos minutos al mes permite un SLA de 99,95 %?") == ["mes"]
+    assert periodos_pedidos("Cuantas horas al año permite un SLA de 99,9%") == ["anio"]
+    assert periodos_pedidos("caída mensual y anual de 99,9 %") == ["mes", "anio"]
+    assert periodos_pedidos("¿Cuánto downtime permite un SLA de 99,9 %?") == []
+    assert periodos_pedidos("disponibilidad de 99,9 % en diseño") == []  # "disponibilidad" y "diseño" no son "día"
+
+
+def test_regresion_el_modelo_solo_ve_el_periodo_pedido():
+    """Observado en la prueba de despliegue limpio: con los cuatro periodos a la vista, el modelo
+    respondió "262,8 min al mes" (la cifra anual) para 99,95 %. Ahora el contexto solo trae el mes."""
+    a, _ = agente()
+    contextos = []
+    a.generar = lambda tipo, pregunta, contexto: contextos.append(contexto) or "ok"
+    r = a.responder("¿Cuántos minutos al mes permite un SLA de 99,95 %?")
+    assert r.traza["periodos_contexto"] == ["mes"]
+    assert '"mes": {"minutos": 21.9' in contextos[0]
+    assert "262.8" not in contextos[0] and '"anio"' not in contextos[0]
+    # la traza conserva el resultado completo de la calculadora
+    assert r.traza["herramienta"][0]["resultado"]["downtime_permitido"]["anio"]["minutos"] == 262.8
+
+
+def test_sin_periodo_el_modelo_ve_mes_y_anio():
+    a, _ = agente()
+    contextos = []
+    a.generar = lambda tipo, pregunta, contexto: contextos.append(contexto) or "ok"
+    r = a.responder("¿Cuánto downtime permite un SLA de 99,9 %?")
+    assert r.traza["periodos_contexto"] == ["mes", "anio"]
+    assert '"mes"' in contextos[0] and '"anio"' in contextos[0]
+    assert '"dia"' not in contextos[0] and '"semana"' not in contextos[0]
+
+
+def test_seguimiento_conserva_el_periodo_de_la_pregunta_anterior():
+    a, _ = agente()
+    contextos = []
+    a.generar = lambda tipo, pregunta, contexto: contextos.append(contexto) or "ok"
+    a.responder("¿Cuántos minutos al mes permite un SLA de 99,5 %?", conversacion="c1")
+    r = a.responder("Y uno de 99,9?", conversacion="c1")
+    assert r.traza["clasificacion"]["regla"] == "tool.seguimiento"
+    assert r.traza["periodos_contexto"] == ["mes"]
+    assert '"mes": {"minutos": 43.8' in contextos[1] and '"anio"' not in contextos[1]
+
+
+def test_filtro_no_toca_otras_operaciones():
+    res = {"operacion": "serie", "disponibilidad_pct": 99.39, "downtime_esperado": {"mes": {}, "anio": {}}}
+    assert resultado_para_contexto(res, ["mes"]) == {"operacion": "serie", "disponibilidad_pct": 99.39,
+                                                     "downtime_esperado": {"mes": {}}}
+    assert resultado_para_contexto(res, []) is res
+
+
+def test_unidades_pedidas():
+    assert unidades_pedidas("¿Cuántos minutos al mes permite 99,95 %?") == ["minutos"]
+    assert unidades_pedidas("Cuantas horas al año permite 99,9%") == ["horas"]
+    assert unidades_pedidas("¿Cuánto downtime permite 99,9 %?") == []
+
+
+def test_seguimiento_conserva_la_unidad():
+    """Observado: en el seguimiento, el modelo etiquetó 0,73 h (valor mensual) como anual."""
+    a, _ = agente()
+    contextos = []
+    a.generar = lambda tipo, pregunta, contexto: contextos.append(contexto) or "ok"
+    a.responder("¿Cuántos minutos al mes permite un SLA de 99,5 %?", conversacion="c1")
+    r = a.responder("Y uno de 99,9?", conversacion="c1")
+    assert r.traza["unidades_contexto"] == ["minutos"]
+    assert '"mes": {"minutos": 43.8}' in contextos[1] and "horas" not in contextos[1].split("Resultado:")[1].split("formula")[0]

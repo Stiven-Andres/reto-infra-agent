@@ -22,6 +22,7 @@ es una plantilla determinista. Así el loop se prueba sin depender del modelo.
 from __future__ import annotations
 
 import json
+import re
 import time
 import uuid
 from dataclasses import dataclass
@@ -29,7 +30,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 from typing import Callable, Protocol
 
-from agente.clasificador import clasificar, clasificar_seguimiento
+from agente.clasificador import clasificar, clasificar_seguimiento, normalizar
 from herramientas.sla import ejecutar
 from ingesta.config import K_RECUPERACION, RAIZ, UMBRAL_RELEVANCIA
 
@@ -74,6 +75,60 @@ def contexto_herramienta(llamadas: list[dict]) -> str:
     return "\n\n".join(bloques)
 
 
+# ---------------------------------------------------------------- periodo pedido
+
+# Palabras que nombran un periodo, ya normalizadas (minúsculas y sin tildes: "año" -> "ano").
+_PALABRAS_PERIODO = {
+    "dia": "dia", "dias": "dia", "diario": "dia", "diaria": "dia", "diarios": "dia", "diarias": "dia",
+    "semana": "semana", "semanas": "semana", "semanal": "semana", "semanales": "semana",
+    "mes": "mes", "meses": "mes", "mensual": "mes", "mensuales": "mes",
+    "ano": "anio", "anos": "anio", "anual": "anio", "anuales": "anio",
+}
+_ORDEN_PERIODOS = ["dia", "semana", "mes", "anio"]
+# Si la pregunta no nombra periodo, se muestran mes y año (como se suelen expresar los SLA): con los
+# cuatro periodos a la vista, el modelo dio "0,1 h al mes" para 99,9 % (son 0,73 h).
+PERIODOS_POR_DEFECTO = ["mes", "anio"]
+_PALABRAS_UNIDAD = {"minuto": "minutos", "minutos": "minutos", "min": "minutos",
+                    "hora": "horas", "horas": "horas", "h": "horas"}
+# Claves del resultado de la calculadora que traen la caída en los cuatro periodos
+_CLAVES_POR_PERIODO = ("downtime_permitido", "downtime_esperado")
+
+
+def periodos_pedidos(pregunta: str) -> list[str]:
+    """Periodos que nombra la pregunta ("al mes", "anual"...), en orden día → año; [] si no nombra ninguno."""
+    palabras = set(re.findall(r"[a-z]+", normalizar(pregunta)))
+    encontrados = {_PALABRAS_PERIODO[p] for p in palabras if p in _PALABRAS_PERIODO}
+    return [p for p in _ORDEN_PERIODOS if p in encontrados]
+
+
+def unidades_pedidas(pregunta: str) -> list[str]:
+    """Unidades que nombra la pregunta ("minutos", "horas"); [] si no nombra ninguna."""
+    palabras = set(re.findall(r"[a-z]+", normalizar(pregunta)))
+    encontradas = {_PALABRAS_UNIDAD[p] for p in palabras if p in _PALABRAS_UNIDAD}
+    return [u for u in ("minutos", "horas") if u in encontradas]
+
+
+def resultado_para_contexto(resultado: dict, periodos: list[str], unidades: list[str] | None = None) -> dict:
+    """Deja en la caída por periodo solo los periodos (y las unidades) pedidos.
+
+    Corrección observada en producción: con los cuatro periodos a la vista, el modelo de 1.7B a veces
+    presenta la cifra anual como mensual (99,95 % → "262,8 min al mes", cuando son 21,9). Si la
+    pregunta nombra un periodo, el modelo solo ve ese. Si no nombra ninguno, ve mes y año.
+    Lo mismo con la unidad: con minutos y horas a la vista, el modelo llegó a etiquetar 0,73 h
+    (valor mensual) como anual. Si la pregunta pide minutos u horas, solo ve esa unidad.
+    """
+    if not periodos and not unidades:
+        return resultado
+    filtrado = dict(resultado)
+    for clave in _CLAVES_POR_PERIODO:
+        if isinstance(resultado.get(clave), dict):
+            filtrado[clave] = {
+                p: ({u: x for u, x in v.items() if u in unidades} if unidades and isinstance(v, dict) else v)
+                for p, v in resultado[clave].items() if not periodos or p in periodos
+            }
+    return filtrado
+
+
 # ---------------------------------------------------------------- loop
 
 class Agente:
@@ -84,6 +139,8 @@ class Agente:
         # Memoria mínima: la última operación de herramienta de cada conversación, solo en RAM
         # (se pierde al reiniciar). Sirve para preguntas de seguimiento como "Y uno de 99,7?".
         self.ultima_operacion: dict[str, str] = {}
+        # Periodos y unidades del último cálculo, para que "Y uno de 99,9?" responda igual.
+        self.ultimos_periodos: dict[str, tuple[list[str], list[str]]] = {}
 
     def responder(self, pregunta: str, conversacion: str = "local") -> Respuesta:
         inicio = time.perf_counter()
@@ -113,8 +170,18 @@ class Agente:
         if tipo == "tool":
             # Una ejecución de la calculadora por cada llamada que extrajo el clasificador
             llamadas = [{"operacion": o, "argumentos": a, "resultado": ejecutar(o, a)} for o, a in decision.llamadas]
-            traza["herramienta"] = llamadas
-            contexto = contexto_herramienta(llamadas)
+            traza["herramienta"] = llamadas  # resultado completo
+            # El generador solo ve los periodos pedidos (en un seguimiento, los de la pregunta anterior)
+            periodos, unidades = periodos_pedidos(pregunta), unidades_pedidas(pregunta)
+            if decision.regla == "tool.seguimiento":
+                periodos_ant, unidades_ant = self.ultimos_periodos.get(conversacion, ([], []))
+                periodos, unidades = periodos or periodos_ant, unidades or unidades_ant
+            self.ultimos_periodos[conversacion] = (periodos, unidades)
+            periodos = periodos or PERIODOS_POR_DEFECTO
+            traza["periodos_contexto"] = periodos
+            traza["unidades_contexto"] = unidades or "todas"
+            contexto = contexto_herramienta([{**c, "resultado": resultado_para_contexto(c["resultado"], periodos, unidades)}
+                                             for c in llamadas])
             traza["latencia_ms"]["herramienta"] = _ms(t)
 
         elif tipo == "rag":

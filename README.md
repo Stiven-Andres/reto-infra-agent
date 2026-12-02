@@ -268,7 +268,7 @@ Construcción: `python -m dataset.construir_entradas` → `python -m dataset.ens
 
 **Lo que no corrigió:**
 - El ajustado sigue agregando "Fuentes: [1] calculadora…" en las respuestas de herramienta (H3 = 1 en las tres), aunque ningún ejemplo de herramienta del dataset lo hace.
-- En una prueba previa en producción, el ajustado presentó una vez la cifra de otro periodo (525,6 min, que es el valor anual, como si fuera mensual). Un modelo de 1.7B puede elegir mal entre los cuatro periodos del resultado de la calculadora.
+- En una prueba previa en producción, el ajustado presentó una vez la cifra de otro periodo (525,6 min, que es el valor anual, como si fuera mensual). Un modelo de 1.7B puede elegir mal entre los cuatro periodos del resultado de la calculadora. Se corrigió en el agente, sin reentrenar (ver «Tercer caso» en [Decisión incorrecta y su corrección](#decisión-incorrecta-y-su-corrección)); esta comparación se midió antes de ese cambio y queda como estaba.
 
 Resultado completo, con las 20 respuestas: `eval/results/comparacion_modelos.md`. Reproducible con `python -m eval.comparacion preparar | ejecutar --modelo … | puntuar`.
 
@@ -388,6 +388,21 @@ Observada en la primera prueba en Telegram (modelo base `qwen3:1.7b`). Trazas en
 
 **Corrección:** un decimal sin "%" también cuenta como porcentaje si la pregunta habla de SLA o disponibilidad. Test: `test_regresion_sla_sin_signo_de_porcentaje`.
 
+**Tercer caso, en la prueba de despliegue limpio (2026-12-01):** el error no fue de clasificación sino de presentación del modelo ajustado.
+
+| | Antes | Después |
+|---|---|---|
+| Pregunta | "¿Cuántos minutos al mes permite un SLA de 99,95 %?" | La misma |
+| Decisión y herramienta | `tool.downtime_permitido`, `sla = 99.95`; la calculadora devuelve los cuatro periodos (21,9 min/mes, 262,8 min/año…) | Igual |
+| Contexto que ve el modelo | Los cuatro periodos, en minutos y horas | Solo el periodo y la unidad pedidos: `"mes": {"minutos": 21.9}` |
+| Respuesta | "**262,8 min al mes**" (la cifra anual) | "**21,9 min al mes**" |
+
+**Causa:** con cuatro periodos y dos unidades a la vista, el modelo de 1.7B a veces toma la cifra equivocada. Ya había pasado antes (525,6 min y 2.628 min presentados como mensuales, y 0,73 h/mes presentado como anual).
+
+**Corrección:** en lugar de confiar en que el modelo elija bien, el loop le quita la ambigüedad (`agente/agente.py`, `periodos_pedidos` y `unidades_pedidas`). Si la pregunta nombra un periodo ("al mes", "anual") o una unidad ("minutos", "horas"), el modelo solo ve ese periodo y esa unidad. En un seguimiento ("Y uno de 99,9?") se conservan los de la pregunta anterior. Si la pregunta no nombra periodo, ve mes y año. La traza conserva el resultado completo de la calculadora y registra qué se le mostró al modelo (`periodos_contexto`, `unidades_contexto`). Tests: `test_regresion_el_modelo_solo_ve_el_periodo_pedido` y otros 6.
+
+Verificado con el modelo ajustado: 99,95 % → 21,9 min/mes; 99,5 % → 219 min/mes y su seguimiento 99,9 % → 43,8 min/mes; 99,9 % y 99,8 % → 8,76 h y 17,52 h al año, todos correctos. **Limitación que queda:** cuando la pregunta no nombra periodo ("¿Cuánto downtime permite 99,9 %?"), la cifra anual sale bien, pero la redacción del valor mensual puede ser imprecisa ("0,1 % en un periodo de 730 h").
+
 **Hallazgo relacionado:** "Y uno de 99,7?" después de un cálculo iba a fuera de alcance porque el agente no recordaba el mensaje anterior. Se agregó la memoria mínima descrita en las decisiones de diseño.
 
 ## Primera prueba con los modelos base (equipo de desarrollo)
@@ -414,7 +429,7 @@ Ollama en Docker con 16 CPU y ~7,6 GB de RAM asignados; cuantización Q4_K_M; mi
 .\.venv\Scripts\python.exe -m pytest tests/
 ```
 
-97 tests: 46 de la calculadora, 25 del clasificador, 11 del loop de decisión, 5 del bot y 10 de la puntuación de la comparación. Los del clasificador usan preguntas propias, distintas de los conjuntos congelados. Los de la calculadora verifican los valores de las diapositivas del curso (tabla de "nueves" y SLA compuesto de C2), las tres preguntas de herramienta del conjunto de comparación, propiedades como "la serie nunca supera al componente más débil" y los casos límite de validación.
+104 tests: 46 de la calculadora, 25 del clasificador, 18 del loop de decisión, 5 del bot y 10 de la puntuación de la comparación. Los del clasificador usan preguntas propias, distintas de los conjuntos congelados. Los de la calculadora verifican los valores de las diapositivas del curso (tabla de "nueves" y SLA compuesto de C2), las tres preguntas de herramienta del conjunto de comparación, propiedades como "la serie nunca supera al componente más débil" y los casos límite de validación.
 
 ## Resultados de recuperación
 
