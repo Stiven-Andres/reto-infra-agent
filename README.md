@@ -55,14 +55,15 @@ Requisitos del servidor: Linux con Docker Engine y el plugin Compose (o Docker D
 ```bash
 git clone https://github.com/Stiven-Andres/reto-infra-agent.git
 cd reto-infra-agent
-cp .env.example .env        # poner en TELEGRAM_BOT_TOKEN el token de un bot propio (creado con @BotFather)
+cp .env.example .env        # se puede dejar tal cual: el token de Telegram es opcional
 docker compose up -d --build
-docker compose logs -f bot  # listo cuando aparece "Bot iniciado con long polling"
+docker compose logs -f bot  # listo cuando aparece "modo sin Telegram" (sin token) o "Bot iniciado con long polling" (con token)
+docker compose exec bot python -m agente.cli "¿Qué es el teorema CAP?" "¿Cuántos minutos al mes permite un SLA de 99,95 %?"
 ```
 
-- El repositorio ya trae el corpus (`corpus/`) y el índice (`chroma_data/`). En el primer arranque, Docker Compose descarga la imagen de Ollama, el modelo base `qwen3:1.7b` y el GGUF del modelo ajustado (1,1 GB, servicio `preparar`, que verifica su SHA-256), registra los dos modelos en Ollama y luego arranca el bot. El bot descarga el modelo de embeddings la primera vez. En total son unos 10–15 min, según la conexión.
-- **Cada token de Telegram admite un solo bot escuchando a la vez.** Con el token del bot del autor, el VPS y el servidor de la evaluación se quitarían los mensajes (Telegram responde *Conflict*). Por eso hay que usar un bot propio.
-- Prueba sin Telegram: `docker compose exec bot python -m agente.cli "¿Qué es el teorema CAP?" "¿Cuántos minutos al mes permite un SLA de 99,95 %?"`. Imprime la decisión, los fragmentos o la herramienta usada, la latencia y la respuesta.
+- **No hace falta crear un bot de Telegram para evaluar el agente.** Sin `TELEGRAM_BOT_TOKEN`, el contenedor del bot queda en *modo sin Telegram*: el RAG, la herramienta, la lógica de decisión y el modelo ajustado funcionan igual, y se prueban con `agente.cli`. El comando imprime la decisión, los fragmentos o la herramienta usada, la latencia y la respuesta, y registra la traza.
+- **Canal de Telegram:** el bot del autor está desplegado en el VPS y se puede probar directamente. Para conectar Telegram en otro servidor, hay que poner en `.env` el token de un bot propio (creado con @BotFather) y ejecutar `docker compose up -d bot`. No sirve el token del autor: Telegram solo deja a un servidor escuchar cada bot, y si dos lo usan se quitan los mensajes. En ese caso el log lo indica en español ("este token ya está en uso en otro servidor").
+- El repositorio ya trae el corpus (`corpus/`) y el índice (`chroma_data/`). En el primer arranque, Docker Compose descarga la imagen de Ollama, el modelo base `qwen3:1.7b` y el GGUF del modelo ajustado (1,1 GB, servicio `preparar`, que verifica su SHA-256), registra los dos modelos en Ollama y luego arranca el bot. El bot descarga el modelo de embeddings la primera vez. En una conexión rápida, los modelos quedan listos en unos 2 min (medido con un clon limpio); el tiempo total depende de la conexión.
 - La primera respuesta tarda unos 10–20 s más mientras Ollama carga el modelo en memoria.
 
 ## Cómo reproducir
@@ -429,7 +430,7 @@ Ollama en Docker con 16 CPU y ~7,6 GB de RAM asignados; cuantización Q4_K_M; mi
 .\.venv\Scripts\python.exe -m pytest tests/
 ```
 
-104 tests: 46 de la calculadora, 25 del clasificador, 18 del loop de decisión, 5 del bot y 10 de la puntuación de la comparación. Los del clasificador usan preguntas propias, distintas de los conjuntos congelados. Los de la calculadora verifican los valores de las diapositivas del curso (tabla de "nueves" y SLA compuesto de C2), las tres preguntas de herramienta del conjunto de comparación, propiedades como "la serie nunca supera al componente más débil" y los casos límite de validación.
+107 tests: 46 de la calculadora, 25 del clasificador, 18 del loop de decisión, 8 del bot y 10 de la puntuación de la comparación. Los del clasificador usan preguntas propias, distintas de los conjuntos congelados. Los de la calculadora verifican los valores de las diapositivas del curso (tabla de "nueves" y SLA compuesto de C2), las tres preguntas de herramienta del conjunto de comparación, propiedades como "la serie nunca supera al componente más débil" y los casos límite de validación.
 
 ## Resultados de recuperación
 

@@ -28,3 +28,43 @@ def test_partir_mensajes_largos():
 def test_id_conversacion_es_seudonimo_estable():
     assert _id_conversacion(123456) == _id_conversacion(123456)
     assert "123456" not in _id_conversacion(123456)
+
+
+# ---------------------------------------------------------------- sin token / token en uso
+
+import asyncio  # noqa: E402
+import logging  # noqa: E402
+import threading  # noqa: E402
+from types import SimpleNamespace  # noqa: E402
+
+from telegram.error import Conflict  # noqa: E402
+
+import bot.telegram_bot as tb  # noqa: E402
+
+
+def test_sin_token_no_se_cae_y_queda_en_modo_sin_telegram(monkeypatch):
+    """Sin TELEGRAM_BOT_TOKEN el contenedor no debe reiniciarse en bucle: queda en espera."""
+    monkeypatch.setenv("TELEGRAM_BOT_TOKEN", "")
+    llamado = []
+    monkeypatch.setattr(tb, "esperar_sin_telegram", lambda: llamado.append(True))
+    tb.main()  # no lanza SystemExit
+    assert llamado == [True]
+
+
+def test_esperar_sin_telegram_termina_al_detener(caplog):
+    detener = threading.Event()
+    hilo = threading.Thread(target=tb.esperar_sin_telegram, args=(detener,))
+    with caplog.at_level(logging.WARNING, logger="bot"):
+        hilo.start()
+        detener.set()
+        hilo.join(timeout=2)
+    assert not hilo.is_alive()
+    assert "modo sin Telegram" in caplog.text and "agente.cli" in caplog.text
+
+
+def test_conflicto_de_token_se_explica_en_espanol(caplog):
+    contexto = SimpleNamespace(error=Conflict("terminated by other getUpdates request"))
+    with caplog.at_level(logging.ERROR, logger="bot"):
+        asyncio.run(tb.error(None, contexto))
+    assert "ya está en uso en otro servidor" in caplog.text
+    assert "Traceback" not in caplog.text

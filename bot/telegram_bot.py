@@ -10,6 +10,9 @@ Uso:
     python -m bot.telegram_bot
 Variables de entorno (.env): TELEGRAM_BOT_TOKEN, y opcionalmente ALLOWED_CHAT_IDS
 (lista separada por comas) para restringir quién puede usar el bot.
+
+Sin TELEGRAM_BOT_TOKEN el contenedor no se cae: queda en "modo sin Telegram", esperando, para
+que el agente se pueda evaluar desde la terminal (docker compose exec bot python -m agente.cli ...).
 """
 
 from __future__ import annotations
@@ -20,10 +23,13 @@ import html
 import logging
 import os
 import re
+import signal
+import threading
 from datetime import datetime, timezone
 
 from dotenv import load_dotenv
 from telegram import Update
+from telegram.error import Conflict
 from telegram.constants import ChatAction, ParseMode
 from telegram.ext import Application, CommandHandler, ContextTypes, MessageHandler, filters
 
@@ -87,9 +93,32 @@ async def _mantener_typing(contexto: ContextTypes.DEFAULT_TYPE, chat_id: int, li
             pass
 
 
+MENSAJE_SIN_TELEGRAM = (
+    "TELEGRAM_BOT_TOKEN está vacío: Telegram desactivado (modo sin Telegram). "
+    "El agente se puede probar desde la terminal con: "
+    "docker compose exec bot python -m agente.cli \"¿Qué es el teorema CAP?\"")
+MENSAJE_CONFLICTO = (
+    "Telegram rechazó la conexión: este token ya está en uso en otro servidor "
+    "(solo un servidor puede escuchar cada bot). Use el token de un bot propio, creado con @BotFather.")
+
+
 async def error(update: object, contexto: ContextTypes.DEFAULT_TYPE) -> None:
     """Registra cualquier excepción no controlada sin detener el bot."""
+    if isinstance(contexto.error, Conflict):
+        log.error(MENSAJE_CONFLICTO)
+        return
     log.error("Error procesando una actualización de Telegram", exc_info=contexto.error)
+
+
+def esperar_sin_telegram(detener: threading.Event | None = None) -> None:
+    """Modo sin Telegram: deja el contenedor en pie (para usar agente.cli) hasta que Docker lo detenga."""
+    log.warning(MENSAJE_SIN_TELEGRAM)
+    detener = detener or threading.Event()
+    # Python como proceso 1 del contenedor ignora SIGTERM si no hay manejador: sin esto,
+    # "docker compose down" esperaría 10 s y lo mataría a la fuerza.
+    if threading.current_thread() is threading.main_thread():
+        signal.signal(signal.SIGTERM, lambda *_: detener.set())
+    detener.wait()
 
 
 async def inicio(update: Update, contexto: ContextTypes.DEFAULT_TYPE) -> None:
@@ -136,7 +165,8 @@ async def mensaje(update: Update, contexto: ContextTypes.DEFAULT_TYPE) -> None:
 def main() -> None:
     token = os.getenv("TELEGRAM_BOT_TOKEN", "").strip()
     if not token:
-        raise SystemExit("Falta TELEGRAM_BOT_TOKEN en el archivo .env")
+        esperar_sin_telegram()
+        return
 
     log.info("Cargando recuperador y generador…")
     app = Application.builder().token(token).build()
